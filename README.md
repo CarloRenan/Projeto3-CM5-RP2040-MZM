@@ -50,32 +50,7 @@ Os relatórios e a apresentação foram reescritos para a V2.0 a partir do PcbDo
 - **Modelos STEP do CM5, do conector e do Pico:** [hardware/modelos_3d](hardware/modelos_3d)
 - **Simulações:** 15 casos para LTspice e ngspice com os valores da V2.0, resultados em CSV e gráficos em [simulacoes](simulacoes)
 
-## Verificação
 
-- O DRC nativo do Altium sobre a V2.7 terminou com **0 violações e 0 avisos**, incluindo polígonos modificados, redes não roteadas, folga entre componentes e serigrafia.
-- A conferência independente feita direto no PcbDoc também encontrou 0 violações de folga de 0,15 mm, 0 redes abertas e 0 filetes de máscara abaixo da regra. A menor distância entre furos é de 0,305 mm, e as 60 vias que exigem VIPPO estão listadas.
-- O PcbDoc foi salvo de novo depois do DRC, só com a nova identificação na serigrafia superior. Cobre, vias, pads e redes são os mesmos, e o texto movido fica a 1,84 mm dos logotipos e a mais de 2 mm de vias, pads e borda.
-- O resumo está em [Verificacao_Independente_V2_0.md](hardware/verificacao/v2.0/Verificacao_Independente_V2_0.md).
-
-## Fabricação e montagem
-
-- **Placa:** FR-4 de 1,6 mm, cobre de 35 µm nas quatro camadas, acabamento **ENIG** e VIPPO nas posições de [VIPPO.csv](hardware/fabricacao/VIPPO.csv). A especificação está em [Fabricacao_PCBWay.md](hardware/fabricacao/Fabricacao_PCBWay.md).
-- **Variante de montagem "Not Fitted":** SH500 e os 16 pontos de teste não são montados. C510 é montado. Gere a BOM e o pick-and-place nativos com essa variante.
-- **CM5:** espaçadores M2,5 de 4,0 mm com parafusos de cabeça de até Ø 5 mm. O Wi-Fi usa o kit de antena externa SC0480 no U.FL do módulo, com `dtparam=ant2` em `/boot/firmware/config.txt`.
-
-## Pontos de atenção
-
-- **J103 (I²C):** usa JST SH com pino 1 = 3,3 V e pino 2 = GND, ordem inversa à dos cabos Qwiic e STEMMA QT. Monte o cabo pela serigrafia (1=3V3, 2=GND, 3=SDA, 4=SCL).
-- **Altura na face inferior:** C114 (100 µF de polímero) tem 5,9 mm; o suporte da placa precisa deixar mais de 6 mm livres.
-- **Cargas de 50 Ω:** com terminação de 50 Ω ou saída em curto, o OPA197 entra em limitação de corrente acima de cerca de 3 V. O uso previsto é em alta impedância.
-- **Notas dos esquemáticos:** ao salvar no Altium, sumiram quatro notas de texto (VDARK e Sallen-Key em TIA, TMR 3-1223 em Power_Neg15 e desacoplamento em CM5_GPIO). Nenhuma ligação mudou.
-
-## Pendências antes da fabricação
-
-1. Corrigir os esquemáticos: retirar "DNP" da descrição de C510 em `TIA.SchDoc`, atualizar o campo de revisão (ainda V1.4), o título da folha `Power_Neg15` (ainda fala em +15 V) e a referência de biblioteca (Design Item ID) de C200, que ainda é "22 uF" para uma peça de 10 µF. Depois, executar o ERC das 17 folhas.
-2. Gerar no Altium o Gerber, a furação (PTH e NPTH separados), a BOM e o pick-and-place da variante, seguindo o [roteiro de fechamento](hardware/verificacao/v2.0/Fechamento_Altium.md).
-3. Confirmar com a PCBWay o ENIG, as 60 posições de VIPPO e as pontes de máscara de 0,10 mm.
-4. Executar no protótipo da V2.0 o [roteiro de ensaios](docs/relatorios/PDF/Ensaios_de_Bancada_CM5_Photonic_Bias.pdf). Os vídeos em [media](media) são da V1.
 
 ## Autores
 
