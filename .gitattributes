@@ -3,6 +3,7 @@
 *.PcbDoc binary
 *.PcbLib binary
 *.SchDoc binary
+*.SchDot binary
 *.PrjPcb -text
 *.BomDoc -text
 *.OutJob -text

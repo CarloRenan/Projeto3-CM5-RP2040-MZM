@@ -14,7 +14,7 @@ As medições abaixo foram feitas lendo a geometria diretamente do arquivo biná
 | Avisos | 0 |
 | Regras incluídas | Folga de 0,15 mm, curto-circuito, rede não roteada, polígono modificado, larguras por rede, vias de 0,3/0,6 mm, máscara, pasta, furo a furo de 0,30 mm, filetes de máscara, serigrafia, antenas de rede, folga entre componentes e altura |
 
-O PcbDoc foi salvo de novo às 10:25, depois desse DRC. A comparação com a versão anterior mostra que o cobre, as vias, os pads e as redes não mudaram. Mudaram o texto de identificação na serigrafia superior e a formatação de alguns campos.
+O PcbDoc foi salvo de novo às 10:25, depois desse DRC. A comparação com a versão anterior mostra que o cobre, as vias, os pads e as redes não mudaram. Mudaram o texto de identificação na serigrafia superior e a formatação de alguns campos. O texto movido ("CM5 / RP2040 / MZM-IQ", em X 10,3 mm e Y 3,6 mm) fica a 1,84 mm dos logotipos, a 2,25 mm da via mais próxima, a mais de 4 mm do pad mais próximo e a 3,5 mm da borda, longe das folgas de serigrafia de 0,15 mm.
 
 ## Conferência independente
 
@@ -52,6 +52,8 @@ A janela cobre a antena com folga. Como os circuitos de referência do ADC e do 
 2. O campo de revisão das folhas do esquemático mostra V1.4.
 3. Ao salvar no Altium, sumiram as notas de texto do VDARK e do filtro Sallen-Key em `TIA.SchDoc`, do TMR 3-1223 em `Power_Neg15.SchDoc` e do desacoplamento em `CM5_GPIO.SchDoc`. Isso não mudou nenhuma ligação.
 4. TP500 e TP501 foram acrescentados à variante "Not Fitted" no `.PrjPcb` desta versão. A BOM exportada antes disso ainda os listava.
+5. O cabeçalho da folha `Power_Neg15.SchDoc` ainda diz "Alimentacao analogica bipolar a partir de +15 V"; na V2.0 os ±15 V internos vêm do TMR 3-1223, alimentado por 12 V.
+6. A referência de biblioteca (Design Item ID) de C200 ainda é "22 uF". O Comment, a descrição e o MPN (C1210C106K5RACTU) estão corretos, com 10 µF.
 
 ## Referências
 

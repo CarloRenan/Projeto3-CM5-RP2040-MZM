@@ -12,6 +12,7 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 - Janela sem cobre nas quatro camadas sob a antena do CM5 (X 22,3–37,3 mm, Y 38,8–46,8 mm), conferida pelo mapeamento do layout do módulo.
 - Áreas livres de Ø 6 mm nas duas faces em torno dos furos H5–H8 do CM5, gravadas como keepout no PcbDoc.
 - Quadros de serigrafia identificando cada circuito, e logotipos EMBRAPII e VIRTUS CC na face superior.
+- Identificação da face superior reduzida a "CM5 / RP2040 / MZM-IQ" e colocada junto aos logotipos. A face inferior mantém "CM5 / RP2040 / MZM-IQ - 12 VCC - V2.7". Essa foi a única mudança visível do PcbDoc salvo às 10:25; cobre, vias, pads, redes e posições de componentes não mudaram.
 
 ### Alimentação
 
@@ -52,12 +53,21 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 - USB-C GCT USB4105-GF-A, I²C em JST SH (J103) e ventilador em JST XH (J104) com proteção própria.
 - Wi-Fi por antena externa no U.FL do CM5 (kit SC0480, `dtparam=ant2`).
 
-### Fabricação e documentação
+### Fabricação e verificação
 
 - Especificação para a PCBWay: ENIG, 60 posições de VIPPO, pontes de máscara de 0,10 mm, furação mínima de 0,30 mm.
 - Variante de montagem "Not Fitted" com SH500 e os 16 pontos de teste.
 - DRC nativo do Altium com 0 violações e conferência independente com 0 violações de folga e 0 redes abertas.
-- Relatórios, apresentação, imagens 3D e camadas de cobre atualizados para a V2.0.
+- Desenho de montagem das duas faces (`DWF.pdf`) atualizado para o PcbDoc final, com a nova identificação da face superior e o SHA-256 correspondente.
+- Modelos de folha VIRTUS CC do pacote da V2.7 (A3, horizontal e hierarquia) incluídos em `hardware/altium/Templates`.
+- Links dos documentos de fabricação e verificação ajustados para a estrutura do repositório.
+
+### Documentação, apresentação e simulações
+
+- Os cinco relatórios foram reescritos para a V2.0, em DOCX e PDF, seguindo a ABNT: relatório principal, conexões (um painel por conector, com a peça de acoplamento), pinagem (coordenadas do pino 1 de cada interface e vista inferior de U400 e U600), roteiro de ensaios de bancada (E01 a E21) e simulações.
+- Nova apresentação de 22 slides, com notas de fala, construída sobre as vistas 3D, as camadas de cobre e os diagramas da V2.0.
+- As simulações passam a usar os valores da V2.0: 15 casos para LTspice e ngspice, incluindo o novo caso 15 (trava de falha e novo armamento). Os netlists são gerados a partir dos valores da placa, os desenhos `.asc` são gerados dos netlists e conferidos contra eles, e a pasta traz os resultados em CSV, os gráficos e os scripts que refazem tudo.
+- Pontos de atenção registrados no README e no relatório principal: ordem de J103 inversa à do Qwiic, altura de C114 na face inferior e limite de corrente do OPA197 com cargas de 50 Ω.
 
 ## R6 — atualização de 17 de outubro de 2026
 

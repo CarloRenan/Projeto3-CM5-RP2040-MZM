@@ -1,10 +1,12 @@
 # CM5 / RP2040 / MZM-IQ · V2.7
 
+> Cópia do LEIA-ME do pacote da revisão V2.7 enviado para o Altium. Os links foram ajustados para a estrutura deste repositório.
+
 **Revisão de engenharia para validação no Altium Designer** · 13/12/2026
 
-Abra [CM5_RP2040_MZM_12V.PrjPcb](Altium/CM5_RP2040_MZM_12V.PrjPcb) com as 17 folhas e a [placa editável](Altium/CM5_RP2040_MZM_12V.PcbDoc). A entrada de J200 é de 12 Vcc no pino 1 e GND no pino 2. A montagem usa as duas faces.
+Abra [CM5_RP2040_MZM_12V.PrjPcb](../../altium/CM5_RP2040_MZM_12V.PrjPcb) com as 17 folhas e a [placa editável](../../altium/CM5_RP2040_MZM_12V.PcbDoc). A entrada de J200 é de 12 Vcc no pino 1 e GND no pino 2. A montagem usa as duas faces.
 
-A V2.7 reserva Ø 6 mm em H5 a H8 nas duas faces, adota a antena externa e retira a pasta de SH500 na montagem DNP. Confira o [mapa dos quatro furos](Documentacao/Mapa_Ferragem_V2_7.png). O [roteiro de fechamento](Documentacao/Fechamento_Altium.md) cobre o Repour All, o DRC, o ERC, a fabricação e o SHA-256. Todas essas etapas nativas estão pendentes.
+A V2.7 reserva Ø 6 mm em H5 a H8 nas duas faces, adota a antena externa e retira a pasta de SH500 na montagem DNP. Confira o [mapa dos quatro furos](../../montagem/Mapa_Ferragem_V2_7.png). O [roteiro de fechamento](Fechamento_Altium.md) cobre o Repour All, o DRC, o ERC, a fabricação e o SHA-256. Todas essas etapas nativas estão pendentes.
 
 ## Antena externa obrigatória nesta montagem
 
@@ -27,12 +29,12 @@ C510 (15 pF C0G, KEMET C0805C150J5GACTU, Bottom) passa a ser montado. Com R506 e
 
 | Arquivo ou pasta | Conteúdo |
 | --- | --- |
-| [Fechamento de engenharia](Documentacao/Fechamento_Engenharia.md) | Alterações, medições, limites e validações pendentes |
-| [Especificação para a PCBWay](Documentacao/Fabricacao_PCBWay.md) | Empilhamento, ENIG, VIPPO, máscara e estêncil |
-| [BOM da placa](Altium/BOM_PCB.csv) e [BOM do sistema](Altium/BOM_Sistema.csv) | Componentes da placa e itens externos, inclusive antena e ferragens |
-| [Coordenadas de montagem](Documentacao/Coordenadas_Montagem.csv) e [desenho das duas faces](Documentacao/DWF.pdf) | Centros, rotações e inspeção visual |
-| [VIPPO](PCBWay/VIPPO.csv) e [pontes de máscara](PCBWay/Mask_webs.csv) | Pontos de processo para cotação e aprovação |
+| [Fechamento de engenharia](Fechamento_Engenharia.md) | Alterações, medições, limites e validações pendentes |
+| [Especificação para a PCBWay](../../fabricacao/Fabricacao_PCBWay.md) | Empilhamento, ENIG, VIPPO, máscara e estêncil |
+| [BOM da placa](../../altium/BOM_PCB.csv) e [BOM do sistema](../../altium/BOM_Sistema.csv) | Componentes da placa e itens externos, inclusive antena e ferragens |
+| [Coordenadas de montagem](../../montagem/Coordenadas_Montagem.csv) e [desenho das duas faces](../../../docs/relatorios/PDF/DWF.pdf) | Centros, rotações e inspeção visual |
+| [VIPPO](../../fabricacao/VIPPO.csv) e [pontes de máscara](../../fabricacao/Mask_webs.csv) | Pontos de processo para cotação e aprovação |
 | Verificacao/ | Cópia de conferência importada no KiCad 10.0.8 |
-| [SHA256SUMS.txt](SHA256SUMS.txt) | Um hash por arquivo, com caminho relativo à raiz deste pacote |
+| [INVENTARIO_V2_0.csv](../../../docs/INVENTARIO_V2_0.csv) | No repositório, substitui o SHA256SUMS.txt do pacote: tamanho e SHA-256 de cada arquivo da branch V2.0 |
 
 A placa desta revisão tem SHA-256 `f09a7dfe4039a0f76fad544eeaec6d329825537e11abb9d478cadf45061da654`. Use a cópia salva pelo Altium para gerar os arquivos finais de fabricação e os relatórios correspondentes.

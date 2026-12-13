@@ -20,7 +20,7 @@ A placa tem oito regiões de keepout, uma por face em cada furo. Cada polígono 
 | H7 | 17,30 / 43,50 | 3,220 mm | 3,200 mm | C503 a 3,465 mm |
 | H8 | 50,30 / 43,50 | 3,193 mm | 3,193 mm | C501 a 3,725 mm |
 
-As cotas vão do centro do furo à borda do objeto. A menor margem além do raio reservado é 0,19285 mm na via GND V808 de H8. A via GND G120, índice 782, foi afastada de H5 para que o círculo ficasse livre também de vias cobertas. [Medições por face](Ferragem_CM5.csv) · [Mapa dos furos](Mapa_Ferragem_V2_7.png)
+As cotas vão do centro do furo à borda do objeto. A menor margem além do raio reservado é 0,19285 mm na via GND V808 de H8. A via GND G120, índice 782, foi afastada de H5 para que o círculo ficasse livre também de vias cobertas. [Medições por face](../../montagem/Ferragem_CM5.csv) · [Mapa dos furos](../../montagem/Mapa_Ferragem_V2_7.png)
 
 ### Peças reposicionadas
 
@@ -35,7 +35,7 @@ As seis peças estão no Bottom. As coordenadas são as origens do Altium vistas
 | R506 | 46,850 / 41,350 | 45,650 / 41,600 | 180° → 180° | Afastar PD_K de H8 |
 | C501 | 51,224 / 39,323 | 51,224 / 39,150 | 180° → 180° | Deslocamento adicional de 0,173 mm para o desvio de SK_A |
 
-Os textos dos designadores R300 e R501 também foram ajustados. A placa manteve 908 vias, das quais 13 mudaram de posição. A via V115 passou a atuar na costura dos planos. A menor distância da borda dos 13 furos movidos a uma abertura de máscara é 0,2264 mm. [Posições das peças](Pecas_movidas.csv) · [Vias reposicionadas](Vias_reposicionadas.csv) · [Centros de montagem](Coordenadas_Montagem.csv)
+Os textos dos designadores R300 e R501 também foram ajustados. A placa manteve 908 vias, das quais 13 mudaram de posição. A via V115 passou a atuar na costura dos planos. A menor distância da borda dos 13 furos movidos a uma abertura de máscara é 0,2264 mm. [Posições das peças](Pecas_movidas.csv) · [Vias reposicionadas](Vias_reposicionadas.csv) · [Centros de montagem](../../montagem/Coordenadas_Montagem.csv)
 
 ### Redes com trilhas alteradas
 
@@ -50,11 +50,11 @@ A soma dos comprimentos dos segmentos de PD_K nas faces passou de 66,316 para 64
 
 Instalar quatro espaçadores cilíndricos M2,5 × 0,45 fêmea-fêmea com rosca passante de 4,0 mm de altura no Top, compatíveis com o empilhamento dos conectores 10164227-1004A1RLF. A BOM especifica Ø externo do espaçador e da cabeça de até 5,0 mm, quatro parafusos de 3,0 mm sob a cabeça em cada face e assento plano sem arruelas.
 
-Considerando 1,24 mm de espessura nominal do módulo e 1,60 mm da placa, o engate nominal é 1,76 mm no Top e 1,40 mm no Bottom. Restam 0,84 mm entre as pontas dentro do espaçador. Confirmar comprimentos, tolerâncias, rosca útil, engate mínimo e torque no desenho do fornecedor e no primeiro conjunto. A escolha de comprimentos é dimensional. Os códigos de compra das ferragens dependem dessa conferência. [BOM do sistema](../Altium/BOM_Sistema.csv) · [Dados mecânicos do CM5](https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf)
+Considerando 1,24 mm de espessura nominal do módulo e 1,60 mm da placa, o engate nominal é 1,76 mm no Top e 1,40 mm no Bottom. Restam 0,84 mm entre as pontas dentro do espaçador. Confirmar comprimentos, tolerâncias, rosca útil, engate mínimo e torque no desenho do fornecedor e no primeiro conjunto. A escolha de comprimentos é dimensional. Os códigos de compra das ferragens dependem dessa conferência. [BOM do sistema](../../altium/BOM_Sistema.csv) · [Dados mecânicos do CM5](https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf)
 
 ## 2. Wi-Fi com antena externa
 
-A opção **(b)** preserva a conectividade do CM5102016 e permite instalar a antena no gabinete, longe de REF_ADC, VDARK e da entrada do TIA. A BOM inclui o kit Raspberry Pi SC0480. O cabo sai do U.FL do módulo. A configuração de uso exige `dtparam=ant2` em `/boot/firmware/config.txt` e reinicialização. [Instalação e teste](../LEIA-ME.md) · [Raspberry Pi](https://www.raspberrypi.com/documentation/computers/compute-module.html)
+A opção **(b)** preserva a conectividade do CM5102016 e permite instalar a antena no gabinete, longe de REF_ADC, VDARK e da entrada do TIA. A BOM inclui o kit Raspberry Pi SC0480. O cabo sai do U.FL do módulo. A configuração de uso exige `dtparam=ant2` em `/boot/firmware/config.txt` e reinicialização. [Instalação e teste](LEIA-ME_pacote_V2_7.md) · [Raspberry Pi](https://www.raspberrypi.com/documentation/computers/compute-module.html)
 
 A projeção abaixo vem da revisão independente fornecida com o pedido. O ajuste pelos 200 pinos de J100/J101 teve resíduo máximo informado de 0,06 mm e desvio de até 0,08 mm nos centros de H5 a H8. [Origem da geometria do módulo](https://github.com/schlae/cm5-reveng)
 
@@ -68,7 +68,7 @@ A janela de 15 × 8 mm está livre de cobre nas quatro camadas e dos demais corp
 
 ## 3. Estêncil de SH500
 
-SH500 permanece DNP, com cobre e máscara de solda preservados. Os 16 pads têm redução manual de 0,60 mm por borda para uma dimensão menor de 1,00 mm. Na prévia independente de pasta do Bottom, SH500 gerou zero aberturas e C509 gerou duas. Isso elimina a deposição de pasta da moldura perto de PD_K e FB_HIGH. Conferir novamente no Gerber nativo. [Pasta_SH500.csv](Pasta_SH500.csv)
+SH500 permanece DNP, com cobre e máscara de solda preservados. Os 16 pads têm redução manual de 0,60 mm por borda para uma dimensão menor de 1,00 mm. Na prévia independente de pasta do Bottom, SH500 gerou zero aberturas e C509 gerou duas. Isso elimina a deposição de pasta da moldura perto de PD_K e FB_HIGH. Conferir novamente no Gerber nativo. [Pasta_SH500.csv](../../montagem/Pasta_SH500.csv)
 
 ## 4. Fabricação e verificações independentes
 
@@ -85,7 +85,7 @@ SH500 permanece DNP, com cobre e máscara de solda preservados. Os 16 pads têm 
 | GND de L3 além de 7 mm de via da mesma ilha | 4,938 mm² na V2.6 e 4,568 mm² na V2.7 |
 | Processo | 60 posições VIPPO e 249 pontes separadas abaixo de 0,15 mm. Confirmar aceite com a PCBWay |
 
-[Especificação PCBWay](Fabricacao_PCBWay.md) · [Verificações](Verificacoes_V2_7.json) · [Máscara](Filetes_Mascara_V2_7.csv) · [Furação](Furacao.json) · [Cobertura dos planos](Cobertura_GND.json) · [Vias de GND](Vias_GND_V2_7.csv)
+[Especificação PCBWay](../../fabricacao/Fabricacao_PCBWay.md) · [Verificações](Verificacoes_V2_7.json) · [Máscara](Filetes_Mascara_V2_7.csv) · [Furação](../../fabricacao/Furacao.json) · [Cobertura dos planos](Cobertura_GND.json) · [Vias de GND](Vias_GND_V2_7.csv)
 
 O levantamento de GND inclui 249 pads SMD. A coluna `Centros_mm` traz a distância reta à via GND mais próxima, com máximo de 2,487 mm em D201.2. As colunas finais estimam o percurso pelo cobre conectado da própria face até uma via, que pode ser outra. Há 248 estimativas. R706.2 chega a J700.2, um pad passante GND, e fica sem percurso exclusivamente pela face até uma via. Sua distância reta é 1,722 mm. [GND por pad](GND_por_pad_SMD.csv)
 
