@@ -1,1 +1,2 @@
-Arquivos da revisão R6. Consulte o README principal para navegação e instruções.
+- `placa_v2/`: vistas 3D das faces superior e inferior, vista em perspectiva, detalhe da identificação na serigrafia e as quatro camadas de cobre da V2.0 (L1 Top, L2 GND, L3 GND e sinais, L4 Bottom), capturadas no Altium.
+- `bancada_referencia_autoral.png`: organização da bancada óptica de referência, válida para as duas versões.
