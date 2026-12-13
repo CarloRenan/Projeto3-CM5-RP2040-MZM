@@ -2,7 +2,7 @@
 
 **CM5_RP2040_MZM_12V** · placa de 135 × 100 mm · montagem nas duas faces
 
-A liberação depende da aprovação dos relatórios nativos e da revisão dos arquivos CAM exportados no Altium. Confirmar por escrito a construção abaixo, o custo do VIPPO e a capacidade de fabricar as pontes finas antes de emitir o pedido.
+Os arquivos de envio, já conferidos, estão em [PCBWay_V2_7](PCBWay_V2_7/LEIA-ME.md). A liberação depende da aprovação dos relatórios nativos e da revisão dos arquivos CAM exportados no Altium. Confirmar por escrito a construção abaixo, o custo do VIPPO e a capacidade de fabricar as pontes finas antes de emitir o pedido.
 
 ## Placa e acabamento
 

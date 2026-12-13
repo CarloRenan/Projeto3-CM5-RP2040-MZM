@@ -9,6 +9,8 @@
 *.OutJob -text
 *.drc -text
 *.csv -text
+*.gbr -text
+*.drl -text
 *.kicad_pcb -text
 *.kicad_pro -text
 *.kicad_dru -text

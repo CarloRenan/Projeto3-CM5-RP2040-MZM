@@ -34,7 +34,7 @@ O histórico completo está no [CHANGELOG](CHANGELOG.md).
 | Simulações (LTspice e ngspice) | [Ler](docs/relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf) | [DOCX](docs/relatorios/Word/Relatorio_LTspice_CM5_RP2040_MZM.docx) |
 | Apresentação | [Ler](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pdf) | [PPTX](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pptx) |
 
-[Desenho de montagem das duas faces (PDF)](docs/relatorios/PDF/DWF.pdf) · [Camadas de cobre e vistas 3D](docs/imagens/placa_v2)
+[Desenho de fabricação e montagem (PDF)](docs/relatorios/PDF/DWF.pdf) · [Camadas de cobre e vistas 3D](docs/imagens/placa_v2)
 
 Os relatórios e a apresentação foram reescritos para a V2.0 a partir do PcbDoc, da BOM, da conectividade dos pinos e das imagens 3D. O relatório de conexões traz um painel por conector, e o de pinagem traz as coordenadas do pino 1 de cada interface.
 
@@ -45,7 +45,7 @@ Os relatórios e a apresentação foram reescritos para a V2.0 a partir do PcbDo
 - **Bibliotecas:** [`CM5_Projeto_R6.PcbLib`](hardware/altium/CM5_Projeto_R6.PcbLib), [`V13_ECO.PcbLib`](hardware/altium/V13_ECO.PcbLib) e [`V16_Diodos.PcbLib`](hardware/altium/V16_Diodos.PcbLib)
 - **Esquemáticos, BOM, conectividade e modelos de folha VIRTUS CC:** [hardware/altium](hardware/altium)
 - **Montagem (coordenadas, polaridade, fixação do CM5):** [hardware/montagem](hardware/montagem)
-- **Fabricação (PCBWay, VIPPO, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao)
+- **Fabricação (PCBWay, VIPPO, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao), com o [pacote de envio para a PCBWay](hardware/fabricacao/PCBWay_V2_7/LEIA-ME.md)
 - **Verificação da V2.0 (DRC do Altium e conferências):** [hardware/verificacao/v2.0](hardware/verificacao/v2.0)
 - **Modelos STEP do CM5, do conector e do Pico:** [hardware/modelos_3d](hardware/modelos_3d)
 - **Simulações:** 15 casos para LTspice e ngspice com os valores da V2.0, resultados em CSV e gráficos em [simulacoes](simulacoes)

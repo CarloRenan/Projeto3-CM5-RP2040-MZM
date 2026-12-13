@@ -58,9 +58,10 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 - Especificação para a PCBWay: ENIG, 60 posições de VIPPO, pontes de máscara de 0,10 mm, furação mínima de 0,30 mm.
 - Variante de montagem "Not Fitted" com SH500 e os 16 pontos de teste.
 - DRC nativo do Altium com 0 violações e conferência independente com 0 violações de folga e 0 redes abertas.
-- Desenho de montagem das duas faces (`DWF.pdf`) atualizado para o PcbDoc final, com a nova identificação da face superior e o SHA-256 correspondente.
+- Desenho de fabricação e montagem (`DWF.pdf`) gerado no Altium Draftsman a partir do PcbDoc final, com as vistas das duas faces, o empilhamento, a tabela de furos (1.013) e a BOM.
 - Modelos de folha VIRTUS CC do pacote da V2.7 (A3, horizontal e hierarquia) incluídos em `hardware/altium/Templates`.
 - Links dos documentos de fabricação e verificação ajustados para a estrutura do repositório.
+- Pacote de envio para a PCBWay (`hardware/fabricacao/PCBWay_V2_7`): Gerbers X2 exportados do Altium e conferidos contra o PcbDoc (contorno, 1.013 furos, máscara, pasta e serigrafia), BOM de montagem com os 274 componentes da variante e as saídas originais guardadas como referência.
 
 ### Documentação, apresentação e simulações
 
