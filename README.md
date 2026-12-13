@@ -4,7 +4,7 @@
 
 Placa-base com Raspberry Pi Compute Module 5 (CM5) e Raspberry Pi Pico (RP2040) para aquisição do sinal de um fotodiodo, supervisão e geração de três tensões de polarização (**I, Q e PHI**) destinadas a um modulador Mach–Zehnder (MZM).
 
-A V2.0 tem contorno retangular de **135 × 100 mm**, quatro camadas de cobre, montagem nas duas faces e **entrada única de 12 V** no borne J200. Ela corresponde à revisão de projeto **V2.7**, gravada na serigrafia da face inferior. Na face superior, a identificação fica junto aos logotipos, só com "CM5 / RP2040 / MZM-IQ"; as vistas 3D abaixo foram capturadas antes desse último ajuste da serigrafia.
+A V2.0 tem contorno retangular de **135 × 100 mm**, quatro camadas de cobre, montagem nas duas faces e **entrada única de 12 V** no borne J200. Ela corresponde à revisão de projeto **V2.7**, gravada na serigrafia da face inferior. Na face superior, a identificação fica junto aos logotipos, só com "CM5 / RP2040 / MZM-IQ".
 
 ![Vista 3D da placa V2.0 montada](docs/imagens/placa_v2/Placa_V2_3D_Perspectiva.png)
 

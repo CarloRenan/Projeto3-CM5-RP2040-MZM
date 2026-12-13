@@ -66,6 +66,7 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 
 - Os cinco relatórios foram reescritos para a V2.0, em DOCX e PDF, seguindo a ABNT: relatório principal, conexões (um painel por conector, com a peça de acoplamento), pinagem (coordenadas do pino 1 de cada interface e vista inferior de U400 e U600), roteiro de ensaios de bancada (E01 a E21) e simulações.
 - Nova apresentação de 22 slides, com notas de fala, construída sobre as vistas 3D, as camadas de cobre e os diagramas da V2.0.
+- Vistas 3D das duas faces e em perspectiva recapturadas com a serigrafia final. Os relatórios, a apresentação e as figuras derivadas (mapa de conectores, pontos de teste e painéis de conexão) foram refeitos com elas.
 - As simulações passam a usar os valores da V2.0: 15 casos para LTspice e ngspice, incluindo o novo caso 15 (trava de falha e novo armamento). Os netlists são gerados a partir dos valores da placa, os desenhos `.asc` são gerados dos netlists e conferidos contra eles, e a pasta traz os resultados em CSV, os gráficos e os scripts que refazem tudo.
 - Pontos de atenção registrados no README e no relatório principal: ordem de J103 inversa à do Qwiic, altura de C114 na face inferior e limite de corrente do OPA197 com cargas de 50 Ω.
 
