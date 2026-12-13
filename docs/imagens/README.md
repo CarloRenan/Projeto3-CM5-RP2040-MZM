@@ -1,2 +1,0 @@
-- `placa_v2/`: vistas 3D das faces superior e inferior, vista em perspectiva, detalhe da identificação na serigrafia e as quatro camadas de cobre da V2.0 (L1 Top, L2 GND, L3 GND e sinais, L4 Bottom), capturadas no Altium em 13/12/2026. As vistas 3D são anteriores ao último ajuste da serigrafia e ainda mostram a identificação completa no canto inferior esquerdo da face superior; o detalhe da identificação mostra a versão final, junto aos logotipos.
-- `bancada_referencia_autoral.png`: organização da bancada óptica de referência, válida para as duas versões.
