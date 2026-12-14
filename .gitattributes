@@ -26,3 +26,4 @@
 *.glb binary
 *.step -text
 *.stp -text
+hardware/fabricacao/PCBWay_V2_7/referencia/** -text

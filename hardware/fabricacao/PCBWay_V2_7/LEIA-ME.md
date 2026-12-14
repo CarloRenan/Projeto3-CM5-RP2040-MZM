@@ -8,10 +8,10 @@ Placa CM5_RP2040_MZM_12V da versão 2.0 (revisão de projeto V2.7): 135 × 100 m
 | --- | --- | --- |
 | Placa (PCB) | [Gerber_CM5_RP2040_MZM_V2_7.zip](Gerber_CM5_RP2040_MZM_V2_7.zip) | Pronto. São os 13 arquivos de [gerber](gerber), conferidos contra o PcbDoc |
 | Estêncil (Top e Bottom) | O mesmo zip, que inclui as camadas de pasta | Pronto |
-| Vias preenchidas (VIPPO) | [VIPPO.csv](../VIPPO.csv) | Enviar junto. Os Gerbers não marcam as 60 vias como preenchidas |
+| Vias preenchidas (VIPPO) | [VIPPO.csv](../VIPPO.csv) | Enviar junto. Lista só as 60 vias que precisam de VIPPO; os Gerbers não marcam essas vias como preenchidas |
 | Pontes de máscara finas | [Mask_webs.csv](../Mask_webs.csv) | Enviar para o aceite da fábrica |
 | Montagem (PCBA) | [BOM_PCBWay_CM5_RP2040_MZM_V2_7.xlsx](montagem/BOM_PCBWay_CM5_RP2040_MZM_V2_7.xlsx) | Pronta: 274 componentes (259 SMT e 15 THT) em 120 itens |
-| Montagem (PCBA) | Pick-and-place (posição e rotação) | **Falta.** Gerar no Altium (ver pendências) |
+| Montagem (PCBA) | [PickPlace_PCBWay_CM5_RP2040_MZM_V2_7.csv](montagem/PickPlace_PCBWay_CM5_RP2040_MZM_V2_7.csv) | Pronto: os mesmos 274 componentes da BOM (107 no Top e 167 no Bottom), com centro em mm, face e rotação do pick-and-place do Altium |
 | Especificação | [Fabricacao_PCBWay.md](../Fabricacao_PCBWay.md) | Preencher o pedido com esses parâmetros |
 | Desenho de fabricação (opcional) | [DWF.pdf](../../../docs/relatorios/PDF/DWF.pdf) | Gerado no Altium Draftsman: vistas, empilhamento, tabela com os 1.013 furos e BOM. Pode ir anexado ao pedido |
 
@@ -44,6 +44,23 @@ A planilha `CM5_RP2040_MZM_12V.xlsx` (BOM exportada do Altium) também é necess
 
 A BOM de `montagem/` foi gerada da [BOM do projeto](../../altium/BOM_PCB.csv) e das [coordenadas de montagem](../../montagem/Coordenadas_Montagem.csv). Ela deixa de fora SH500 e os 16 pontos de teste (variante "Not Fitted") e mantém C510. Nenhum código de fabricante diverge da planilha do Altium.
 
+### Arquivos enviados depois (13/12/2026, 21:24)
+
+| Arquivo | Necessário? | Destino |
+| --- | --- | --- |
+| Pick-and-place do Altium (`.csv` e `.txt`, 18:34, variante "Not Fitted") | Sim, para a montagem, mas não como está | Original em [referencia](referencia/PickPlace_Altium_Not_Fitted.csv); a versão de envio está em `montagem/` |
+| `CAMtastic2.Cam` | Não. É o documento de conferência do CAMtastic, que a fábrica não usa | [referencia](referencia/CAMtastic2.Cam) |
+| `VIPPO.csv` exportado do Altium | Não como lista de VIPPO. São as 908 vias da placa, todas com os mesmos atributos, sem indicar quais precisam de preenchimento | [referencia/Lista_vias_Altium_908.csv](referencia/Lista_vias_Altium_908.csv) |
+
+O pick-and-place do Altium confere com o PcbDoc: os 299 componentes têm a mesma posição, face e rotação, e as coordenadas batem com [Coordenadas_Montagem.csv](../../montagem/Coordenadas_Montagem.csv). Mas todos aparecem como "Fitted", inclusive SH500 (com "DNP" no comentário), os 16 pontos de teste e os furos H1–H8. Por isso, a versão de envio:
+
+- traz só os 274 componentes da BOM;
+- usa o centro do componente (Center-X/Y), que difere da origem em 11 peças: os conectores, os jumpers, SW1000 e U220;
+- converte mil para mm;
+- não traz o comentário, para que o "DNP" de C510 não apareça para a fábrica.
+
+O `CAMtastic2.Cam` mostra que a furação em NC Drill já foi gerada no Altium: `RoundHoles-Plated`, `RoundHoles-NonPlated`, `SlotHoles-Plated` e `BoardEdgeRout`. Os arquivos `.TXT` em si não vieram com ele.
+
 ## Conferência dos Gerbers
 
 | Verificação | Resultado |
@@ -62,10 +79,9 @@ Os arquivos foram gerados com a opção "[No Variations]". Isso não afeta a pla
 
 ## Pendências antes do pedido
 
-1. **Furação em Excellon.** O guia da PCBWay para o Altium pede os arquivos NC Drill. Em **File → Fabrication Outputs → NC Drill Files**, use mm, a mesma origem dos Gerbers e PTH e NPTH separados, e acrescente os arquivos ao zip. Os `.gbr` de furação têm os mesmos dados e podem ficar no zip.
-2. **Pick-and-place**, só para a montagem. Em **File → Assembly Outputs → Generates pick and place files**, gere um CSV em mm, com as faces Top e Bottom e a variante "Not Fitted". Compare o resultado com [Coordenadas_Montagem.csv](../../montagem/Coordenadas_Montagem.csv).
-3. **Corrigir a origem da BOM no Altium**, para que as próximas exportações saiam certas: retirar "DNP" da descrição de C510 e conferir TP500 e TP501 na variante. A folha de BOM do `DWF.pdf` também lista TP500 e TP501, e o carimbo do desenho mostra a versão do projeto como V1.0.
-4. **DRC.** O último DRC (10:15) é anterior ao salvamento das 10:25. Entre os dois só mudou o texto de identificação da serigrafia, e a folga dele foi conferida. Rodar o DRC de novo deixa o registro completo.
-5. **Aceite da PCBWay** por escrito para o ENIG, as 60 vias VIPPO e as pontes de máscara de 0,10 mm.
+1. **Furação em Excellon.** O guia da PCBWay para o Altium pede os arquivos NC Drill. Eles já foram gerados (ver o `CAMtastic2.Cam`): falta copiar para o zip os arquivos `CM5_RP2040_MZM_12V-RoundHoles-Plated.TXT`, `-RoundHoles-NonPlated.TXT` e `-SlotHoles-Plated.TXT`, da pasta `Project Outputs V2.7`. O `BoardEdgeRout` é opcional, porque o contorno já está no Profile. Os `.gbr` de furação têm os mesmos dados e podem ficar no zip.
+2. **Variante "Not Fitted" no Altium.** No pick-and-place, os 299 componentes saem como "Fitted", inclusive SH500 e os 16 pontos de teste. Na BOM exportada e na folha de BOM do `DWF.pdf`, SH500 já sai, mas TP500 e TP501 continuam. Confira, em **Project → Variants**, se SH500 e os 16 TPs estão como "Not Fitted" nessa variante, e gere o pick-and-place com ela. Aproveite para retirar "DNP" da descrição de C510. O carimbo do `DWF.pdf` também mostra a versão do projeto como V1.0.
+3. **DRC.** O último DRC (10:15) é anterior ao salvamento das 10:25. Entre os dois só mudou o texto de identificação da serigrafia, e a folga dele foi conferida. Rodar o DRC de novo deixa o registro completo.
+4. **Aceite da PCBWay** por escrito para o ENIG, as 60 vias VIPPO e as pontes de máscara de 0,10 mm.
 
 Referência: [como gerar Gerber e furação no Altium, PCBWay](https://www.pcbway.com/helpcenter/technical_support/Generate_gerber_file_from_Altium.html).

@@ -33,6 +33,7 @@ O histórico completo está no [CHANGELOG](CHANGELOG.md).
 | Ensaios de bancada | [Ler](docs/relatorios/PDF/Ensaios_de_Bancada_CM5_Photonic_Bias.pdf) | [DOCX](docs/relatorios/Word/Ensaios_de_Bancada_CM5_Photonic_Bias.docx) |
 | Simulações (LTspice e ngspice) | [Ler](docs/relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf) | [DOCX](docs/relatorios/Word/Relatorio_LTspice_CM5_RP2040_MZM.docx) |
 | Apresentação | [Ler](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pdf) | [PPTX](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pptx) |
+| Guia narrado em vídeo (12 min 45 s) | [Assistir](media/CM5_V2_0_Guia_Narrado.mp4) | – |
 
 [Desenho de fabricação e montagem (PDF)](docs/relatorios/PDF/DWF.pdf) · [Camadas de cobre e vistas 3D](docs/imagens/placa_v2)
 
