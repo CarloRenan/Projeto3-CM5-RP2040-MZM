@@ -64,6 +64,7 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 - Pacote de envio para a PCBWay (`hardware/fabricacao/PCBWay_V2_7`): Gerbers X2 exportados do Altium e conferidos contra o PcbDoc (contorno, 1.013 furos, máscara, pasta e serigrafia), BOM de montagem com os 274 componentes da variante e as saídas originais guardadas como referência.
 - Pick-and-place do Altium conferido contra o PcbDoc (299 componentes, mesma posição, face e rotação) e versão de envio para a PCBWay com os 274 componentes da BOM, em mm.
 - Guia narrado em vídeo da V2.0 (12 min 45 s) em `media/`, com legendas e capítulos.
+- Aula narrada sobre a teoria do MZM e o projeto da placa (26 min 18 s) em `media/`, com legendas e capítulos.
 
 ### Documentação, apresentação e simulações
 
