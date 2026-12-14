@@ -1,12 +1,12 @@
 # Pacote de fabricação para a PCBWay · V2.7
 
-Placa CM5_RP2040_MZM_12V da versão 2.0 (revisão de projeto V2.7): 135 × 100 mm, quatro camadas, componentes nas duas faces e entrada de 12 V. Os Gerbers foram exportados do Altium Designer 26.11.1 em 13/12/2026, às 18:08, a partir do PcbDoc atual (SHA-256 `9a391403…`).
+Placa CM5_RP2040_MZM_12V da versão 2.0 (revisão de projeto V2.7): 135 × 100 mm, quatro camadas, componentes nas duas faces e entrada de 12 V. Os Gerbers foram exportados do Altium Designer 26.11.1 em 13/12/2026, às 18:08, a partir do PcbDoc atual (SHA-256 `9a391403…`). A furação NC Drill (Excellon) foi exportada em 14/12/2026 e tem os mesmos 1.013 furos dos Gerbers.
 
 ## O que enviar
 
 | Pedido | Arquivo | Situação |
 | --- | --- | --- |
-| Placa (PCB) | [Gerber_CM5_RP2040_MZM_V2_7.zip](Gerber_CM5_RP2040_MZM_V2_7.zip) | Pronto. São os 13 arquivos de [gerber](gerber), conferidos contra o PcbDoc |
+| Placa (PCB) | [Gerber_CM5_RP2040_MZM_V2_7.zip](Gerber_CM5_RP2040_MZM_V2_7.zip) | Pronto. São os 13 Gerbers de [gerber](gerber) e os 5 arquivos de furação NC Drill de [furacao](furacao), todos conferidos |
 | Estêncil (Top e Bottom) | O mesmo zip, que inclui as camadas de pasta | Pronto |
 | Vias preenchidas (VIPPO) | [VIPPO.csv](../VIPPO.csv) | Enviar junto. Lista só as 60 vias que precisam de VIPPO; os Gerbers não marcam essas vias como preenchidas |
 | Pontes de máscara finas | [Mask_webs.csv](../Mask_webs.csv) | Enviar para o aceite da fábrica |
@@ -59,9 +59,23 @@ O pick-and-place do Altium confere com o PcbDoc: os 299 componentes têm a mesma
 - converte mil para mm;
 - não traz o comentário, para que o "DNP" de C510 não apareça para a fábrica.
 
-O `CAMtastic2.Cam` mostra que a furação em NC Drill já foi gerada no Altium: `RoundHoles-Plated`, `RoundHoles-NonPlated`, `SlotHoles-Plated` e `BoardEdgeRout`. Os arquivos `.TXT` em si não vieram com ele.
+O `CAMtastic2.Cam` mostra que a furação em NC Drill já tinha sido gerada no Altium: `RoundHoles-Plated`, `RoundHoles-NonPlated`, `SlotHoles-Plated` e `BoardEdgeRout`. Os arquivos em si vieram depois, em 14/12/2026 (abaixo).
 
-## Conferência dos Gerbers
+### Furação NC Drill (14/12/2026)
+
+| Arquivo | Necessário? | Destino |
+| --- | --- | --- |
+| `CM5_RP2040_MZM_12V-RoundHoles-Plated.TXT` | Sim: 999 furos metalizados redondos, que são as 908 vias e os 91 furos dos componentes de furo passante | [furacao](furacao) e zip |
+| `CM5_RP2040_MZM_12V-SlotHoles-Plated.TXT` | Sim: as 4 fendas metalizadas da carcaça do USB-C (J102), duas de 0,6 × 1,7 mm e duas de 0,6 × 1,4 mm | [furacao](furacao) e zip |
+| `CM5_RP2040_MZM_12V-RoundHoles-NonPlated.TXT` | Sim: os 10 furos não metalizados, H1–H4 (Ø 3,2 mm), H5–H8 (Ø 2,7 mm) e os 2 pinos do USB-C (Ø 0,65 mm) | [furacao](furacao) e zip |
+| `CM5_RP2040_MZM_12V.DRR` | Recomendado: relatório com as 12 ferramentas, os diâmetros e as quantidades | [furacao](furacao) e zip |
+| `CM5_RP2040_MZM_12V.LDP` | Recomendado: pares de camadas. Indica que os três arquivos atravessam a placa do Top ao Bottom | [furacao](furacao) e zip |
+| `CM5_RP2040_MZM_12V-BoardEdgeRout.TXT` | Não. Repete o contorno do Profile, como o caminho de uma fresa de Ø 5,08 mm | Só em [referencia](referencia/CM5_RP2040_MZM_12V-BoardEdgeRout.TXT) |
+| `CM5_RP2040_MZM_12V.DRL` | Não. É a mesma furação no formato binário EIA, que o Altium trata como legado. Há fábricas que recusam a placa quando ele vai junto com os `.TXT` | Só em [referencia](referencia/CM5_RP2040_MZM_12V.DRL) |
+
+Os `.TXT` estão em Excellon, em mm, com 4 inteiros e 4 decimais, zeros à esquerda mantidos (LZ) e a mesma origem dos Gerbers, no canto inferior esquerdo. Em mm, o NC Drill do Altium vai até 4 decimais e os Gerbers usam 5, mas as posições diferem no máximo 0,06 µm. A furação deve ser feita pelos `.TXT`. Os `.gbr` de furação têm os mesmos 1.013 furos e continuam no zip para conferência.
+
+## Conferência dos Gerbers e da furação
 
 | Verificação | Resultado |
 | --- | --- |
@@ -69,7 +83,8 @@ O `CAMtastic2.Cam` mostra que a furação em NC Drill já foi gerada no Altium: 
 | Formato | Gerber X2, mm, 4 inteiros e 5 decimais, origem no canto inferior esquerdo |
 | Contorno | Retângulo fechado de 135,000 × 100,000 mm |
 | Furação | 1.013 furos, com posições idênticas às do PcbDoc: 1.003 metalizados (908 vias de Ø 0,30 mm) e 10 não metalizados (H1–H4 de Ø 3,2 mm, H5–H8 de Ø 2,7 mm e 2 pinos do USB-C de Ø 0,65 mm) |
-| VIPPO | As 60 posições de `VIPPO.csv` coincidem com vias da furação |
+| Furação NC Drill | 1.013 furos em 12 ferramentas, os mesmos do `.DRR`. Posições e diâmetros iguais aos dos `.gbr` de furação, com diferença máxima de 0,06 µm. As 908 vias batem com a lista de vias do Altium e todos os furos ficam dentro do contorno |
+| VIPPO | As 60 posições de `VIPPO.csv` coincidem com vias da furação, nos Gerbers e no NC Drill |
 | Máscara | 584 aberturas no Top e 638 no Bottom, uma por pad; vias cobertas |
 | Pasta | Top: 466 aberturas, sem pasta nos 16 pontos de teste e com 4 janelas no pad térmico de U200. Bottom: 517 aberturas, nenhuma nos 16 pads de SH500, 2 em C509 e 1 no pad térmico de U600 |
 | Cobre | Todos os pads e vias presentes nas camadas externas e internas, mais um preenchimento de GND no Top em X 127,6–130,1 mm |
@@ -79,9 +94,8 @@ Os arquivos foram gerados com a opção "[No Variations]". Isso não afeta a pla
 
 ## Pendências antes do pedido
 
-1. **Furação em Excellon.** O guia da PCBWay para o Altium pede os arquivos NC Drill. Eles já foram gerados (ver o `CAMtastic2.Cam`): falta copiar para o zip os arquivos `CM5_RP2040_MZM_12V-RoundHoles-Plated.TXT`, `-RoundHoles-NonPlated.TXT` e `-SlotHoles-Plated.TXT`, da pasta `Project Outputs V2.7`. O `BoardEdgeRout` é opcional, porque o contorno já está no Profile. Os `.gbr` de furação têm os mesmos dados e podem ficar no zip.
-2. **Variante "Not Fitted" no Altium.** No pick-and-place, os 299 componentes saem como "Fitted", inclusive SH500 e os 16 pontos de teste. Na BOM exportada e na folha de BOM do `DWF.pdf`, SH500 já sai, mas TP500 e TP501 continuam. Confira, em **Project → Variants**, se SH500 e os 16 TPs estão como "Not Fitted" nessa variante, e gere o pick-and-place com ela. Aproveite para retirar "DNP" da descrição de C510. O carimbo do `DWF.pdf` também mostra a versão do projeto como V1.0.
-3. **DRC.** O último DRC (10:15) é anterior ao salvamento das 10:25. Entre os dois só mudou o texto de identificação da serigrafia, e a folga dele foi conferida. Rodar o DRC de novo deixa o registro completo.
-4. **Aceite da PCBWay** por escrito para o ENIG, as 60 vias VIPPO e as pontes de máscara de 0,10 mm.
+1. **Variante "Not Fitted" no Altium.** No pick-and-place, os 299 componentes saem como "Fitted", inclusive SH500 e os 16 pontos de teste. Na BOM exportada e na folha de BOM do `DWF.pdf`, SH500 já sai, mas TP500 e TP501 continuam. Confira, em **Project → Variants**, se SH500 e os 16 TPs estão como "Not Fitted" nessa variante, e gere o pick-and-place com ela. Aproveite para retirar "DNP" da descrição de C510. O carimbo do `DWF.pdf` também mostra a versão do projeto como V1.0.
+2. **DRC.** O último DRC (10:15) é anterior ao salvamento das 10:25. Entre os dois só mudou o texto de identificação da serigrafia, e a folga dele foi conferida. Rodar o DRC de novo deixa o registro completo.
+3. **Aceite da PCBWay** por escrito para o ENIG, as 60 vias VIPPO e as pontes de máscara de 0,10 mm.
 
 Referência: [como gerar Gerber e furação no Altium, PCBWay](https://www.pcbway.com/helpcenter/technical_support/Generate_gerber_file_from_Altium.html).

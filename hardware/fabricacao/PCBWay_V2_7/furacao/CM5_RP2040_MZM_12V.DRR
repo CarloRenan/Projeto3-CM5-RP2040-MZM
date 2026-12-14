@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: CM5_RP2040_MZM_12V.PcbDoc   14/12/2026  21:27:49
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : CM5_RP2040_MZM_12V-RoundHoles-Plated.TXT
+ASCII Non-Plated RoundHoles File : CM5_RP2040_MZM_12V-RoundHoles-NonPlated.TXT
+ASCII Plated SlotHoles File : CM5_RP2040_MZM_12V-SlotHoles-Plated.TXT
+EIA File   : CM5_RP2040_MZM_12V.DRL
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel             Hole Length           Drill Type  Via Type
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+T1      0.3mm (12mil)                                             Round             908       PTH        3467.00mm (136.50inch)  -                       Regular
+T2      0.6mm (24mil)                                             Slot              2         PTH        19.55mm (0.77inch)      1.7mm (67mil)           Regular
+T3      0.6mm (24mil)                                             Slot              2         PTH        18.92mm (0.74inch)      1.4mm (55mil)           Regular
+T4      0.75mm (30mil)                                            Round             2         PTH        2.00mm (0.08inch)       -                       Regular
+T5      0.95mm (37mil)                                            Round             4         PTH        7.50mm (0.30inch)       -                       Regular
+T6      1mm (39mil)                                               Round             63        PTH        500.49mm (19.70inch)    -                       Regular
+T7      1.4mm (55mil)                                             Round             2         PTH        3.81mm (0.15inch)       -                       Regular
+T8      1.5mm (59mil)                                             Round             4         PTH        98.23mm (3.87inch)      -                       Regular
+T9      1.7mm (67mil)                                             Round             16        PTH        149.04mm (5.87inch)     -                       Regular
+T10     0.65mm (26mil)                                            Round             2         NPTH       5.78mm (0.23inch)       -                       Regular
+T11     2.7mm (106mil)                                            Round             4         NPTH       114.00mm (4.49inch)     -                       Regular
+T12     3.2mm (126mil)                                            Round             4         NPTH       410.82mm (16.17inch)    -                       Regular
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1013
+
+Total Processing Time (hh:mm:ss) : 00:00:00

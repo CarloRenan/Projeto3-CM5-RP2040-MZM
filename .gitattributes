@@ -11,6 +11,9 @@
 *.csv -text
 *.gbr -text
 *.drl -text
+*.DRL binary
+*.DRR -text
+*.LDP -text
 *.kicad_pcb -text
 *.kicad_pro -text
 *.kicad_dru -text
@@ -27,3 +30,4 @@
 *.step -text
 *.stp -text
 hardware/fabricacao/PCBWay_V2_7/referencia/** -text
+hardware/fabricacao/PCBWay_V2_7/furacao/** -text

@@ -63,6 +63,7 @@ Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto 
 - Links dos documentos de fabricação e verificação ajustados para a estrutura do repositório.
 - Pacote de envio para a PCBWay (`hardware/fabricacao/PCBWay_V2_7`): Gerbers X2 exportados do Altium e conferidos contra o PcbDoc (contorno, 1.013 furos, máscara, pasta e serigrafia), BOM de montagem com os 274 componentes da variante e as saídas originais guardadas como referência.
 - Pick-and-place do Altium conferido contra o PcbDoc (299 componentes, mesma posição, face e rotação) e versão de envio para a PCBWay com os 274 componentes da BOM, em mm.
+- Furação NC Drill (Excellon) do Altium incluída no pacote da PCBWay e no zip de envio: furos metalizados, fendas do USB-C e furos não metalizados, com o relatório de ferramentas (`.DRR`) e os pares de camadas (`.LDP`). Os 1.013 furos conferem com o relatório, com os Gerbers de furação e com a lista de vias do Altium. A rota da borda e o `.DRL` binário ficaram só como referência.
 - Guia narrado em vídeo da V2.0 (12 min 45 s) em `media/`, com legendas e capítulos.
 - Aula narrada sobre a teoria do MZM e o projeto da placa (26 min 18 s) em `media/`, com legendas e capítulos.
 
