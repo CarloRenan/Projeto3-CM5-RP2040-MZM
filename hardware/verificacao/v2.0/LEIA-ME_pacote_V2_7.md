@@ -4,7 +4,7 @@
 
 **Revisão de engenharia para validação no Altium Designer** · 13/12/2026
 
-Abra [CM5_RP2040_MZM_12V.PrjPcb](../../altium/CM5_RP2040_MZM_12V.PrjPcb) com as 17 folhas e a [placa editável](../../altium/CM5_RP2040_MZM_12V.PcbDoc). A entrada de J200 é de 12 Vcc no pino 1 e GND no pino 2. A montagem usa as duas faces.
+Abra [CM5_RP2040_MZM_12V_PT.PrjPcb](../../altium/CM5_RP2040_MZM_12V_PT.PrjPcb) com as 17 folhas e a [placa editável](../../altium/CM5_RP2040_MZM_12V.PcbDoc). A entrada de J200 é de 12 Vcc no pino 1 e GND no pino 2. A montagem usa as duas faces.
 
 A V2.7 reserva Ø 6 mm em H5 a H8 nas duas faces, adota a antena externa e retira a pasta de SH500 na montagem DNP. Confira o [mapa dos quatro furos](../../montagem/Mapa_Ferragem_V2_7.png). O [roteiro de fechamento](Fechamento_Altium.md) cobre o Repour All, o DRC, o ERC, a fabricação e o SHA-256. Todas essas etapas nativas estão pendentes.
 

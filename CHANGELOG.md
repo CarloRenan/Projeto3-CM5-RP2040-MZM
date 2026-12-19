@@ -4,6 +4,12 @@
 
 Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto V2.7, gravada na serigrafia da face inferior.
 
+### Esquemáticos em português (19/12/2026)
+
+- As 17 folhas foram traduzidas e renomeadas, e o projeto passou a ser `CM5_RP2040_MZM_12V_PT.PrjPcb`, com novos modelos de folha A2 e A3. O circuito não mudou: os 291 componentes e os 1.069 pinos estão nas mesmas 167 redes do PcbDoc, com os mesmos nomes. O PcbDoc, as bibliotecas e o BomDoc são os mesmos arquivos.
+- A folha Notes, que só tinha o carimbo, virou o diagrama de blocos. Os carimbos passaram a indicar V2.0 (antes V1.4), e 275 componentes ganharam o parâmetro `ValorEsquema`, que mostra o valor no desenho. A coluna de folhas da BOM e da tabela de conectividade usa os nomes novos.
+- Nomes antigos e novos: Top_Level → 01_Hierarquia; Notes → 02_Diagrama_de_Blocos; Power_Input_5V → 03_Entrada_12V_e_Fonte_5V; Power_Neg15 → 04_Fonte_Simétrica_15V; Power_Analog → 05_Fontes_Analógicas; CM5_GPIO → 06_CM5_GPIO_e_Alimentação; CM5_HighSpeed → 07_CM5_Alta_Velocidade; CM5_Boot_USB → 08_CM5_Partida_e_USB; MCU_RP2040 → 09_Controle_RP2040; ADC → 10_Aquisição_ADC; TIA → 11_Fotodetector_e_TIA; DAC_Reference → 12_DAC_e_Referência; Bias_I, Bias_Q e Bias_PHI → 13_Polarização_I, 14_Polarização_Q e 15_Polarização_de_Fase; Safety_Window → 16_Janela_de_Tensão; Safety_Watchdog → 17_Supervisão_dos_Relés.
+
 ### Placa e layout
 
 - Contorno de 120 × 90 mm para **135 × 100 mm**, com as mesmas quatro camadas (Top, GND L2, GND L3 e Bottom) e 1,6 mm de espessura.

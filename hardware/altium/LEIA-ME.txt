@@ -1,0 +1,73 @@
+﻿PROJETO 3   |   CM5 / RP2040 / MZM-IQ   |   V2.0   |   PCB V2.7
+Projeto Altium com 17 folhas em português                        16/12/2026
+
+COMO ABRIR
+
+1. Extraia a pasta inteira do ZIP, incluindo a subpasta Templates.
+2. No Altium Designer, abra CM5_RP2040_MZM_12V_PT.PrjPcb.
+3. Comece pela folha 01_Hierarquia.SchDoc. Para uma visão funcional
+   do conjunto, consulte 02_Diagrama_de_Blocos.SchDoc.
+4. Para executar o ERC nativo, use Project > Validate PCB Project
+   e confira as mensagens no painel Messages.
+
+O pacote reúne os 22 documentos listados no projeto. São 17 esquemáticos,
+a placa, três bibliotecas de footprints e o documento de BOM. Os modelos
+de folha A2 e A3 ficam em Templates. O PDF de consulta é distribuído
+separadamente.
+
+LEITURA
+
+O campo Arquivo do carimbo usa o parâmetro editável Arquivo da folha.
+Na folha 05, por exemplo, o valor é 05_Fontes_Analógicas.SchDoc.
+Se renomear uma folha, atualize o parâmetro e o vínculo na hierarquia.
+
+A folha de hierarquia usa A2 e as demais usam A3. O campo ValorEsquema
+mostra o valor ou a função no desenho. Os parâmetros Comment, fabricante,
+MPN e os vínculos de footprint conservam os dados da versão de origem.
+O campo Revisor está como “A definir”. A data identifica a revisão gráfica.
+No PDF, clique em um bloco na folha 1 para abrir a folha correspondente.
+Clique no logotipo das demais folhas para voltar à hierarquia.
+
+VERIFICAÇÃO INDEPENDENTE
+
+As 17 folhas têm o mesmo nome no arquivo, no projeto e no carimbo.
+Os 16 símbolos da hierarquia apontam para as folhas correspondentes.
+As 173 entradas de folha coincidem com as 173 portas de 68 redes entre
+folhas. Os identificadores dos componentes e os modelos de PCB conferem
+com o PcbDoc e com as bibliotecas incluídas.
+
+A comparação dos fios, junções, rótulos e pinos com os pads da placa e
+a tabela de conectividade encontrou zero divergências em 1.069 pinos de
+291 componentes. São 885 pinos conectados e 184 sem conexão. H1 a H8
+são furos mecânicos da placa. Das 169 redes cadastradas no PcbDoc, 167
+têm pads associados. XTAL2 e N15_FUSED constam no cadastro sem pads.
+
+Os CSVs de conectividade e das duas listas de materiais usam os nomes
+das folhas em português e o SHA-256 da placa incluída. O PcbDoc, as
+três PcbLib e o BomDoc conferem byte a byte pelo SHA-256 do inventário
+da branch V2.0, no commit 558507b26b44b0ace7d26951878081b559a20c59.
+
+SHA-256 de CM5_RP2040_MZM_12V.PcbDoc
+9a391403e1044f90b2d8880ca4df8502cd9febaef333d05c2993968b522d4160
+
+A revisão gráfica anterior manteve 184 diretivas No ERC em pinos NC
+e 20 nas redes originais.
+Essa revisão retirou as seis diretivas sem vínculo com pino, fio ou rótulo. Posições
+originais em unidades internas do SchDoc, por identificador de objeto
+
+  09_Controle_RP2040.SchDoc          EQVSMHHU    X 1239   Y  465
+  09_Controle_RP2040.SchDoc          RARNGYTE    X  590   Y  677
+  09_Controle_RP2040.SchDoc          ZQHBLYBD    X  190   Y  677
+  11_Fotodetector_e_TIA.SchDoc       GUZNXSQK    X 1305   Y  563
+  11_Fotodetector_e_TIA.SchDoc       VUKKAJDU    X  203   Y  333
+  16_Janela_de_Tensão.SchDoc         LAJVXHQH    X  146   Y  855
+
+O PDF é uma prévia vetorial independente. A renderização, o ERC e o
+DRC nativos no Altium Designer estão pendentes nesta entrega.
+
+FONTES
+
+Projeto-base, branch V2.0
+https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/tree/V2.0/hardware/altium
+Referência gráfica e carimbo
+https://github.com/CarloRenan/PCB_Project_Source_IoT/tree/main/Schematics

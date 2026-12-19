@@ -31,3 +31,4 @@
 *.stp -text
 hardware/fabricacao/PCBWay_V2_7/referencia/** -text
 hardware/fabricacao/PCBWay_V2_7/furacao/** -text
+hardware/altium/LEIA-ME.txt -text

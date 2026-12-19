@@ -43,10 +43,10 @@ Os relatórios e a apresentação foram reescritos para a V2.0 a partir do PcbDo
 
 ## Arquivos da placa
 
-- **Projeto Altium:** [`hardware/altium/CM5_RP2040_MZM_12V.PrjPcb`](hardware/altium/CM5_RP2040_MZM_12V.PrjPcb)
+- **Projeto Altium:** [`hardware/altium/CM5_RP2040_MZM_12V_PT.PrjPcb`](hardware/altium/CM5_RP2040_MZM_12V_PT.PrjPcb)
 - **Layout da PCB:** [`hardware/altium/CM5_RP2040_MZM_12V.PcbDoc`](hardware/altium/CM5_RP2040_MZM_12V.PcbDoc)
 - **Bibliotecas:** [`CM5_Projeto_R6.PcbLib`](hardware/altium/CM5_Projeto_R6.PcbLib), [`V13_ECO.PcbLib`](hardware/altium/V13_ECO.PcbLib) e [`V16_Diodos.PcbLib`](hardware/altium/V16_Diodos.PcbLib)
-- **Esquemáticos, BOM, conectividade e modelos de folha VIRTUS CC:** [hardware/altium](hardware/altium)
+- **Esquemáticos (17 folhas em português), BOM, conectividade e modelos de folha VIRTUS CC:** [hardware/altium](hardware/altium)
 - **Montagem (coordenadas, polaridade, fixação do CM5):** [hardware/montagem](hardware/montagem)
 - **Fabricação (PCBWay, VIPPO, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao), com o [pacote de envio para a PCBWay](hardware/fabricacao/PCBWay_V2_7/LEIA-ME.md)
 - **Verificação da V2.0 (DRC do Altium e conferências):** [hardware/verificacao/v2.0](hardware/verificacao/v2.0)

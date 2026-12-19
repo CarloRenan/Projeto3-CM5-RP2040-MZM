@@ -51,7 +51,7 @@ PrefsVaultGUID=
 PrefsRevisionGUID=
 
 [Document1]
-DocumentPath=Top_Level.SchDoc
+DocumentPath=01_Hierarquia.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -68,7 +68,7 @@ GenerateClassCluster=0
 DocumentUniqueId=QPIVWWHU
 
 [Document2]
-DocumentPath=Power_Input_5V.SchDoc
+DocumentPath=03_Entrada_12V_e_Fonte_5V.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -85,7 +85,7 @@ GenerateClassCluster=0
 DocumentUniqueId=TILOESQS
 
 [Document3]
-DocumentPath=Power_Analog.SchDoc
+DocumentPath=05_Fontes_Analógicas.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -102,7 +102,7 @@ GenerateClassCluster=0
 DocumentUniqueId=MQAXJCPL
 
 [Document4]
-DocumentPath=CM5_GPIO.SchDoc
+DocumentPath=06_CM5_GPIO_e_Alimentação.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -119,7 +119,7 @@ GenerateClassCluster=0
 DocumentUniqueId=DQZEMKCE
 
 [Document5]
-DocumentPath=CM5_HighSpeed.SchDoc
+DocumentPath=07_CM5_Alta_Velocidade.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -136,7 +136,7 @@ GenerateClassCluster=0
 DocumentUniqueId=ULLOPKNL
 
 [Document6]
-DocumentPath=CM5_Boot_USB.SchDoc
+DocumentPath=08_CM5_Partida_e_USB.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -153,7 +153,7 @@ GenerateClassCluster=0
 DocumentUniqueId=DRAHBWOD
 
 [Document7]
-DocumentPath=MCU_RP2040.SchDoc
+DocumentPath=09_Controle_RP2040.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -170,7 +170,7 @@ GenerateClassCluster=0
 DocumentUniqueId=URUTOETM
 
 [Document8]
-DocumentPath=ADC.SchDoc
+DocumentPath=10_Aquisição_ADC.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -187,7 +187,7 @@ GenerateClassCluster=0
 DocumentUniqueId=GNSDGARR
 
 [Document9]
-DocumentPath=TIA.SchDoc
+DocumentPath=11_Fotodetector_e_TIA.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -204,7 +204,7 @@ GenerateClassCluster=0
 DocumentUniqueId=UHKFRBJY
 
 [Document10]
-DocumentPath=DAC_Reference.SchDoc
+DocumentPath=12_DAC_e_Referência.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -221,7 +221,7 @@ GenerateClassCluster=0
 DocumentUniqueId=XOQRHCHY
 
 [Document11]
-DocumentPath=Bias_I.SchDoc
+DocumentPath=13_Polarização_I.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -238,7 +238,7 @@ GenerateClassCluster=0
 DocumentUniqueId=CZTRWCHJ
 
 [Document12]
-DocumentPath=Bias_Q.SchDoc
+DocumentPath=14_Polarização_Q.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -255,7 +255,7 @@ GenerateClassCluster=0
 DocumentUniqueId=ODYHTQJH
 
 [Document13]
-DocumentPath=Bias_PHI.SchDoc
+DocumentPath=15_Polarização_de_Fase.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -272,7 +272,7 @@ GenerateClassCluster=0
 DocumentUniqueId=ABKGDTQT
 
 [Document14]
-DocumentPath=Safety_Window.SchDoc
+DocumentPath=16_Janela_de_Tensão.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -289,7 +289,7 @@ GenerateClassCluster=0
 DocumentUniqueId=MVZPLEUN
 
 [Document15]
-DocumentPath=Safety_Watchdog.SchDoc
+DocumentPath=17_Supervisão_dos_Relés.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -306,7 +306,7 @@ GenerateClassCluster=0
 DocumentUniqueId=OSMVOZMU
 
 [Document16]
-DocumentPath=Notes.SchDoc
+DocumentPath=02_Diagrama_de_Blocos.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -357,7 +357,7 @@ GenerateClassCluster=0
 DocumentUniqueId=4F6F1603
 
 [Document19]
-DocumentPath=Power_Neg15.SchDoc
+DocumentPath=04_Fonte_Simétrica_15V.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
