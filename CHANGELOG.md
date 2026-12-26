@@ -26,7 +26,7 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 
 ### Esquemáticos
 
-- Nova folha 18_Telas. O carimbo das 18 folhas indica V2.1, PCB V2.8 e 26/12/2026.
+- Nova folha 18_Telas. O carimbo das 18 folhas indica V2.1, PCB V2.8 e 26/12/2026, com a identificação "CM5 / RP2040 / MZM-IQ".
 - Saíram os textos explicativos das folhas 02, 06, 07, 08 e 18. As ligações são as mesmas: 379 componentes e 1.338 pinos.
 
 ### Componentes
@@ -47,14 +47,14 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 
 ### Verificação e fabricação
 
-- DRC nativo do Altium em 26/12/2026, depois do Repour All, com 0 violações e 0 avisos. Depois dele, só mudaram três textos da serigrafia, dois no Top e um no Bottom.
+- DRC nativo do Altium em 26/12/2026, às 11:11, com os planos preenchidos: 88 regras, 0 violações e 0 avisos.
 - Conferência independente do PcbDoc com 0 folgas abaixo da regra, 0 redes abertas e 0 divergências entre esquemático e placa.
 - Gerbers X2, furação NC Drill e pick-and-place exportados do Altium em 26/12/2026, às 11:05, e conferidos com o PcbDoc. Antes do pedido faltam três correções, descritas em `hardware/fabricacao/PCBWay_V2_8/LEIA-ME.md`.
 - BOM de montagem no formato da PCBWay, com os 353 componentes e as duas barras do Pico, e especificação com o empilhamento de seis camadas.
 
 ### Documentação
 
-- Desenho da placa feito no Altium Draftsman (`docs/relatorios/PDF/DWF.pdf`) e imagens das seis camadas de cobre.
+- Desenho da placa feito no Altium Draftsman (`docs/relatorios/PDF/DWF.pdf`), vistas 3D da placa e imagens das seis camadas de cobre.
 - Os relatórios, a apresentação e a planilha de componentes ainda são os da V2.0 e ficaram na branch `V2.0`.
 - As simulações são as da V2.0. Só C501 e C213 têm valor diferente na V2.1.
 

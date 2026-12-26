@@ -14,7 +14,7 @@ Placa CM5_RP2040_MZM_12V da versão 2.1 (revisão de projeto V2.8): 145 × 105 m
 | Pontes de máscara finas | [Mask_webs.csv](../Mask_webs.csv) | Pronta. Enviar para o aceite da fábrica |
 | Lista de peças | [BOM_PCBWay_CM5_RP2040_MZM_V2_8.xlsx](montagem/BOM_PCBWay_CM5_RP2040_MZM_V2_8.xlsx) | Pronta: 353 componentes e as duas barras do Pico |
 | Posições de montagem | [PickPlace_PCBWay_CM5_RP2040_MZM_V2_8.csv](montagem/PickPlace_PCBWay_CM5_RP2040_MZM_V2_8.csv) | Pronta: os mesmos 353 componentes, com o centro em mm, a face e a rotação do Altium |
-| Desenhos de montagem | [Top](../../montagem/Montagem_Top_V2_8.pdf) e [Bottom](../../montagem/Montagem_Bottom_V2_8.pdf) | Prontos |
+| Desenhos de montagem | [Top](../../montagem/Montagem_Top_V2_8.pdf) e [Bottom](../../montagem/Montagem_Bottom_V2_8.pdf) | Servem para a montagem. Serão refeitos, porque ainda mostram a identificação antiga da placa |
 | Especificação | [Fabricacao_PCBWay.md](../Fabricacao_PCBWay.md) | Preencher o pedido com esses parâmetros |
 | Desenho da placa (opcional) | [DWF.pdf](../../../docs/relatorios/PDF/DWF.pdf) | Vistas, camadas, empilhamento e tabela com os 1.334 furos. A lista de componentes da folha 3 está incompleta: usar a lista de peças acima |
 

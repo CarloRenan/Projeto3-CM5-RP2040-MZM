@@ -9,12 +9,12 @@ As medições foram feitas lendo a geometria direto do arquivo binário do PcbDo
 
 | Item | Resultado |
 | --- | --- |
-| Relatório | [DRC_Altium_V2_8.html](DRC_Altium_V2_8.html), de 26/12/2026 às 09:08:03, depois do Repour All |
+| Relatório | [DRC_Altium_V2_8.html](DRC_Altium_V2_8.html), de 26/12/2026 às 11:11:46, com os planos preenchidos e os textos finais da serigrafia |
 | Violações | 0 |
 | Avisos | 0 |
-| Regras | Folga, curto-circuito, redes não roteadas, larguras, vias, máscara, pasta, furos, serigrafia, componentes, altura e outras, na lista de [Regras_Altium.csv](Regras_Altium.csv) |
+| Regras | 88: folga, curto-circuito, redes não roteadas, larguras, vias, máscara, pasta, furos, serigrafia, componentes, altura e outras, na lista de [Regras_Altium.csv](Regras_Altium.csv) |
 
-O PcbDoc foi salvo depois desse DRC. Entre os dois, só mudaram dois textos da serigrafia superior: a identificação da placa, que ficou mais curta e foi para perto dos logotipos, e o rótulo −11V dos LEDs, que andou 0,15 mm em X e em Y. Trilhas, vias, ilhas e contornos dos planos são os mesmos, e os dois textos continuam dentro das folgas de serigrafia. Depois desse PcbDoc, a identificação da face inferior também foi encurtada para "CM5 / RP2040 / MZM-IQ", e os Gerbers já trazem o texto novo.
+O DRC foi rodado na placa aberta no Altium, seis minutos depois da exportação dos Gerbers. O PcbDoc publicado aqui é o das 10:15. Pelos Gerbers, a placa daquele momento só difere dele no preenchimento dos planos e na identificação da face inferior, que passou a ser "CM5 / RP2040 / MZM-IQ".
 
 **O cobre dos planos não ficou salvo nesse arquivo.** Ele está nos Gerbers exportados às 11:05. Antes de exportar de novo, rode Tools » Polygon Pours » Repour All, repita o DRC e salve.
 

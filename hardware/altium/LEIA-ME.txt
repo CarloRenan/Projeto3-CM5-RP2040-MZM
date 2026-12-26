@@ -17,7 +17,8 @@ Templates.
 O QUE MUDOU EM RELAÇÃO À V2.0
 
 A folha 18_Telas e a biblioteca Telas_V28 são novas. O carimbo das 18
-folhas indica V2.1, PCB V2.8 e 26/12/2026.
+folhas indica V2.1, PCB V2.8 e 26/12/2026, com a identificação
+"CM5 / RP2040 / MZM-IQ".
 
 Sete componentes têm código de compra novo, no mesmo encapsulamento:
 F100, C504, U1101, U1102, D100, D300 e Y400. O esquemático e as duas

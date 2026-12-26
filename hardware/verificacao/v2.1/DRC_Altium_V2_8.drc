@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
 PCB File : C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc
 Date     : 26/12/2026
-Time     : 09:08:03
+Time     : 11:11:46
 
 Processing Rule : Clearance Constraint (Gap=0.15mm) (All),(All)
 Rule Violations :0
@@ -270,4 +270,4 @@ Rule Violations :0
 
 Violations Detected : 0
 Waived Violations : 0
-Time Elapsed        : 00:03:12
+Time Elapsed        : 00:04:02

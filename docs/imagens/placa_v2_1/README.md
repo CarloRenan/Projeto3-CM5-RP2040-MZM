@@ -1,10 +1,12 @@
 # Imagens da placa V2.1
 
+![Vista 3D da placa montada](Placa_V2_1_3D_Perspectiva.png)
+
 | Face superior | Face inferior |
 | --- | --- |
 | ![Face superior em 3D](Placa_V2_1_3D_Top.png) | ![Face inferior em 3D](Placa_V2_1_3D_Bottom.png) |
 
-As duas vistas vêm do [desenho da placa](../../relatorios/PDF/DWF.pdf), feito no Altium Draftsman.
+As três vistas são capturas 3D do Altium Designer, de 26/12/2026. O cursor do programa foi retirado das imagens.
 
 ## Camadas de cobre
 

@@ -6,6 +6,8 @@ Placa-base com Raspberry Pi Compute Module 5 (CM5) e Raspberry Pi Pico (RP2040) 
 
 A V2.1 acrescenta à V2.0 três opções de tela: SPI, DSI e HDMI. A placa tem contorno retangular de **145 × 105 mm**, seis camadas de cobre, montagem nas duas faces e **entrada única de 12 V** no borne J200. Ela corresponde à revisão de projeto **V2.8**. Na serigrafia das duas faces, a identificação é só "CM5 / RP2040 / MZM-IQ", sem o número da revisão.
 
+![Vista 3D da placa V2.1 montada](docs/imagens/placa_v2_1/Placa_V2_1_3D_Perspectiva.png)
+
 | Face superior | Face inferior |
 | --- | --- |
 | ![Face superior em 3D](docs/imagens/placa_v2_1/Placa_V2_1_3D_Top.png) | ![Face inferior em 3D](docs/imagens/placa_v2_1/Placa_V2_1_3D_Bottom.png) |
@@ -31,7 +33,7 @@ O histórico completo está no [CHANGELOG](CHANGELOG.md).
 | Uso das três telas no Raspberry Pi OS | [Guia](software/raspberry_pi_os/LEIA-ME.md) |
 | Limites de corrente das telas e do conversor de 5 V | [Nota técnica](docs/notas_tecnicas/Potencia_e_limites.md) |
 | Ensaio do barramento de 5 V e do USB | [Plano](docs/notas_tecnicas/Plano_de_ensaio_5V.md) |
-| Vistas das duas faces e das seis camadas de cobre | [Imagens](docs/imagens/placa_v2_1) |
+| Vistas 3D da placa e as seis camadas de cobre | [Imagens](docs/imagens/placa_v2_1) |
 | Desenho da placa: vistas, camadas, empilhamento e furos | [PDF](docs/relatorios/PDF/DWF.pdf) |
 
 Os relatórios e a apresentação ainda são os da V2.0 e continuam na [branch V2.0](https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/tree/V2.0/docs/relatorios). Eles descrevem a placa sem as telas.
