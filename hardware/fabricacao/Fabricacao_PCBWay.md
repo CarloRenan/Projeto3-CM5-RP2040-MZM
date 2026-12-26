@@ -53,6 +53,7 @@ Os valores vêm de um modelo bidimensional com Dk de 4,2 e sem a máscara ([tabe
 - As abas do J1203 (Molex 105057-0001) têm pouca folga nos rasgos. Conferir a dimensão acabada depois da metalização.
 - As 32 vias a preencher estão em [VIPPO.csv](VIPPO.csv), por X, Y e rede. Doze delas ficam sob o pad térmico do U200. As outras 1.166 recebem só a máscara, nas duas faces.
 - As pontes de máscara mais finas estão em [Mask_webs.csv](Mask_webs.csv).
+- Nas camadas internas, os planos chegam a 0,15 mm da borda dos dez furos não metalizados, menos que os 8 mil (0,20 mm) que a PCBWay pede no processo normal de seis camadas. A correção para 0,35 mm está descrita em [Antes do pedido](PCBWay_V2_8/LEIA-ME.md#antes-do-pedido).
 - A janela da antena do CM5, de X 32,30 a 47,30 mm e Y 38,80 a 46,80 mm, fica sem cobre nas seis camadas. O substrato permanece inteiro.
 
 ## Montagem

@@ -1,11 +1,11 @@
 Altium Designer Pick and Place Locations
-C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\fabricação\Pick Place\Pick Place for CM5_RP2040_MZM_12V.txt
+C:\Users\Renan\Downloads\1\Pick Place\Pick Place for CM5_RP2040_MZM_12V.txt
 
 ========================================================================================================================
 File Design Information:
 
 Date:       26/12/26
-Time:       10:40
+Time:       11:05
 Revision:   Not in VersionControl
 Variant:    No variations
 Units used: mil

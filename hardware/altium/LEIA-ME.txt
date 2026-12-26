@@ -32,6 +32,11 @@ O PcbDoc está salvo sem o preenchimento dos planos. Ao abrir, use
 Tools > Polygon Pours > Repour All. Sem isso, as camadas de GND e a
 área de 5 V aparecem vazias, e os Gerbers saem sem elas.
 
+Os Gerbers de hardware/fabricacao saíram de uma versão um pouco mais
+nova da placa, com os planos preenchidos. A única outra diferença é o
+texto de identificação da face inferior, agora só "CM5 / RP2040 /
+MZM-IQ".
+
 VERIFICAÇÃO
 
 Os 1.338 pinos de 379 componentes coincidem com as ilhas da placa. São

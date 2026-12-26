@@ -2,7 +2,7 @@
 
 ## V2.1 — 26 de dezembro de 2026
 
-Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão de projeto V2.8, gravada na serigrafia da face inferior. O nome interno da montagem aprovada é E17.
+Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão de projeto V2.8. O nome interno da montagem aprovada é E17.
 
 ### Placa e layout
 
@@ -12,7 +12,7 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 - **1.198 vias**, todas de 0,30/0,60 mm, das quais 746 de GND. Na V2.0 eram 908 e 450. As vias que exigem preenchimento (VIPPO) caíram de 60 para 32.
 - O CM5 e a maior parte das peças da V2.0 andaram 10 mm em X. A janela sem cobre da antena agora vai de X 32,3 a 47,3 mm e de Y 38,8 a 46,8 mm, nas seis camadas.
 - Três fiduciais por face e marca de polaridade em 111 peças.
-- Identificação da face superior reduzida a "CM5 / RP2040 / MZM-IQ" e colocada junto aos logotipos, como na V2.0.
+- Identificação das duas faces reduzida a "CM5 / RP2040 / MZM-IQ". Na face superior, ela fica junto aos logotipos, como na V2.0. O número da revisão não aparece mais na serigrafia.
 - Os circuitos da V2.0 mantêm as mesmas ligações: dos componentes comuns às duas versões, só mudaram 41 pinos do CM5 que estavam sem uso e agora atendem às telas.
 
 ### Telas
@@ -47,13 +47,14 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 
 ### Verificação e fabricação
 
-- DRC nativo do Altium em 26/12/2026, depois do Repour All, com 0 violações e 0 avisos. Depois dele, só mudaram dois textos da serigrafia superior.
+- DRC nativo do Altium em 26/12/2026, depois do Repour All, com 0 violações e 0 avisos. Depois dele, só mudaram três textos da serigrafia, dois no Top e um no Bottom.
 - Conferência independente do PcbDoc com 0 folgas abaixo da regra, 0 redes abertas e 0 divergências entre esquemático e placa.
-- Furação NC Drill e pick-and-place exportados do Altium e conferidos com o PcbDoc. Os Gerbers ainda não foram exportados.
+- Gerbers X2, furação NC Drill e pick-and-place exportados do Altium em 26/12/2026, às 11:05, e conferidos com o PcbDoc. Antes do pedido faltam três correções, descritas em `hardware/fabricacao/PCBWay_V2_8/LEIA-ME.md`.
 - BOM de montagem no formato da PCBWay, com os 353 componentes e as duas barras do Pico, e especificação com o empilhamento de seis camadas.
 
 ### Documentação
 
+- Desenho da placa feito no Altium Draftsman (`docs/relatorios/PDF/DWF.pdf`) e imagens das seis camadas de cobre.
 - Os relatórios, a apresentação e a planilha de componentes ainda são os da V2.0 e ficaram na branch `V2.0`.
 - As simulações são as da V2.0. Só C501 e C213 têm valor diferente na V2.1.
 
