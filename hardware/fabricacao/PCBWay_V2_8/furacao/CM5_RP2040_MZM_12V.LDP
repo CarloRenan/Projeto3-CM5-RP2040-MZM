@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=cm5_rp2040_mzm_12v-roundholes.txt|DrillLayers=gtl,g1,g2,g3,g4,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=cm5_rp2040_mzm_12v-slotholes.txt|DrillLayers=gtl,g1,g2,g3,g4,gbl

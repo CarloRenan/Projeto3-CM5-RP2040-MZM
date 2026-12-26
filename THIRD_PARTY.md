@@ -6,6 +6,8 @@ Os modelos mecânicos, macromodelos e bibliotecas preservam suas identificaçõe
 | --- | --- |
 | Modelo STEP detalhado do CM5 | EDATEC, conforme `docs/modelos_referencia/Origem_STEP_CM5.txt` |
 | Modelos do Pico, do conector BergStak e do CM5 com cores (`hardware/modelos_3d`) | Bibliotecas fornecidas para o projeto; identificações preservadas nos arquivos |
+| Modelos dos componentes das telas (`hardware/modelos_3d/telas`) | Bibliotecas do KiCad, CC BY-SA 4.0 com exceção para projetos, conforme `hardware/modelos_3d/telas/Licenca_KiCad.md`. Os de DGN8, DYA2 e T491_A foram reconstruídos no projeto |
+| Modelos do J1202 e do J1203, incorporados ao PcbDoc | Yamaichi Electronics e Molex |
 | Macromodelos OPA380 e OPA197 (`simulacoes/modelos`) | Texas Instruments; versões e condições de uso em `simulacoes/modelos/ORIGEM_E_CONDICOES.txt` e nos cabeçalhos dos arquivos |
 | Layout do CM5 por engenharia reversa, usado para localizar a antena | schlae, https://github.com/schlae/cm5-reveng |
 | Datasheet do CM5 (antena, empilhamento e fixação) | Raspberry Pi Ltd., https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-8-cm5-datasheet.pdf |

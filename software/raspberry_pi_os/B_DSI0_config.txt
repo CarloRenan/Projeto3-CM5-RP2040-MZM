@@ -1,0 +1,5 @@
+# Raspberry Pi Touch Display 2 de 7 polegadas. Mantenha uma única linha de KMS.
+[all]
+display_auto_detect=0
+dtoverlay=vc4-kms-v3d
+dtoverlay=vc4-kms-dsi-ili9881-7inch,dsi0

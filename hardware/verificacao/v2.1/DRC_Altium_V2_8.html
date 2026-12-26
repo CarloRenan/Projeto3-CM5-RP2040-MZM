@@ -1,0 +1,624 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">26/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">09:08:03</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:03:12</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc" class="file"><acronym title="C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc">C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+</table>
+</td>
+</table><a name="IDU2350P3WVBJJCRP3EDNTXJ0B5PV25CMH1XHPUSDHLUMKBNISAYZN"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4FEJI4ROJHTKICGTRPYWNHKAHOIAFG43ZACRRJNZN4FOSV3EEX0J">Clearance Constraint (Gap=0.15mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQGBBPHNIR10VZPL3PFNSJ2FSB3HYS4UKWDT3HPAYKSXXU0EWQWO">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWYOCBJKSD2C1MJTX0EQT1A1CRKC1KZPH2IKRJKDRHGSTSVDWWO5N">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTIP3YJSCP4BTBKPPQ25OYW1RZGAQ5LODMP3LLZJSCTRXCZAYHG5O">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQGZ0P1M22BEAEDARS3UMXCB4BLQBCUIT2XRJRHNJKQIWJF5YNDUM">Width Constraint (Min=0.5mm) (Max=2.5mm) (Preferred=0.5mm) (((InNet('+11VA') Or InNet('-11VA') Or InNet('AVDD5') Or InNet('INT_N15') Or InNet('INT_P15') Or InNet('PER_3V3') Or InNet('VIN_N')) And Not ((InNet('+11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1566.5354,1018.7008,1614.5669,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(5077.1658,1668.8976,5125.1973,1716.9291) Or InRegionAbsolute(5094.5945,1184.6457,5142.6260,1232.6772) Or InRegionAbsolute(5092.4788,690.7256,5140.5102,738.7571) Or InRegionAbsolute(3985.2366,377.5591,4033.2681,425.5906) Or InRegionAbsolute(4982.8740,1679.0803,5030.9055,1727.1118) Or InRegionAbsolute(5020.6201,1201.3650,5068.6516,1249.3965) Or InRegionAbsolute(5018.4799,727.3642,5066.5114,775.3957))))) Or (InNet('-11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1657.5788,1097.6370,1705.6102,1145.6685))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4695.2756,1765.7480,4743.3071,1813.7795) Or InRegionAbsolute(4715.8752,1275.4850,4763.9067,1323.5165) Or InRegionAbsolute(4719.4579,797.8126,4767.4894,845.8441) Or InRegionAbsolute(3245.0788,1532.7472,3293.1102,1580.7787) Or InRegionAbsolute(4787.9921,1779.0803,4836.0236,1827.1118) Or InRegionAbsolute(4825.7382,1301.3650,4873.7697,1349.3965) Or InRegionAbsolute(4823.5980,827.3642,4871.6295,875.3957))))) Or (InNet('AVDD5') And ((OnLayer('Top Layer') And (InRegionAbsolute(4786.7126,1916.2362,4834.7441,1964.2677) Or InRegionAbsolute(1829.2937,930.1181,1877.3252,978.1496) Or InRegionAbsolute(4964.0835,1902.5346,5012.1150,1950.5661) Or InRegionAbsolute(4964.0835,1977.3378,5012.1150,2025.3693))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4170.8662,468.1102,4218.8977,516.1417) Or InRegionAbsolute(1798.8780,2932.0327,1846.9095,2980.0642) Or InRegionAbsolute(1357.5878,1769.2913,1405.6193,1817.3228) Or InRegionAbsolute(2348.9618,1524.1343,2396.9933,1572.1657) Or InRegionAbsolute(1007.4803,1956.3783,1055.5118,2004.4098) Or InRegionAbsolute(1946.4567,1389.2004,1994.4882,1437.2319) Or InRegionAbsolute(3765.3543,2503.7071,3813.3858,2551.7386) Or InRegionAbsolute(3424.8036,2330.1642,3472.8351,2378.1957) Or InRegionAbsolute(4138.3858,838.7374,4186.4173,886.7689) Or InRegionAbsolute(1871.5736,2934.3823,1919.6051,2982.4138) Or InRegionAbsolute(1376.2760,1919.4461,1424.3075,1967.4776) Or InRegionAbsolute(2409.7217,817.4567,2457.7532,865.4882) Or InRegionAbsolute(1243.9827,1841.1185,1292.0142,1889.1500) Or InRegionAbsolute(2488.4347,1338.1437,2536.4662,1386.1752) Or InRegionAbsolute(3639.3701,3076.4823,3687.4016,3137.1929) Or InRegionAbsolute(3728.7563,2279.1850,3776.7878,2327.2165))))) Or (InNet('INT_N15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4957.1732,2121.2480,5005.2047,2169.2795))))) Or (InNet('INT_P15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4811.4055,2596.3819,4859.4370,2644.4134))))) Or (InNet('PER_3V3') And ((OnLayer('Top Layer') And (InRegionAbsolute(4885.8977,2033.6181,4933.9291,2081.6496) Or InRegionAbsolute(4853.8477,1902.5346,4901.8791,1950.5661))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(2417.3039,2976.8063,2465.3354,3024.8378) Or InRegionAbsolute(3424.8032,2887.7953,3472.8347,2935.8268) Or InRegionAbsolute(2444.6083,3123.0122,2492.6398,3171.0437) Or InRegionAbsolute(2226.3650,3244.6752,2274.3965,3292.7067) Or InRegionAbsolute(2379.1536,3262.5984,2427.1851,3310.6299) Or InRegionAbsolute(3765.3543,2808.8398,3813.3858,2856.8713) Or InRegionAbsolute(1981.2992,3357.1630,2029.3307,3405.1945) Or InRegionAbsolute(2230.9197,3341.4496,2278.9512,3389.4811) Or InRegionAbsolute(2376.9685,3399.2126,2425.0000,3447.2441) Or InRegionAbsolute(3834.8788,2168.3071,3882.9102,2216.3386) Or InRegionAbsolute(3834.2520,3058.0709,3882.2835,3106.1024) Or InRegionAbsolute(2254.0087,2852.2213,2302.0402,2900.2528) Or InRegionAbsolute(3457.7756,2749.2126,3505.8071,2797.2441) Or InRegionAbsolute(2672.6437,3159.7576,2720.6752,3229.8606) Or InRegionAbsolute(2131.9319,3241.4693,2203.0697,3289.5008) Or InRegionAbsolute(3684.6457,3031.2067,3744.5669,3079.2382) Or InRegionAbsolute(3600.0000,2966.2461,3648.0315,3014.2776) Or InRegionAbsolute(3659.0551,3076.4823,3707.0866,3124.5138) Or InRegionAbsolute(3684.6457,3050.8917,3732.6772,3098.9232) Or InRegionAbsolute(2304.0858,3084.5941,2352.1173,3132.6256) Or InRegionAbsolute(2304.0858,3131.8382,2352.1173,3179.8697))))) Or (InNet('VIN_N') And ((OnLayer('Top Layer') And (InRegionAbsolute(4640.7599,2722.4409,4688.7914,2770.4724))))))) Or ((InNet('+5V_SYS') And ((OnLayer('Top Layer') And (InRegionAbsolute(970.4725,2322.4409,1018.5039,2370.4724) Or InRegionAbsolute(952.6772,2306.6929,1018.5039,2354.7244) Or InRegionAbsolute(960.5512,2290.9449,1018.5039,2338.9764) Or InRegionAbsolute(960.5512,2275.1969,1018.5039,2323.2283) Or InRegionAbsolute(952.6772,2259.4488,1018.5039,2307.4803) Or InRegionAbsolute(970.4725,2243.7008,1018.5039,2291.7323) Or InRegionAbsolute(1479.9213,1018.7008,1527.9528,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(3767.3225,752.7559,3815.3539,800.7874) Or InRegionAbsolute(3470.2571,1032.7327,3518.2886,1080.7642) Or InRegionAbsolute(3898.2488,1307.8740,3946.2803,1355.9055) Or InRegionAbsolute(661.0236,2916.9291,709.0551,2964.9606) Or InRegionAbsolute(588.1890,2800.7874,636.2205,2848.8189) Or InRegionAbsolute(3699.0158,1537.0079,3747.0473,1585.0394) Or InRegionAbsolute(3351.9528,430.7087,3399.9843,478.7402) Or InRegionAbsolute(3686.4173,717.0197,3734.4488,765.0512) Or InRegionAbsolute(3530.1331,1116.4575,3578.1646,1164.4890) Or InRegionAbsolute(3980.9213,1315.9752,4028.9528,1364.0067)))))) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93))) Or ((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) &gt;= 58.10) And (AsMM(Y2) &gt;= 58.10))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0UP5Q1A0V2O1BHCROLWQNSNUSBJFRKU5RJEDBQGWBUCMQF2XAYVC">Width Constraint (Min=1.2mm) (Max=2mm) (Preferred=1.5mm) (((InNet('VIN_P') Or InNet('BUCK_5V'))) And Not (((InNet('VIN_P') And (InRegionAbsolute(4343.8977,3457.1614,4473.8189,3587.0827) Or InRegionAbsolute(4292.0225,3206.5287,4421.9437,3336.4500))) Or (InNet('BUCK_5V') And (InRegionAbsolute(4703.4890,3198.4169,4833.4102,3328.3382) Or InRegionAbsolute(4417.2165,3036.4327,4547.1378,3166.3539))))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDKMRQQ1FHYSYCFOWEMBCOSZTBPKD0OHAQJX0RQGXJYIX0T12GW4H">Width Constraint (Min=1.2mm) (Max=2mm) (Preferred=1.5mm) ((InNet('VIN_P') And (InRegionAbsolute(4343.8977,3457.1614,4473.8189,3587.0827) Or InRegionAbsolute(4292.0225,3206.5287,4421.9437,3336.4500))) Or (InNet('BUCK_5V') And (InRegionAbsolute(4703.4890,3198.4169,4833.4102,3328.3382) Or InRegionAbsolute(4417.2165,3036.4327,4547.1378,3166.3539))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDKUOPMHT3PUIRH5BADKFUNBROS3ANNHZKMLO2DBBL4LEDOLS3JM">Width Constraint (Min=2mm) (Max=2.5mm) (Preferred=2mm) (((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) &gt;= 58.10) And (AsMM(Y2) &gt;= 58.10)) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4M4AK3212S2AFVD2XABAQXMWMHPCUNPBJDXH1FNH3XRGPYPTWNVI">Width Constraint (Min=1.5mm) (Max=2mm) (Preferred=1.6mm) ((InNet('EXT_P12') Or InNet('P12_FUSED')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDURCXI0FMHOX2I21USXNKTBIE2POD25XAUVOGBEJ0CKPBZVZK2TYK">Width Constraint (Min=0.15mm) (Max=0.8mm) (Preferred=0.48mm) (InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLP1HAZIGH2BFFT3IRGY2ZPZBSIPTHZ2G3CG5WTDJPGECH0RZP2Y">Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.2mm) ((All) And Not ((InDifferentialPair('USB_CM5')) Or (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST')) Or (InNet('+5V_SYS') Or InNet('EXT_P12') Or InNet('P12_FUSED') Or InNet('VIN_P') Or InNet('BUCK_5V') Or InNet('+11VA') Or InNet('-11VA') Or InNet('AVDD5') Or InNet('INT_N15') Or InNet('INT_P15') Or InNet('PER_3V3') Or InNet('VIN_N') Or InNet('GND') Or InNet('BUCK_SW') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V') Or InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDL4R21KE0NNGBKOWHGIAYBGXFEOU3SMEJV0KVOFIQBRMHIAAVY1DB">Width Constraint (Min=0.15mm) (Max=3mm) (Preferred=0.5mm) ((InNet('GND') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOWCB2NYIUAKKFHU14PFMMZT5MBUSSHEAXPFY4QNLLZ35RLXR3DFG">Width Constraint (Min=0.15mm) (Max=2.5mm) (Preferred=0.5mm) (((InNet('+11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1566.5354,1018.7008,1614.5669,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(5077.1658,1668.8976,5125.1973,1716.9291) Or InRegionAbsolute(5094.5945,1184.6457,5142.6260,1232.6772) Or InRegionAbsolute(5092.4788,690.7256,5140.5102,738.7571) Or InRegionAbsolute(3985.2366,377.5591,4033.2681,425.5906) Or InRegionAbsolute(4982.8740,1679.0803,5030.9055,1727.1118) Or InRegionAbsolute(5020.6201,1201.3650,5068.6516,1249.3965) Or InRegionAbsolute(5018.4799,727.3642,5066.5114,775.3957))))) Or (InNet('-11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1657.5788,1097.6370,1705.6102,1145.6685))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4695.2756,1765.7480,4743.3071,1813.7795) Or InRegionAbsolute(4715.8752,1275.4850,4763.9067,1323.5165) Or InRegionAbsolute(4719.4579,797.8126,4767.4894,845.8441) Or InRegionAbsolute(3245.0788,1532.7472,3293.1102,1580.7787) Or InRegionAbsolute(4787.9921,1779.0803,4836.0236,1827.1118) Or InRegionAbsolute(4825.7382,1301.3650,4873.7697,1349.3965) Or InRegionAbsolute(4823.5980,827.3642,4871.6295,875.3957))))) Or (InNet('AVDD5') And ((OnLayer('Top Layer') And (InRegionAbsolute(4786.7126,1916.2362,4834.7441,1964.2677) Or InRegionAbsolute(1829.2937,930.1181,1877.3252,978.1496) Or InRegionAbsolute(4964.0835,1902.5346,5012.1150,1950.5661) Or InRegionAbsolute(4964.0835,1977.3378,5012.1150,2025.3693))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4170.8662,468.1102,4218.8977,516.1417) Or InRegionAbsolute(1798.8780,2932.0327,1846.9095,2980.0642) Or InRegionAbsolute(1357.5878,1769.2913,1405.6193,1817.3228) Or InRegionAbsolute(2348.9618,1524.1343,2396.9933,1572.1657) Or InRegionAbsolute(1007.4803,1956.3783,1055.5118,2004.4098) Or InRegionAbsolute(1946.4567,1389.2004,1994.4882,1437.2319) Or InRegionAbsolute(3765.3543,2503.7071,3813.3858,2551.7386) Or InRegionAbsolute(3424.8036,2330.1642,3472.8351,2378.1957) Or InRegionAbsolute(4138.3858,838.7374,4186.4173,886.7689) Or InRegionAbsolute(1871.5736,2934.3823,1919.6051,2982.4138) Or InRegionAbsolute(1376.2760,1919.4461,1424.3075,1967.4776) Or InRegionAbsolute(2409.7217,817.4567,2457.7532,865.4882) Or InRegionAbsolute(1243.9827,1841.1185,1292.0142,1889.1500) Or InRegionAbsolute(2488.4347,1338.1437,2536.4662,1386.1752) Or InRegionAbsolute(3639.3701,3076.4823,3687.4016,3137.1929) Or InRegionAbsolute(3728.7563,2279.1850,3776.7878,2327.2165))))) Or (InNet('INT_N15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4957.1732,2121.2480,5005.2047,2169.2795))))) Or (InNet('INT_P15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4811.4055,2596.3819,4859.4370,2644.4134))))) Or (InNet('PER_3V3') And ((OnLayer('Top Layer') And (InRegionAbsolute(4885.8977,2033.6181,4933.9291,2081.6496) Or InRegionAbsolute(4853.8477,1902.5346,4901.8791,1950.5661))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(2417.3039,2976.8063,2465.3354,3024.8378) Or InRegionAbsolute(3424.8032,2887.7953,3472.8347,2935.8268) Or InRegionAbsolute(2444.6083,3123.0122,2492.6398,3171.0437) Or InRegionAbsolute(2226.3650,3244.6752,2274.3965,3292.7067) Or InRegionAbsolute(2379.1536,3262.5984,2427.1851,3310.6299) Or InRegionAbsolute(3765.3543,2808.8398,3813.3858,2856.8713) Or InRegionAbsolute(1981.2992,3357.1630,2029.3307,3405.1945) Or InRegionAbsolute(2230.9197,3341.4496,2278.9512,3389.4811) Or InRegionAbsolute(2376.9685,3399.2126,2425.0000,3447.2441) Or InRegionAbsolute(3834.8788,2168.3071,3882.9102,2216.3386) Or InRegionAbsolute(3834.2520,3058.0709,3882.2835,3106.1024) Or InRegionAbsolute(2254.0087,2852.2213,2302.0402,2900.2528) Or InRegionAbsolute(3457.7756,2749.2126,3505.8071,2797.2441) Or InRegionAbsolute(2672.6437,3159.7576,2720.6752,3229.8606) Or InRegionAbsolute(2131.9319,3241.4693,2203.0697,3289.5008) Or InRegionAbsolute(3684.6457,3031.2067,3744.5669,3079.2382) Or InRegionAbsolute(3600.0000,2966.2461,3648.0315,3014.2776) Or InRegionAbsolute(3659.0551,3076.4823,3707.0866,3124.5138) Or InRegionAbsolute(3684.6457,3050.8917,3732.6772,3098.9232) Or InRegionAbsolute(2304.0858,3084.5941,2352.1173,3132.6256) Or InRegionAbsolute(2304.0858,3131.8382,2352.1173,3179.8697))))) Or (InNet('VIN_N') And ((OnLayer('Top Layer') And (InRegionAbsolute(4640.7599,2722.4409,4688.7914,2770.4724)))))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDB0E52MLXSTRBHPPUK5IQE4SBKH1OKVK3054AKUO2WOIPATX2DZNF">Width Constraint (Min=0.8mm) (Max=2.5mm) (Preferred=0.8mm) ((InNet('+5V_SYS')) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93))) Or ((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) &gt;= 58.10) And (AsMM(Y2) &gt;= 58.10)) Or ((InNet('+5V_SYS') And ((OnLayer('Top Layer') And (InRegionAbsolute(970.4725,2322.4409,1018.5039,2370.4724) Or InRegionAbsolute(952.6772,2306.6929,1018.5039,2354.7244) Or InRegionAbsolute(960.5512,2290.9449,1018.5039,2338.9764) Or InRegionAbsolute(960.5512,2275.1969,1018.5039,2323.2283) Or InRegionAbsolute(952.6772,2259.4488,1018.5039,2307.4803) Or InRegionAbsolute(970.4725,2243.7008,1018.5039,2291.7323) Or InRegionAbsolute(1479.9213,1018.7008,1527.9528,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(3767.3225,752.7559,3815.3539,800.7874) Or InRegionAbsolute(3470.2571,1032.7327,3518.2886,1080.7642) Or InRegionAbsolute(3898.2488,1307.8740,3946.2803,1355.9055) Or InRegionAbsolute(661.0236,2916.9291,709.0551,2964.9606) Or InRegionAbsolute(588.1890,2800.7874,636.2205,2848.8189) Or InRegionAbsolute(3699.0158,1537.0079,3747.0473,1585.0394) Or InRegionAbsolute(3351.9528,430.7087,3399.9843,478.7402) Or InRegionAbsolute(3686.4173,717.0197,3734.4488,765.0512) Or InRegionAbsolute(3530.1331,1116.4575,3578.1646,1164.4890) Or InRegionAbsolute(3980.9213,1315.9752,4028.9528,1364.0067))))))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTZ3XYLBN0GRQHZ4PVR2VSGNPMK2RVJW5Q2TC3TD1OXBG0KC1FK4K">Width Constraint (Min=0.18mm) (Max=2.5mm) (Preferred=0.55mm) ((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYKQLJYNIK0LIP2QYA134RZPY0DGGTQQYRD0UKIPZOCXRTLZFM3RF">Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.22mm) (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDH0TGXQ2V1OUUFTES33U5UBY01CST4SRWPCLCVGII0GPDLVG00M5N">Width Constraint (Min=0.15mm) (Max=0.315mm) (Preferred=0.22mm) (InDifferentialPair('USB_CM5'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOE5TH1KZBD3UF4WA0GLYQ3PKSONHBPK5UH3WYQNUSVBPTVNNT2SN">Width Constraint (Min=1.5mm) (Max=3mm) (Preferred=2.5mm) (InNet('BUCK_SW'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSOJB3MCHIXIIPE5GAYWAHDGXNMDQSOGDBLWHYSHH2D4BH1RMUKZP">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCC5YX0LDKDY2GYSF5LQQAOUZKKBVU304TXP25OWWKUETHVKSOPO">TRoutingPriorityRule(Priority=0) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNIJQWYM3SYVJB4JDDK44NJVCXPDQZM2IK5WUFOJMR051GDPCCLTE">Routing Layers(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDH5FVGORBO2PGONAYUNXQXYQUTDZUSHVL4VGRKKG34RU2Y5REV2RE">Routing Corners (Style=45-Degree) (Min Setback=2.54mm) (Max Setback=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLS5QZFBYQ3QGP3345HVCLOSHCKDIVTKZ0551WMGVQTX0WVPTVXI">Routing Via (MinHoleWidth=0.3mm) (MaxHoleWidth=0.3mm) (PreferredHoleWidth=0.3mm) (MinWidth=0.6mm) (MaxWidth=0.6mm) (PreferedWidth=0.6mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFSKNYE5JXY5BG231PC0ODOHZHJIPWYR0IVNYXWKNJMU4AGO50LEB">Fanout Control Rule ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDII5ZL0XUJPSJB5Y00WJOIH2YWM0T4TH53O5TQ3NUOGSJ4DVPJMZC">Fanout Control Rule ( ((CompPinCount &lt; 5)) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4QLFWJU2UWPZHVDPXA4RLQGHZN4CYWKZJO2LI5L3X4T3CAFLEYXL">Fanout Control Rule ( (IsSOIC) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHK2BX3XSGJTHIUMNHJIABCNTWDVPX4CYXHY0HNCBQMI3WVOAH5OB">Fanout Control Rule ( (IsLCC) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXN3HQZMCECU30NTYV2UELTD5KCW5DRRGYRCIDIFKP35P0EHZXBF">Fanout Control Rule ( (IsBGA) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCDD2GTNGBBBCN35IATLGVTNWABHXEBT13O05KEJLPVXOMIXDBVZF">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.15mm) (Max=0.22mm) (Prefered=0.15mm)  and Width Constraints (Min=0.2mm) (Max=0.315mm) (Prefered=0.22mm) (InDifferentialPair('USB_CM5') Or InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3C0T3OZEJBHHLIYTTVIWDCOMXP3VRERW0IPYWBCMHJQYRMIBJ05H">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.15mm) (Max=0.3mm) (Prefered=0.152mm)  and Width Constraints (Min=0.18mm) (Max=0.245mm) (Prefered=0.18mm) (InDifferentialPair('MIPI0_D0') Or InDifferentialPair('MIPI0_D1') Or InDifferentialPair('MIPI0_C') Or InDifferentialPair('MIPI0_D2') Or InDifferentialPair('MIPI0_D3') Or InDifferentialPair('HDMI1_TX2') Or InDifferentialPair('HDMI1_TX1') Or InDifferentialPair('HDMI1_TX0') Or InDifferentialPair('HDMI1_CLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSKFKLFFOMXSDL1PQ0J4KH3GDFHHVXIBBFHP4W1PDO5FJYLB3RRW">Solder Mask Expansion (Expansion =0.102mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJ3ALPIFZIVUNDRMEARH3GVR4XHXVCXUQ5GJDFKC3HGXP4SQT1JTH">Solder Mask Expansion (Expansion =-1mm) (IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLUNV4B0VXUBVDEZG3PFPHVRFMI45VYJYAR4OVOGUWAHCXVT5EJIC">Solder Mask Expansion (Expansion =0.102mm) (Not IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDODX4R00JKHTJVNMPZX4VYYJOP2XRRPPTC3EBFEBYWXJTCLVWLO">Paste Mask Expansion (Expansion =0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTPNXBXN3OYIBN5B2QLTGYARGGOPY4UIYDWDM33QTAT10XK4JQWH">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID53NEDJRHGQIYEBYCB252GCNBGJUGBXIOSXISGIMOMDOW5RL1E0WJ">Power Plane Clearance (Clearance =0.508mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRRDYPAZUFAOYLZQO4DFFZ4K2FE3CMBMAGZLEHNITX1OFV4JJT4XB">Polygon Connect Rule(Relief Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) ((IsPad) And Not ((IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))))),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA50RPJIJ2G1YB13GMPDVRTWOLINACOBUBMOC2ALJGKL2OVKCKYEJ">Polygon Connect Rule(Direct Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) (IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLOV1X1BYJPL0GJ3KEJ1Y1OZUCGYTEQFYJHE050CXNUXGVUURWX4I">Fabrication Testpoint Style (Under Component=Yes) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFV52ZNN4SFRQGNS3YGK4R0EGCCS2MPRNRYWDYUFXD54I51F1KUJ">Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1P2XENWWZVXFE3OGQMZZUZBCONIPQFBJAD0SLTPC3EN3GLP3YBK">Assembly Testpoint Style (Under Component=Yes) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYN2WY1QE3ENUJKTEQUYA1XDN0ECSVO0HAM0WMTGUHAD3D2VWA0ZH">Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIHEZOVLLIDWJHCQ0PWLRUUBQIKHHIUV4UZ0QFNHBFFKFGBHJYN4E">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (Not (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) &gt; 2.54)))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIZJNAX5W4FMONZFKQI4SSIYULEL0LTP4PBEOUKMTE4LOPX02LUZG">Hole Size Constraint (Min=2.699mm) (Max=3.201mm) (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) &gt; 2.54))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSHOSSFOEILASL0ZHNTDQJKBTKJZ1PFFGDII2PCHW5YBUDQZPOE1B">Pads and Vias to follow the Drill pairs settings</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWNTSAHMSKYWTBQVL1DHJK0F13D0EX2P1LSFIIBDHPJATZXTLBNL">Hole To Hole Clearance (Gap=0.3mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCFZWVEG1ZLH3PRJETU5KF1SW4NPQPJLLKXKJ02ESZXBV4S0DD0PO">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('R203')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('U200') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDM3G3ER0XULTUP33LJ0L4DEB05GTMEZLH4ZUPXKGJX4AGG1RWMOZG">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('J800')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('R903') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPJE51TL5VCANHAQT1YDIFV5W4MO322EVAAWMLFMBZ3QJI0DITC1B">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('C215')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C222') Or InComponent('C216') Or InComponent('C203'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5JORRNTRDRJPD34L3PMCNZH4UITEKGPPLG5VIJBVT2P3D5KZIIS">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('C203')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C204'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKF0WHRL4U0ZTSEJDNSHZNYTVDIBVTKWHJX2A5ILJSRH1JXMYBOJ">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('C509')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('SH500') Or InComponent('C203') Or InComponent('C215'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1RZOAJ1GJVOKIWNGVRLN2PHVTP1LG2C4FUNZ5LH44FO0NQXYZIPP">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('J301')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('R1002') Or InComponent('R1118') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2Y44SNDPYTEONTTIUKQABC5NNFBHXPNZ2AJZTDBX04A4S3AI5W1K">Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('F201')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('U211') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAB2JTI5EDSZFJG5WWRYARLMDGD5UBVI40B4VQPDAFT4OLJ050OGC">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C509')),(InComponent('SH500'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDG4W14ICJPJ3MLWS501LPKZGR2MULWST4U1DXOKDW33O2B0Y51LAC">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('F201')),(InComponent('U211'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDATTAH0ZKZJ5OCRZ0251CQQP5HOZ5YMROJ1ZDALI3QTLOW03XXWJ">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1002'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNU4KIX3FBCXEGTF442WLBNWZWEWRH3VXDQF1DXHAKWU1BHN0L4LJ">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C215')),(InComponent('C216'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXTGBAJ45JS5E4ETV41M5MUY0G0NNIKBACLBJBPJJZJLD5DQ2SKC">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C202') Or InComponent('C203')),(InComponent('C204'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWVVBWQF50RG1HHC4QGBA0X3R5J4M4LJYEGVEZEPWQHOOAPXC1MB">Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFH1YIC0JHT5LG5UKCW12KZJFNEFKRFAE44IUEEN4YXM4A2IZSPTM">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C215')),(InComponent('C222'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCMGIZPFR114EFAFL3W1DWEDQ1MPL0N4HUMJDIMNGWBNX0KFYPRI">Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C201') Or InComponent('C202')) And Not ((InComponent('C201')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C204'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDA51Q4GSFV2QBYJJ5TJKPRCO3K33JY54FXG1SQNX3UFTAZ3XXCMN">Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or InComponent('C201')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C202'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5OWMQDMLSGJMCZDFUY0ADKGBNEMYGS4HHNZKKLKQHPGJUY1UOGSB">Minimum Solder Mask Sliver (Gap=0.254mm) ((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPSTKDI0JBCF4PWH5PONI44COR3A0TOW3PIFUEFFVXCHRNLO3Z0M">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1118'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDBL4SXFX4RVJOSDCQGRQRWOMNKB1NXPJFNTT2WPCA3EMPIYP0IRK">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J800')),(InComponent('R903'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAYSCFK2CH2VBHCFNAPEXIOJR5BWYTETD4QWPPQE4MMWNCHO1K4VE">Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('R203')),(InComponent('U200'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5S1U55WBR2VINJGWBC4KGRV3NHGS50QYPD3OKSKMHHNBU2CJXIHF">Silk To Solder Mask (Clearance=0.152mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVZBFVQFRMVPEHMBI1ZSBN0FXWHPTTW0AQZFLO0B1XOPZXXVBHXKO">Silk to Silk (Clearance=0.15mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3JZICXI05FFBHWMHP454XOCJDDNSII1U5RQKQ4NSRUMDNVN423BP">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC1F30MT2QH2JISOUJB5NMETK5MY1JMQBP0FJCAOVTICBVWEROUCP">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOWKKVNJQCZKXFMO40NMZH20UPHJT3JHTSS4HOFM1W0FBR4QNZS0P">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_CLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA0WEPZJEIXSQFSHESBOFZ1NMRP4NV53EANZXSJJYDP3TCCVCRQJI">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUFOTWBCR0DGLDRDPDYIPHZIEJJ0SBG05XENV3QJKUULQNDRFSSI">Matched Lengths(Tolerance=25mm) (InDifferentialPair('HDMI1_TX2') Or InDifferentialPair('HDMI1_TX1') Or InDifferentialPair('HDMI1_TX0') Or InDifferentialPair('HDMI1_CLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDY0PKMBPIFEIZGV4JXHOVJMLCEGJAKWUKEJMTXPLFVKIJU3GCNKQH">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_HOST'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTKOEIOVG14WMJH4Y0BIMJ3PL3JKZDEDJ3FWS21BM00N3B1MKVUYE">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLO1D5GPEJRGMMKARWQXYZTKQFNG4CC2PBGBCYODLHFXHSQUN3FRM">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_CM5'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQSFNU03MI0XKFSNR21Z5EFSGEGELMPMVDCDBJRJOUWTV45JZQJC">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAUG3LNY4MGYCJXCCLH3EVJ5HGNMBCER30WFR1SEY1VF5DEZHPWRO">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYOF1DXCSTDG1BZVROHZTCOOSADID0UJ4ZXL42STDVREXSY0CK0L">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_EXT'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWYIW0KQ2I5UVIBXXLQXW14WNC5UI3QYQY3B0YOUGZYKGGBONBTE">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_C'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZSLMS1KLDKTRJFDKO514TWEKWP4TQUT5CY0OHTL0W1EP1JPEHOKC">Matched Lengths(Tolerance=25mm) (InDifferentialPair('MIPI0_D0') Or InDifferentialPair('MIPI0_D1') Or InDifferentialPair('MIPI0_C') Or InDifferentialPair('MIPI0_D2') Or InDifferentialPair('MIPI0_D3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2YT5VKXGHAJOCDRUDSBIJS0V5CSHWTLWGAHUJBJ13IHCJ2HW5LCB">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID34QPJP1JFL3TGLZ3GSUXZWH5FNZXFQBT0AYEQ1K3M34HKMXOCAYI">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLYQKOPYQUCKZEPOC2JTB1VYHAEBH3IIFMZN4QUJB1RKYTINN00F">Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDODLIYHBLQOYR50KW0NP3RB0PNDS2JUFMTHGYGCF5UI0EHZPUJFG">Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.254mm ) (Not (InComponent('J100') Or InComponent('J101'))),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPJUWE25APAQPNCMI1DJOFEMM4FIEKX0XYDG51OK033MHO0LPWAY">Component Clearance Constraint ( Horizontal Gap = -0.025mm, Vertical Gap = -0.025mm ) (InComponent('J100')),(InComponent('J101')) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKZGPHH0XHIQAEZ0A2IQ5T2TYGEYJ5IGAT40ERPFUQYWL20NXXQEP">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3N0434YHJKQBHS0UYALTNDP4MKMJ55AOTM1DNXIHD5WRSAYAG3JH">Silk primitive without silk layer</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br></body>
+</html>

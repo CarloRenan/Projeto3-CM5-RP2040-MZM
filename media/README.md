@@ -1,5 +1,7 @@
 # Vídeos
 
+Não há vídeo da V2.1. Os vídeos abaixo ficam como registro. A aula de teoria continua válida, porque os circuitos de medição e de polarização não mudaram. O guia da placa mostra a V2.0, sem as telas.
+
 ## V2.0
 
 [CM5_V2_0_Guia_Narrado.mp4](CM5_V2_0_Guia_Narrado.mp4): guia narrado da placa, com 12 min 45 s, em 1080p, narração em português do Brasil, legendas e capítulos.

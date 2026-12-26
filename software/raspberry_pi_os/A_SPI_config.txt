@@ -1,0 +1,4 @@
+# Fragmento de config.txt para a Porta A, sem outro overlay em SPI0
+[all]
+dtparam=spi=on
+dtoverlay=ads7846,cs=1,penirq=6,penirq_pull=2,speed=1000000,xohms=100

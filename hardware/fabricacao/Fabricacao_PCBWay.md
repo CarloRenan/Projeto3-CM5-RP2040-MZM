@@ -1,47 +1,65 @@
-# Especificação para cotação e fabricação · CM5 V2.7
+# Especificação para cotação e fabricação · CM5 V2.8
 
-**CM5_RP2040_MZM_12V** · placa de 135 × 100 mm · montagem nas duas faces
+**CM5_RP2040_MZM_12V** · placa de 145 × 105 mm · seis camadas · montagem nas duas faces
 
-Os arquivos de envio, já conferidos, estão em [PCBWay_V2_7](PCBWay_V2_7/LEIA-ME.md). A liberação depende da aprovação dos relatórios nativos e da revisão dos arquivos CAM exportados no Altium. Confirmar por escrito a construção abaixo, o custo do VIPPO e a capacidade de fabricar as pontes finas antes de emitir o pedido.
+Os arquivos de envio ficam em [PCBWay_V2_8](PCBWay_V2_8/LEIA-ME.md). Antes do pedido, a fábrica precisa confirmar por escrito o empilhamento, as impedâncias, o ENIG, as vias preenchidas e as pontes de máscara.
 
 ## Placa e acabamento
 
 | Parâmetro | Especificação |
 | --- | --- |
-| Material | FR-4, quatro camadas, espessura nominal de 1,60 mm |
-| Cobre | 35 µm nominal (1 oz) em cada uma das quatro camadas |
-| Acabamento | **ENIG obrigatório** pelo passo de 0,4 mm de J100/J101 e pela planicidade das ilhas VIPPO. Excluir HASL da cotação e da produção. |
-| Máscara | Verde nas duas faces. Ponte mínima nominal de 0,10 mm entre aberturas separadas. |
+| Material | FR-4, seis camadas, espessura nominal de 1,60 mm |
+| Cobre | 35 µm acabado (1 oz) em cada camada |
+| Acabamento | **ENIG**, pelo passo de 0,4 mm de J100, J101 e J1202 e pela planicidade das ilhas com via preenchida |
+| Máscara | Verde nas duas faces. Ponte mínima nominal de 0,10 mm |
 | Serigrafia | Branca nas duas faces |
-| Trilha / espaço entre redes | Mínimos de 0,155 mm e 0,150 mm |
-| Menor furo | Ø 0,30 mm. Via padrão Ø 0,30 mm com ilha Ø 0,60 mm. |
-| VIPPO | IPC-4761 tipo VII nas 60 posições listadas, preenchidas, planarizadas e recobertas com cobre |
-| Referencial | X cresce para a direita e Y para cima, origem inferior esquerda em vista Top. Todas as cotas em mm. |
+| Trilha e espaço entre redes | Mínimos de 0,160 mm e 0,150 mm |
+| Vias | 1.198 passantes, furo de 0,30 mm e ilha de 0,60 mm |
+| Vias preenchidas | 32 posições, IPC-4761 tipo VII: resina, planarização e cobre nas duas faces |
+| Referencial | X para a direita e Y para cima, origem no canto inferior esquerdo em vista Top, cotas em mm |
 
-### Empilhamento nominal do PcbDoc
+### Empilhamento proposto
 
-| Do Top para o Bottom | Espessura |
-| --- | ---: |
-| L1 · Top Layer | 0,035 mm |
-| Dielétrico L1–L2 | 0,150 mm |
-| L2 · GND L2 | 0,035 mm |
-| Núcleo L2–L3 | 1,160 mm |
-| L3 · GND L3 | 0,035 mm |
-| Dielétrico L3–L4 | 0,150 mm |
-| L4 · Bottom Layer | 0,035 mm |
-| **Soma nominal** | **1,600 mm** |
+| Do Top para o Bottom | Função | Espessura |
+| --- | --- | ---: |
+| L1 · Top | Sinais e componentes | 0,035 mm |
+| Dielétrico L1–L2 | | 0,150 mm |
+| L2 | Plano de GND | 0,035 mm |
+| Dielétrico L2–L3 | | 0,180 mm |
+| L3 | GND, 5 V e sinais | 0,035 mm |
+| Dielétrico L3–L4 | | 0,730 mm |
+| L4 | Sinais e GND | 0,035 mm |
+| Dielétrico L4–L5 | | 0,180 mm |
+| L5 | Plano de GND | 0,035 mm |
+| Dielétrico L5–L6 | | 0,150 mm |
+| L6 · Bottom | Sinais e componentes | 0,035 mm |
+| **Soma nominal** | | **1,600 mm** |
 
-Confirmar com a fábrica as espessuras finais e comunicar qualquer proposta de substituição do empilhamento antes de produzir.
+### Pares diferenciais
 
-## Furação, máscara e arquivos auxiliares
+| Interface e camada | Trilha / separação | Alvo |
+| --- | --- | ---: |
+| MIPI0 e HDMI1, L1 | 0,180 / 0,152 mm | 100 Ω |
+| USB do CM5, L1 | 0,220 / 0,150 mm | 90 Ω |
+| USB-C externo, L1 | 0,230 / 0,150 mm | 90 Ω |
+| USB do J1203 e do CM5, L6 | 0,237 / 0,163 mm | 90 Ω |
 
-- Separar metalizados (PTH) e não metalizados (NPTH). H5 a H8 são quatro NPTH de Ø 2,70 mm do CM5. H1 a H4 são NPTH de Ø 3,20 mm. Preservar os demais furos do NC Drill. A referência geométrica conta 1.013 furos, dos quais 908 são vias de Ø 0,30 mm.
-- Fazer o registro das 60 posições de via preenchida por X, Y e rede. Nas demais vias, aplicar a cobertura de máscara das duas faces prevista no projeto. A lista usa índice de via iniciado em zero. [VIPPO.csv](VIPPO.csv)
-- Conferir as 249 pontes de máscara com largura abaixo de 0,15 mm. A menor ponte separada mede 0,100 mm nominal. Há aberturas contíguas da mesma rede entre J700 e R706 e em elementos da moldura SH500. Examinar essas aberturas com o montador. [Mask_webs.csv](Mask_webs.csv) · [Verificação de máscara](../verificacao/v2.0/Verificacao_mascara.json)
-- A janela de antena de X 22,30 a 37,30 e Y 38,80 a 46,80 mm é uma reserva sem metal nas quatro camadas. O substrato permanece inteiro. Os círculos de Ø 6,0 mm nos furos do CM5 representam a reserva de montagem. Perfurar ali apenas os NPTH indicados.
+Os valores vêm de um modelo bidimensional com Dk de 4,2 e sem a máscara ([tabela](Impedancia_calculada.csv)). A fábrica deve recalcular com os materiais reais e consultar os autores antes de mudar largura ou separação.
 
-## Montagem e estêncil
+## Furação, vias e máscara
 
-SH500 (BMI-S-201-F) é DNP. Suprimir todas as 16 aberturas de SH500 no estêncil inferior. Manter as duas aberturas de C509 e conferir a parede em X 50,27 / Y 31,13 mm no CAM. Qualquer variante com SH500 montado requer nova análise da pasta junto a C509. [Pasta_SH500.csv](../montagem/Pasta_SH500.csv)
+- São 1.334 furos: 1.324 metalizados, dos quais 1.198 são vias, e 10 não metalizados (H1 a H4 de Ø 3,2 mm, H5 a H8 de Ø 2,7 mm e dois pinos do USB-C de Ø 0,65 mm). [Furacao.json](Furacao.json)
+- Há sete rasgos metalizados: três de 1,30 × 2,30 mm no USB-A J1203 e quatro no USB-C J102, dois de 0,60 × 1,70 mm e dois de 0,60 × 1,40 mm.
+- As abas do J1203 (Molex 105057-0001) têm pouca folga nos rasgos. Conferir a dimensão acabada depois da metalização.
+- As 32 vias a preencher estão em [VIPPO.csv](VIPPO.csv), por X, Y e rede. Doze delas ficam sob o pad térmico do U200. As outras 1.166 recebem só a máscara, nas duas faces.
+- As pontes de máscara mais finas estão em [Mask_webs.csv](Mask_webs.csv).
+- A janela da antena do CM5, de X 32,30 a 47,30 mm e Y 38,80 a 46,80 mm, fica sem cobre nas seis camadas. O substrato permanece inteiro.
 
-Verificar as janelas próprias dos pads térmicos U200.9 e U600.17. Usar o pick-and-place nativo validado contra as BOMs. Instalar os quatro espaçadores e o CM5 após a montagem da placa. Conectar a antena externa conforme o [LEIA-ME](../verificacao/v2.0/LEIA-ME_pacote_V2_7.md).
+## Montagem
+
+- São 353 componentes por placa, 134 no Top e 219 no Bottom, mais as duas barras de 20 pinos do Pico.
+- SH500 e os 24 pontos de teste não são montados e não levam pasta. A ponte JP1201 fica aberta e também não leva pasta.
+- O Pico (U300) é soldado sobre duas barras TSW-120-07-G-S, com o USB voltado para a borda superior.
+- C213 é de tântalo e tem a faixa positiva na ilha 1, que é GND nesta placa.
+- J1200, J1206 e JP1202 são de furo passante e ficam no Bottom.
+- Há ilhas a menos de 3 mm da borda, com mínimo de 0,50 mm em J1202. O painel precisa de trilhos, sem pontes na frente de J102, J1201, J1202 e J1206. J102 avança 0,15 mm além da borda superior.

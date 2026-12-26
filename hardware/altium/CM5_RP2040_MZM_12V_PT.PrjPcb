@@ -34,7 +34,7 @@ FSMEncodingStyle=eFMSDropDownList_OneHot
 IsProjectConflictPreventionWarningsEnabled=1
 ConstraintManagerFlow=0
 IsVirtualBomDocumentRemoved=0
-OutputPath=Project Outputs V2.7
+OutputPath=Project Outputs V2.8
 LogFolderPath=
 ManagedProjectGUID=
 IncludeDesignInRelease=0
@@ -424,12 +424,46 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
+[Document23]
+DocumentPath=18_Telas.SchDoc
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=QRGIVCDQ
+
+[Document24]
+DocumentPath=Telas_V28.PcbLib
+AnnotationEnabled=0
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=DSRIDWWR
+
 [ProjectVariant1]
 UniqueId=e9a7342e-6484-4f99-a8fc-4db3a4bc3b43
 Description=Not Fitted
 AllowFabrication=0
 ParameterCount=0
-VariationCount=17
+VariationCount=25
 Variation1=Designator=TP100|UniqueId=\693E5D9C\MROZPBFP|Kind=1|AlternatePart=
 Variation2=Designator=TP201|UniqueId=\6CE26893\7ABAE67B|Kind=1|AlternatePart=
 Variation3=Designator=TP202|UniqueId=\6CE26893\7F304FF9|Kind=1|AlternatePart=
@@ -447,6 +481,14 @@ Variation14=Designator=TP1100|UniqueId=\ED9D610B\16EE6D5C|Kind=1|AlternatePart=
 Variation15=Designator=SH500|UniqueId=\C54B01EB\165E5C13|Kind=1|AlternatePart=
 Variation16=Designator=TP500|UniqueId=\C54B01EB\VPSXBMLJ|Kind=1|AlternatePart=
 Variation17=Designator=TP501|UniqueId=\C54B01EB\TQMNQOHG|Kind=1|AlternatePart=
+Variation18=Designator=TP1200|UniqueId=\VUKYQCWM\TUBIZKJL|Kind=1|AlternatePart=
+Variation19=Designator=TP1201|UniqueId=\VUKYQCWM\YQDFEKYL|Kind=1|AlternatePart=
+Variation20=Designator=TP1202|UniqueId=\VUKYQCWM\TVXKJTAG|Kind=1|AlternatePart=
+Variation21=Designator=TP1203|UniqueId=\VUKYQCWM\DTJXPNMH|Kind=1|AlternatePart=
+Variation22=Designator=TP1204|UniqueId=\VUKYQCWM\PEIAZMUV|Kind=1|AlternatePart=
+Variation23=Designator=TP1205|UniqueId=\VUKYQCWM\KLWXOTRQ|Kind=1|AlternatePart=
+Variation24=Designator=TP1206|UniqueId=\VUKYQCWM\CGOVNSMB|Kind=1|AlternatePart=
+Variation25=Designator=TP1207|UniqueId=\VUKYQCWM\AXKAQWLP|Kind=1|AlternatePart=
 ParamVariationCount=0
 
 [Configuration1]
@@ -460,7 +502,7 @@ ContentTypeGUID=CB6F2064-E317-11DF-B822-12313F0024A2
 ConfigurationType=Source
 
 [Generic_EDE]
-OutputDir=Project Outputs V2.7
+OutputDir=Project Outputs V2.8
 
 [OutputGroup1]
 Name=Netlist Outputs

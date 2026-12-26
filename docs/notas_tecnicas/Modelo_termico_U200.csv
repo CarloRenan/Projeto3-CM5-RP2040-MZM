@@ -1,0 +1,6 @@
+﻿Hipótese;Vias;Área local Bottom de GND projetada_mm2;h_W_m2K;Fator de espalhamento;Parede_um;Theta_JA_estimado_K_W;Pad_9_K_W;Bottom_centro_K_W;Vias_em_paralelo_K_W
+Gabinete desfavorável;12;11.53405;3;0.45;20;48.889839;43.389839;36.540034;16.957874
+Baixa troca;12;11.53405;5;0.75;20;33.21592;27.71592;21.289224;16.957874
+Referência;12;11.53405;7;1;25;26.238666;20.738666;15.623455;13.36524
+Ventilação;12;11.53405;10;1;25;24.387006;18.887006;13.771783;13.36524
+Forçada;12;11.53405;15;1;25;22.747512;17.247512;12.132409;13.36524

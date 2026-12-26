@@ -1,0 +1,78 @@
+﻿Referência;Função;Pino;Sinal;Rede
+J1200;SPI0 e toque XPT2046;1;VCC;A_VCC
+J1200;SPI0 e toque XPT2046;2;GND;GND
+J1200;SPI0 e toque XPT2046;3;CS;LCD_CS_N
+J1200;SPI0 e toque XPT2046;4;RESET;LCD_RST
+J1200;SPI0 e toque XPT2046;5;DC;LCD_DC
+J1200;SPI0 e toque XPT2046;6;SDI;A_MOSI
+J1200;SPI0 e toque XPT2046;7;SCK;A_SCK
+J1200;SPI0 e toque XPT2046;8;LED;LCD_LED
+J1200;SPI0 e toque XPT2046;9;SDO;LCD_SDO
+J1200;SPI0 e toque XPT2046;10;T_CLK;A_SCK
+J1200;SPI0 e toque XPT2046;11;T_CS;TOUCH_CS_N
+J1200;SPI0 e toque XPT2046;12;T_DIN;A_MOSI
+J1200;SPI0 e toque XPT2046;13;T_DO;SPI0_MISO
+J1200;SPI0 e toque XPT2046;14;T_IRQ;T_IRQ_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;1;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;2;D0_N;MIPI0_D0_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;3;D0_P;MIPI0_D0_P
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;4;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;5;D1_N;MIPI0_D1_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;6;D1_P;MIPI0_D1_P
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;7;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;8;CK_N;MIPI0_C_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;9;CK_P;MIPI0_C_P
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;10;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;11;D2_N;MIPI0_D2_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;12;D2_P;MIPI0_D2_P
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;13;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;14;D3_N;MIPI0_D3_N
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;15;D3_P;MIPI0_D3_P
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;16;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;17;IO0;CAM_GPIO0
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;18;IO1;CAM_GPIO1
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;19;GND;GND
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;20;SCL0;SCL0
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;21;SDA0;SDA0
+J1201;FFC de 22 vias, passo 0,5 mm, contatos inferiores;22;3V3;CM5_3V3
+J1202;Micro-HDMI tipo D com terminais em uma fileira;1;HPD;HPD_EXT
+J1202;Micro-HDMI tipo D com terminais em uma fileira;2;UTILITY;NC
+J1202;Micro-HDMI tipo D com terminais em uma fileira;3;D2_P;HDMI1_TX2_P
+J1202;Micro-HDMI tipo D com terminais em uma fileira;4;GND;GND
+J1202;Micro-HDMI tipo D com terminais em uma fileira;5;D2_N;HDMI1_TX2_N
+J1202;Micro-HDMI tipo D com terminais em uma fileira;6;D1_P;HDMI1_TX1_P
+J1202;Micro-HDMI tipo D com terminais em uma fileira;7;GND;GND
+J1202;Micro-HDMI tipo D com terminais em uma fileira;8;D1_N;HDMI1_TX1_N
+J1202;Micro-HDMI tipo D com terminais em uma fileira;9;D0_P;HDMI1_TX0_P
+J1202;Micro-HDMI tipo D com terminais em uma fileira;10;GND;GND
+J1202;Micro-HDMI tipo D com terminais em uma fileira;11;D0_N;HDMI1_TX0_N
+J1202;Micro-HDMI tipo D com terminais em uma fileira;12;CK_P;HDMI1_CLK_P
+J1202;Micro-HDMI tipo D com terminais em uma fileira;13;GND;GND
+J1202;Micro-HDMI tipo D com terminais em uma fileira;14;CK_N;HDMI1_CLK_N
+J1202;Micro-HDMI tipo D com terminais em uma fileira;15;CEC;CEC_EXT
+J1202;Micro-HDMI tipo D com terminais em uma fileira;16;GND;GND
+J1202;Micro-HDMI tipo D com terminais em uma fileira;17;SCL;DDC_SCL_EXT
+J1202;Micro-HDMI tipo D com terminais em uma fileira;18;SDA;DDC_SDA_EXT
+J1202;Micro-HDMI tipo D com terminais em uma fileira;19;5V;HDMI_5V
+J1202;Micro-HDMI tipo D com terminais em uma fileira;20;SH;GND
+J1203;Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;1;VBUS;USB_HOST_5V
+J1203;Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;2;D-;USB_HOST_N
+J1203;Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;3;D+;USB_HOST_P
+J1203;Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;4;GND;GND
+J1203;Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;5;SH;GND
+J1204;I²C do CM5 e toque capacitivo;1;GND;GND
+J1204;I²C do CM5 e toque capacitivo;2;3V3;DISP_3V3
+J1204;I²C do CM5 e toque capacitivo;3;SDA;CM5_SDA
+J1204;I²C do CM5 e toque capacitivo;4;SCL;CM5_SCL
+J1205;Reset e interrupção do toque capacitivo;1;RST;CTP_RST
+J1205;Reset e interrupção do toque capacitivo;2;INT;CTP_INT
+J1206;Cabo auxiliar de alimentação para painel DSI;1;5V;DSI_5V
+J1206;Cabo auxiliar de alimentação para painel DSI;2;GND;GND
+JP1200;Seleção de VCC, 1-2 para 3,3 V ou 2-3 para 5 V;1;3V3;DISP_3V3
+JP1200;Seleção de VCC, 1-2 para 3,3 V ou 2-3 para 5 V;2;VCC;A_VCC
+JP1200;Seleção de VCC, 1-2 para 3,3 V ou 2-3 para 5 V;3;5V;A_5V_LIM
+JP1201;Ponte de solda aberta para leitura do LCD. Fechar somente com SDO em alta impedância quando CS estiver alto.;1;SDO;LCD_SDO
+JP1201;Ponte de solda aberta para leitura do LCD. Fechar somente com SDO em alta impedância quando CS estiver alto.;2;MISO;SPI0_MISO
+JP1202;Um só shunt para habilitar B ou C;1;B;EN_B
+JP1202;Um só shunt para habilitar B ou C;2;COM;CM5_3V3
+JP1202;Um só shunt para habilitar B ou C;3;C;EN_C

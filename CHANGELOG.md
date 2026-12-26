@@ -1,5 +1,62 @@
 # Histórico de alterações
 
+## V2.1 — 26 de dezembro de 2026
+
+Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão de projeto V2.8, gravada na serigrafia da face inferior. O nome interno da montagem aprovada é E17.
+
+### Placa e layout
+
+- Contorno de 135 × 100 mm para **145 × 105 mm**, com a mesma espessura de 1,6 mm.
+- De quatro para **seis camadas**: L1 (sinais), L2 (GND), L3 (GND, 5 V e sinais), L4 (sinais e GND), L5 (GND) e L6 (sinais).
+- Referências de 299 para **387** e componentes montados de 274 para **353** (134 no Top e 219 no Bottom). As redes com ligação passaram de 167 para **236**.
+- **1.198 vias**, todas de 0,30/0,60 mm, das quais 746 de GND. Na V2.0 eram 908 e 450. As vias que exigem preenchimento (VIPPO) caíram de 60 para 32.
+- O CM5 e a maior parte das peças da V2.0 andaram 10 mm em X. A janela sem cobre da antena agora vai de X 32,3 a 47,3 mm e de Y 38,8 a 46,8 mm, nas seis camadas.
+- Três fiduciais por face e marca de polaridade em 111 peças.
+- Identificação da face superior reduzida a "CM5 / RP2040 / MZM-IQ" e colocada junto aos logotipos, como na V2.0.
+- Os circuitos da V2.0 mantêm as mesmas ligações: dos componentes comuns às duas versões, só mudaram 41 pinos do CM5 que estavam sem uso e agora atendem às telas.
+
+### Telas
+
+- **Opção A, SPI:** J1200, de 14 vias, para telas com ILI9486 e toque XPT2046. JP1200 escolhe entre 3,3 V e 5 V, e JP1201, aberto de fábrica, liga a leitura do LCD.
+- **Opção B, DSI:** J1201, FFC de 22 vias com passo de 0,5 mm, ligado à porta MIPI0 do CM5, com 5 V para o painel em J1206.
+- **Opção C, HDMI:** J1202, micro-HDMI tipo D, ligado à HDMI1 pelo TPD12S016 (U1205), com o USB-A J1203 para o toque.
+- JP1202 habilita B ou C. As chaves TPS2553 (U1200, U1202 e U1203) limitam a corrente de cada opção e avisam falha pelo GPIO21.
+- J1204 (I²C, na ordem do Qwiic) substitui J103, e J1205 leva reset e interrupção do toque capacitivo.
+- Configurações do Raspberry Pi OS para as três opções em `software/raspberry_pi_os`.
+
+### Esquemáticos
+
+- Nova folha 18_Telas. O carimbo das 18 folhas indica V2.1, PCB V2.8 e 26/12/2026.
+- Saíram os textos explicativos das folhas 02, 06, 07, 08 e 18. As ligações são as mesmas: 379 componentes e 1.338 pinos.
+
+### Componentes
+
+- Banco de 5 V só com capacitores cerâmicos: C114 (antes de polímero) e C116, de 100 µF, e C110 e C111, de 47 µF e 10 V.
+- C213, na saída de −11 V, passou de 10 µF cerâmico para 4,7 µF de tântalo, com o positivo em GND. C501 passou de 100 nF para 1 µF.
+- Cinco códigos de compra trocados por equivalentes no mesmo encapsulamento, em sete posições:
+
+| Posição | Antes | Agora |
+| --- | --- | --- |
+| F100 | 1206L050/24YR | 1206L050/24WR |
+| C504 | C1206C104J5GACTU | CC1206JKNPO9BN104 |
+| U1101 e U1102 | LM339BDR | LM339BIDR |
+| D100 e D300 | SS14-13-F | SS14-E3/61T |
+| Y400 | SIT8008AC-72-33S-7.680000 | SIT8008BC-72-33S-7.680000 |
+
+- O campo Comment do PcbDoc ainda guarda os códigos antigos de U1101, U1102 e D100. Ele não aparece na serigrafia, e a BOM e os esquemáticos trazem os novos.
+
+### Verificação e fabricação
+
+- DRC nativo do Altium em 26/12/2026, depois do Repour All, com 0 violações e 0 avisos. Depois dele, só mudaram dois textos da serigrafia superior.
+- Conferência independente do PcbDoc com 0 folgas abaixo da regra, 0 redes abertas e 0 divergências entre esquemático e placa.
+- Furação NC Drill e pick-and-place exportados do Altium e conferidos com o PcbDoc. Os Gerbers ainda não foram exportados.
+- BOM de montagem no formato da PCBWay, com os 353 componentes e as duas barras do Pico, e especificação com o empilhamento de seis camadas.
+
+### Documentação
+
+- Os relatórios, a apresentação e a planilha de componentes ainda são os da V2.0 e ficaram na branch `V2.0`.
+- As simulações são as da V2.0. Só C501 e C213 têm valor diferente na V2.1.
+
 ## V2.0 — 13 de dezembro de 2026
 
 Atualização completa da placa V1.1. A V2.0 corresponde à revisão de projeto V2.7, gravada na serigrafia da face inferior.

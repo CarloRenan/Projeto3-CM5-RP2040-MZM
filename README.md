@@ -1,59 +1,51 @@
 # Controlador de polarização MZM com CM5 e RP2040
 
-**Projeto 3 · Versão V2.0 · UFCG — Departamento de Engenharia Elétrica**
+**Projeto 3 · Versão V2.1 · UFCG — Departamento de Engenharia Elétrica**
 
 Placa-base com Raspberry Pi Compute Module 5 (CM5) e Raspberry Pi Pico (RP2040) para aquisição do sinal de um fotodiodo, supervisão e geração de três tensões de polarização (**I, Q e PHI**) destinadas a um modulador Mach–Zehnder (MZM).
 
-A V2.0 tem contorno retangular de **135 × 100 mm**, quatro camadas de cobre, montagem nas duas faces e **entrada única de 12 V** no borne J200. Ela corresponde à revisão de projeto **V2.7**, gravada na serigrafia da face inferior. Na face superior, a identificação fica junto aos logotipos, só com "CM5 / RP2040 / MZM-IQ".
-
-![Vista 3D da placa V2.0 montada](docs/imagens/placa_v2/Placa_V2_3D_Perspectiva.png)
+A V2.1 acrescenta à V2.0 três opções de tela: SPI, DSI e HDMI. A placa tem contorno retangular de **145 × 105 mm**, seis camadas de cobre, montagem nas duas faces e **entrada única de 12 V** no borne J200. Ela corresponde à revisão de projeto **V2.8**, gravada na serigrafia da face inferior. Na face superior, a identificação fica junto aos logotipos, só com "CM5 / RP2040 / MZM-IQ".
 
 | Face superior | Face inferior |
 | --- | --- |
-| ![Face superior em 3D](docs/imagens/placa_v2/Placa_V2_3D_Top.png) | ![Face inferior em 3D](docs/imagens/placa_v2/Placa_V2_3D_Bottom.png) |
+| ![Face superior em 3D](docs/imagens/placa_v2_1/Placa_V2_1_3D_Top.png) | ![Face inferior em 3D](docs/imagens/placa_v2_1/Placa_V2_1_3D_Bottom.png) |
 
-## O que mudou da V1.1 para a V2.0
+## O que mudou da V2.0 para a V2.1
 
-- **Alimentação:** entrada de 12 V (antes 15 V), com fusível, proteção contra inversão (AO4407A) e TVS de 13 V. O TMR 3-1223 gera ±15 V internos, e os ramos de ±11 V, 5 V analógicos e 3,3 V dos periféricos ficam separados, com LEDs indicadores de +5V_SYS, ±11 V e AVDD5.
-- **Fotodetecção:** entrada do fotodiodo por SMA (J500). O ganho do TIA é escolhido em JP500 entre 47 kΩ, 220 kΩ e 1 MΩ, e C510 (15 pF) filtra RF na entrada. A blindagem SH500 fica prevista, mas não é montada.
-- **Saídas de BIAS:** novo ganho do driver (60,4 kΩ / 10 kΩ, ±7,55 V nominais), filtro na realimentação e saída de 22 Ω com 47 nF. Os relés agora devolvem o estado dos contatos ao RP2040.
-- **Segurança:** a falha passa a ser travada por um flip-flop (U1002), os watchdogs foram reajustados e há LEDs de falha (D1002) e de saída habilitada (D1003).
-- **CM5 e Pico:** o CM5 pode programar e reiniciar o Pico (ponte SWD U303 e Q300). Há UART de depuração em J105, os barramentos SPI do ADC e do DAC estão isolados por buffers com Ioff e o ADC usa um oscilador de 7,68 MHz.
-- **Layout:** todas as vias com furo de 0,3 mm e anel de 0,6 mm (908 vias, 450 de GND). A janela sem cobre sob a antena do CM5 foi conferida, há áreas livres de Ø 6 mm para a fixação do CM5 e quadros de serigrafia por circuito.
+- **Telas:** a opção A usa SPI0, com toque resistivo XPT2046, em J1200. A opção B usa DSI, por cabo FFC de 22 vias, em J1201. A opção C usa HDMI, no micro-HDMI J1202, com o USB-A J1203 para o toque. O jumper JP1202 habilita B ou C, uma de cada vez.
+- **Proteção das telas:** cada opção tem uma chave TPS2553 que limita a corrente de 5 V, e as três avisam falha ao CM5 pelo GPIO21. A HDMI passa pelo TPD12S016. As linhas da tela SPI, do I²C e do USB têm diodos contra descargas eletrostáticas.
+- **I²C externo:** J1204, na ordem de pinos do Qwiic, substitui o J103 da V2.0. J1205 leva o reset e a interrupção do toque capacitivo.
+- **Camadas:** de quatro para seis. L2 e L5 são planos de GND sem trilhas, L3 leva GND, 5 V e sinais, e L4 leva sinais e GND.
+- **Vias:** 1.198, das quais 746 de GND (eram 908 e 450). As vias que exigem preenchimento caíram de 60 para 32.
+- **Capacitores:** C114 deixou de ser de polímero e, com o novo C116, forma um banco cerâmico de 5 V. C213 passou a tântalo de 4,7 µF, e C501, a 1 µF.
+- **Circuitos da V2.0:** nenhuma ligação mudou. As telas usam 41 pinos do CM5 que estavam livres.
 
 O histórico completo está no [CHANGELOG](CHANGELOG.md).
 
 ## Documentação técnica
 
-| Documento | PDF | Editável |
-| --- | --- | --- |
-| Relatório principal | [Ler](docs/relatorios/PDF/Relatorio_CM5_RP2040_MZM.pdf) | [DOCX](docs/relatorios/Word/Relatorio_CM5_RP2040_MZM.docx) |
-| Conexões e imagens 3D | [Ler](docs/relatorios/PDF/Relatorio_Conexoes_3D.pdf) | [DOCX](docs/relatorios/Word/Relatorio_Conexoes_3D.docx) |
-| Pinagem e interfaces | [Ler](docs/relatorios/PDF/Relatorio_Pinagem_CM5_RP2040_MZM.pdf) | [DOCX](docs/relatorios/Word/Relatorio_Pinagem_CM5_RP2040_MZM.docx) |
-| Ensaios de bancada | [Ler](docs/relatorios/PDF/Ensaios_de_Bancada_CM5_Photonic_Bias.pdf) | [DOCX](docs/relatorios/Word/Ensaios_de_Bancada_CM5_Photonic_Bias.docx) |
-| Simulações (LTspice e ngspice) | [Ler](docs/relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf) | [DOCX](docs/relatorios/Word/Relatorio_LTspice_CM5_RP2040_MZM.docx) |
-| Planilha de componentes e datasheets | – | [XLSX](docs/relatorios/Componentes_Datasheets_CM5_RP2040_MZM_V2.xlsx) |
-| Apresentação | [Ler](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pdf) | [PPTX](docs/relatorios/Apresentacao_Projeto3_CM5_RP2040_MZM.pptx) |
-| Guia narrado em vídeo (12 min 45 s) | [Assistir](media/CM5_V2_0_Guia_Narrado.mp4) | – |
-| Aula narrada: teoria do MZM e da placa (26 min 18 s) | [Assistir](media/Teoria_MZM_V2_0_Aula_Narrada.mp4) | – |
+| Assunto | Arquivo |
+| --- | --- |
+| Desenhos de montagem e pinagem dos conectores | [Face superior](hardware/montagem/Montagem_Top_V2_8.pdf) e [face inferior](hardware/montagem/Montagem_Bottom_V2_8.pdf) |
+| Mapa dos circuitos na placa | [PDF](hardware/montagem/Mapa_Blocos_V2_8.pdf) |
+| Uso das três telas no Raspberry Pi OS | [Guia](software/raspberry_pi_os/LEIA-ME.md) |
+| Limites de corrente das telas e do conversor de 5 V | [Nota técnica](docs/notas_tecnicas/Potencia_e_limites.md) |
+| Ensaio do barramento de 5 V e do USB | [Plano](docs/notas_tecnicas/Plano_de_ensaio_5V.md) |
+| Vistas das duas faces | [Imagens](docs/imagens/placa_v2_1) |
 
-[Desenho de fabricação e montagem (PDF)](docs/relatorios/PDF/DWF.pdf) · [Camadas de cobre e vistas 3D](docs/imagens/placa_v2)
-
-Os relatórios e a apresentação foram reescritos para a V2.0 a partir do PcbDoc, da BOM, da conectividade dos pinos e das imagens 3D. O relatório de conexões traz um painel por conector, e o de pinagem traz as coordenadas do pino 1 de cada interface.
+Os relatórios e a apresentação ainda são os da V2.0 e continuam na [branch V2.0](https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/tree/V2.0/docs/relatorios). Eles descrevem a placa sem as telas.
 
 ## Arquivos da placa
 
 - **Projeto Altium:** [`hardware/altium/CM5_RP2040_MZM_12V_PT.PrjPcb`](hardware/altium/CM5_RP2040_MZM_12V_PT.PrjPcb)
 - **Layout da PCB:** [`hardware/altium/CM5_RP2040_MZM_12V.PcbDoc`](hardware/altium/CM5_RP2040_MZM_12V.PcbDoc)
-- **Bibliotecas:** [`CM5_Projeto_R6.PcbLib`](hardware/altium/CM5_Projeto_R6.PcbLib), [`V13_ECO.PcbLib`](hardware/altium/V13_ECO.PcbLib) e [`V16_Diodos.PcbLib`](hardware/altium/V16_Diodos.PcbLib)
-- **Esquemáticos (17 folhas em português), BOM, conectividade e modelos de folha VIRTUS CC:** [hardware/altium](hardware/altium)
-- **Montagem (coordenadas, polaridade, fixação do CM5):** [hardware/montagem](hardware/montagem)
-- **Fabricação (PCBWay, VIPPO, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao), com o [pacote de envio para a PCBWay](hardware/fabricacao/PCBWay_V2_7/LEIA-ME.md)
-- **Verificação da V2.0 (DRC do Altium e conferências):** [hardware/verificacao/v2.0](hardware/verificacao/v2.0)
-- **Modelos STEP do CM5, do conector e do Pico:** [hardware/modelos_3d](hardware/modelos_3d)
-- **Simulações:** 15 casos para LTspice e ngspice com os valores da V2.0, resultados em CSV e gráficos em [simulacoes](simulacoes)
-
-
+- **Bibliotecas:** [`CM5_Projeto_R6.PcbLib`](hardware/altium/CM5_Projeto_R6.PcbLib), [`Telas_V28.PcbLib`](hardware/altium/Telas_V28.PcbLib), [`V13_ECO.PcbLib`](hardware/altium/V13_ECO.PcbLib) e [`V16_Diodos.PcbLib`](hardware/altium/V16_Diodos.PcbLib)
+- **Esquemáticos (18 folhas), BOM e conectividade:** [hardware/altium](hardware/altium)
+- **Montagem (coordenadas, polaridade, conectores, fixação do CM5):** [hardware/montagem](hardware/montagem)
+- **Fabricação (PCBWay, vias preenchidas, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao), com o [pacote de envio para a PCBWay](hardware/fabricacao/PCBWay_V2_8/LEIA-ME.md)
+- **Verificação da V2.1 (DRC do Altium e conferências):** [hardware/verificacao/v2.1](hardware/verificacao/v2.1)
+- **Modelos STEP:** [hardware/modelos_3d](hardware/modelos_3d)
+- **Simulações:** os 15 casos da V2.0 estão em [simulacoes](simulacoes), com uma nota sobre os dois capacitores que mudaram
 
 ## Autores
 

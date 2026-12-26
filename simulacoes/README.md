@@ -1,15 +1,28 @@
-# Simulações da V2.0
+# Simulações da V2.0, válidas para a V2.1 com duas diferenças
 
-As quinze simulações desta pasta usam os valores da placa V2.0 (revisão de projeto V2.7, entrada de 12 V). Nos netlists, ENABLE representa o sinal RELAY_EN da placa, e P11/N11 representam +11VA/−11VA. Os resultados e a análise estão no [relatório de simulações](../docs/relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf).
+As simulações desta pasta foram feitas para a V2.0. Os 117 resistores e capacitores usados nelas foram comparados com a BOM da V2.1, e só dois têm valor diferente:
 
-## Como usar
+- **C501**, desacoplamento do OPA380, passou de 100 nF para 1 µF. Aparece nos casos 01, 02, 03 e 14, ligado a uma fonte ideal, e por isso não altera o resultado do modelo.
+- **C213**, na saída de −11 V, passou de 10 µF para 4,7 µF. Aparece no caso 12 e altera o transitório dessa saída. Esse caso ainda precisa ser refeito.
+
+O banco de capacitores do +5V_SYS (C110, C111, C114 e C116), que também mudou, não entra em nenhum dos casos.
+
+O texto a seguir é o da V2.0.
+
+---
+
+## Simulações da V2.0
+
+As quinze simulações desta pasta usam os valores da placa V2.0 (revisão de projeto V2.7, entrada de 12 V). Nos netlists, ENABLE representa o sinal RELAY_EN da placa, e P11/N11 representam +11VA/−11VA. Os resultados e a análise estão no [relatório de simulações](https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/blob/V2.0/docs/relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf).
+
+### Como usar
 
 - **LTspice:** abra o arquivo `.cir` desejado em `LTspice/` e execute Run. Os arquivos `.asc` são desenhos dos mesmos circuitos: cada pino recebe um rótulo de rede, e rótulos iguais unem redes. Os símbolos `CV_*.asy` ficam na mesma pasta.
 - **ngspice (42 ou mais recente):** dentro desta pasta, rode `python3 ngspice/rodar_ngspice.py` para todos os casos ou `python3 ngspice/rodar_ngspice.py 03 10` para casos escolhidos. O script acrescenta as opções de convergência só na cópia de execução e grava os resultados em `resultados/`.
 - **Gráficos:** `python3 scripts/graficos.py` refaz as figuras de `graficos/` a partir dos CSV.
 - **Regenerar os arquivos:** `scripts/gerar_netlists.py` escreve os `.cir` com os valores dos esquemáticos da V2.7, conferidos na BOM e na conectividade dos pinos, e `scripts/gerar_asc.py` escreve os `.asc` e confere, para cada caso, que o netlist do desenho é igual ao `.cir`.
 
-## Casos
+### Casos
 
 | Caso | Circuito | Redes principais | Resultado da V2.0 |
 | --- | --- | --- | --- |
@@ -29,11 +42,11 @@ As quinze simulações desta pasta usam os valores da placa V2.0 (revisão de pr
 | 14 | Cadeia com um MZM ideal | BIAS_OUT_I, POTENCIA_OPTICA, PHOTO_ADC | PHOTO_ADC de 0,25 V a 2,01 V |
 | 15 | Trava de falha e novo armamento (novo na V2.0) | FAULT_N, FAULT_LATCHED_N, MCU_ARM, ENABLE, RELAYS_CLOSED_N | Saída só volta após o rearme |
 
-## Modelos
+### Modelos
 
 Os amplificadores usam os macromodelos da Texas Instruments em `modelos/` (OPA380 e OPAx197). DAC, referências, relés, comparadores, watchdog, trava de falha e reguladores usam os modelos funcionais de `modelos/funcionais.lib`, escritos para estes ensaios. O buck é um estágio de potência com PWM fixo, sem a malha do AP64501, e o caso 14 usa um MZM didático. As origens e condições de uso estão em [modelos/ORIGEM_E_CONDICOES.txt](modelos/ORIGEM_E_CONDICOES.txt).
 
-## Pastas
+### Pastas
 
 - `LTspice/`: netlists `.cir`, desenhos `.asc` e símbolos `.asy`.
 - `modelos/`: macromodelos da TI e modelos funcionais.

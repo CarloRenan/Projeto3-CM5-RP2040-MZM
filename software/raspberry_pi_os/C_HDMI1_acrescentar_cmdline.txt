@@ -1,0 +1,1 @@
+video=HDMI-A-2:1024x600M@60D console=tty1 loglevel=7

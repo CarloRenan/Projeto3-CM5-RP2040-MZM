@@ -1,0 +1,4 @@
+# Fragmento para painel que aceita CVT 1024 x 600 a 60 Hz
+[all]
+dtoverlay=vc4-kms-v3d
+disable_fw_kms_setup=1

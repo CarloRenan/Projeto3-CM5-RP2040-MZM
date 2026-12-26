@@ -1,0 +1,4 @@
+﻿Porta;Chave;Resistor;R_kohm_1pct;IOS_min_A;IOS_tip_A;IOS_max_A;Carga_continua_de_projeto_A;Folga_min_A
+A;U1200;R1214;66.5;0.3512;0.3967;0.4487;0.3;0.0512
+B;U1202;R1219;32.4;0.7291;0.8008;0.8821;0.64;0.0891
+C;U1203;R1220;43.2;0.5443;0.6046;0.6731;0.5;0.0443

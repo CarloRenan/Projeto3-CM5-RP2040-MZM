@@ -1,11 +1,100 @@
 {
-  "SHA256_PcbDoc": "f09a7dfe4039a0f76fad544eeaec6d329825537e11abb9d478cadf45061da654",
-  "furos": 1013,
-  "vias": 908,
+  "SHA256_PcbDoc": "f3ec92480f523a29c5f293a478780c1257cd6ec8a84b9775cd4c37963f746f11",
+  "furos": 1334,
+  "vias": 1198,
+  "metalizados": 1324,
+  "nao_metalizados": 10,
+  "rasgos": 7,
   "menor_distancia_borda_a_borda_mm": 0.3052,
   "par": [
-    "V179",
-    "V724"
+    "V168",
+    "V285"
   ],
-  "criterio_mm": 0.3
+  "criterio_mm": 0.3,
+  "ferramentas": [
+    {
+      "diametro_mm": 0.3,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 1198
+    },
+    {
+      "diametro_mm": 0.6,
+      "comprimento_mm": 1.4,
+      "metalizado": true,
+      "quantidade": 2
+    },
+    {
+      "diametro_mm": 0.6,
+      "comprimento_mm": 1.7,
+      "metalizado": true,
+      "quantidade": 2
+    },
+    {
+      "diametro_mm": 0.65,
+      "comprimento_mm": null,
+      "metalizado": false,
+      "quantidade": 2
+    },
+    {
+      "diametro_mm": 0.75,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 2
+    },
+    {
+      "diametro_mm": 0.9,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 4
+    },
+    {
+      "diametro_mm": 0.95,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 4
+    },
+    {
+      "diametro_mm": 1.0,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 87
+    },
+    {
+      "diametro_mm": 1.3,
+      "comprimento_mm": 2.3,
+      "metalizado": true,
+      "quantidade": 3
+    },
+    {
+      "diametro_mm": 1.4,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 2
+    },
+    {
+      "diametro_mm": 1.5,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 4
+    },
+    {
+      "diametro_mm": 1.7,
+      "comprimento_mm": null,
+      "metalizado": true,
+      "quantidade": 16
+    },
+    {
+      "diametro_mm": 2.7,
+      "comprimento_mm": null,
+      "metalizado": false,
+      "quantidade": 4
+    },
+    {
+      "diametro_mm": 3.2,
+      "comprimento_mm": null,
+      "metalizado": false,
+      "quantidade": 4
+    }
+  ]
 }

@@ -1,0 +1,17 @@
+﻿Trilho;Referências;Carga;I_entrada_A;Tensão_V;Potência_W;Passa por U200;Critério
++5V_SYS / BUCK_5V;J100.77/79/81/83/85/87;CM5 e cargas de seus reguladores;1.75;5.14;8.995;Sim;Orçamento na entrada 5 V do CM5, com acessórios. 0,4 A ocioso e 0,9 A em operação são típicos sem acessórios.
++5V_SYS / BUCK_5V;F100 e J104.2;Ventilador;0.25;5.14;1.285;Sim;Corrente contínua reservada. Medir partida e aplicar redução térmica do PTC.
++5V_SYS / BUCK_5V;D300.2 e U300.39;Pico e consumidores de MCU_3V3;0.15;5.14;0.771;Sim;Limite de entrada, USB do Pico desconectado. Inclui LEDs e lógica alimentada por ele.
++5V_SYS / BUCK_5V;SW1000 e K700/K800/K900;Três bobinas de relé;0.075;5.14;0.3855;Sim;25 mA por bobina, contra cerca de 21,1 mA nominais a 5 V. Verificar a frio.
++5V_SYS / BUCK_5V;U1000.16, R1000/1 e D1000/1;Watchdog e temporização;0.01;5.14;0.0514;Sim;Reserva para consumo dinâmico e redes RC.
++5V_SYS / BUCK_5V;U1101.3 e U1102.3;Comparadores de janela;0.006;5.14;0.03084;Sim;Reserva de 3 mA por encapsulamento.
++5V_SYS / BUCK_5V;R206 e D204;LED de alimentação;0.003;5.14;0.01542;Sim;Corrente menor que 5,14 V / 2,2 kΩ com LED em curto ideal.
++5V_SYS / BUCK_5V;R202/R203, R205 e tolerâncias;Divisor de realimentação e reserva;0.006;5.14;0.03084;Sim;O divisor vem de BUCK_5V antes de R205. Incluir sua corrente ao medir no jumper.
++5V_SYS / BUCK_5V;U1200/2/3 e U1205;Reserva dos circuitos de controle;0.0035;5.14;0.01799;Sim;Todos os modos.
++5V_SYS / BUCK_5V;U1200.1;A, SPI + LDO + Qwiic;0.3;5.14;1.542;Sim;Limite total no ramo A.
++5V_SYS / BUCK_5V;U1202.1;B, DSI;0.64;5.14;3.2896;Sim;Tela Touch Display 2 de 7 polegadas.
++5V_SYS / BUCK_5V;U1203.1;C, toque USB;0.5;5.14;2.57;Sim;A tela HDMI deve ser autoalimentada.
++5V_SYS / BUCK_5V;U1205.11;C, HDMI_5V;0.055;5.14;0.2827;Sim;Reserva separada do toque.
+VIN_P / F220;U220.2;TMR 3-1223, ±15 V, U210/211 e drivers;0.301205;12;3.614458;Não;Cenário de plena carga 3 W a 83%. Entrada a vazio e perdas não se somam outra vez.
+VIN_P / FB210;U212.8 e U212.5;LT1763, AVDD5 e U213 / PER_3V3;0.05;12;0.6;Não;Hipótese de 50 mA de entrada no ramo inteiro, incluindo corrente de terra.
+VIN_P / controle;R201, R200 e proteção;Polarização e tolerâncias;0.001;12;0.012;Não;Reserva de 1 mA. Perdas internas do buck estão no rendimento.

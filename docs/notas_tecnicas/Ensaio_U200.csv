@@ -1,0 +1,17 @@
+﻿Modo;Condição;V_J200;I_J200_A;V_VIN_P;I_F220_A;I_FB210_A;I_U200_entrada_A;V_BUCK_5V;I_U200_saida_A;Pico_A;Vmin_CM5;Rendimento;Ta_C;Tcase_C;Tbottom_C;Tj_est_C;Incerteza_K;Observação
+Base;Partida;;;;;;;;;;;;;;;;;
+Base;Estabilizado;;;;;;;;;;;;;;;;;
+A;Partida;;;;;;;;;;;;;;;;;
+A;Estabilizado;;;;;;;;;;;;;;;;;
+B;Partida;;;;;;;;;;;;;;;;;
+B;Estabilizado;;;;;;;;;;;;;;;;;
+C;Partida;;;;;;;;;;;;;;;;;
+C;Estabilizado;;;;;;;;;;;;;;;;;
+A+B;Partida;;;;;;;;;;;;;;;;;
+A+B;Estabilizado;;;;;;;;;;;;;;;;;
+A+C;Partida;;;;;;;;;;;;;;;;;
+A+C;Estabilizado;;;;;;;;;;;;;;;;;
+Transitório;Degrau ascendente;;;;;;;;;;;;;;;;;Capturar 5 V em U200 e no CM5. Medir queda, tempo de acomodação e oscilação.
+Transitório;Degrau descendente;;;;;;;;;;;;;;;;;Medir pico, amortecimento e tempo de acomodação após retirada de carga.
+Transitório;Estabilidade;;;;;;;;;;;;;;;;;Medir ganho e fase de malha ou validar o amortecimento no envelope de operação com a nova ESR.
+Transitório;Conexão USB;;;;;;;;;;;;;;;;;Capturar VBUS, 5 V e FAULT_N na conexão e remoção. Conferir o limite de corrente e a capacitância efetiva.
