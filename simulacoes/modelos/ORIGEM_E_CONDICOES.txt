@@ -1,4 +1,4 @@
-Origem e condicoes de uso dos modelos (simulacoes da V2.0)
+Origem e condicoes de uso dos modelos (simulacoes da V2.1)
 
 OPA380_TI.lib e OPAx197_TI.lib sao macromodelos da Texas Instruments, baixados das paginas dos produtos OPA380 e OPA197 no site da TI (secao de modelos de simulacao). O OPA380 e o TIA (U500). O OPA197 aparece no buffer de VDARK (U501), no filtro do ADC (U502), no buffer de VMID_DAC (U601), nos drivers de BIAS (U700, U800 e U900) e no buffer de referencia da janela (U1100). Os cabecalhos de autoria, versao e condicoes de uso permanecem nos arquivos: OPA380, versao de 13/06/2011; OPAx197, versao Final 1.3 de 23/06/2022 (folha de dados SBOS737C). Nao sao modelos criados para este projeto. Consulte esses cabecalhos antes de redistribuir ou modificar.
 
@@ -6,8 +6,24 @@ funcionais.lib reune modelos comportamentais didaticos, escritos para estes ensa
 - CMP_OC: comparador de coletor aberto (LM339 da janela e da supervisao das fontes);
 - MONO_FUNC: monoestavel do watchdog (CD74HCT123, U1000), com RX = 330 kohm e CX = 3,3 uF, tW nominal de 0,49 s;
 - LATCH_FUNC: trava de falha (SN74LVC1G74, U1002), com borda de MCU_ARM e zeramento por FAULT_N;
-- CONTATO e CHAVE_LOGICA: contatos dos reles e chaves ideais.
+- CONTATO e CHAVE_LOGICA: contatos dos reles e chaves ideais;
+- TMR3_FUNC (caso 16): saida do TMR 3-1223 (U220) com a curva de subida lida na nota de aplicacao da serie TMR 3, revisao 1.4, pagina 36; a resistencia de saida de 0,5 ohm e hipotese;
+- LM337_FUNC e LM317_FUNC (caso 16): queda minima e impedancia de saida lidas nas fichas SNVS778F (figuras 5-4 e 5-10) e SNVS774Q (figuras 4 e 12); corrente do pino ADJ tipica;
+- AP64501_MEDIO (casos 17 e 18) e AP64501_CICLO (caso 19): conversor U200 com controle por corrente de pico. Da ficha DS41980, revisao 5-2: 0,15 mS, 0,089 V/A, rampa de 1,87 V, 570 kHz, 45 e 20 mohm, referencia de 0,8 V e 4 uA no pino SS. Com C203 de 10 nF, 4 uA levam a saida ao valor final em 2 ms; a tabela da mesma ficha da 4 ms tipicos, o que deixaria a partida mais lenta que a simulada;
+- TPS2553_FUNC (casos 18 e 19): chaves U1200, U1202 e U1203. Da ficha SLVS841G: 85 mohm e limites tipicos de 397, 801 e 605 mA com os resistores da placa. O tempo de subida de 0,95 ms em 5 V foi interpolado entre os valores de 2,5 V e 6,5 V;
+- MLCC_FUNC (caso 18): ceramicos do +5V_SYS com a perda de capacitancia por tensao lida nas curvas das fichas (C1210C226K3RACTU, GRM32ER71A476KE15L e GRM32ER61A107ME20L). Nos casos 17 e 19 entra o valor fixo a 5 V.
 
-O subcircuito OP_FUNC do caso 14 e o MZM do mesmo caso tambem sao didaticos. O DAC, as referencias, os reguladores (TMR 3-1223, LM317, LM337, LT1763 e TLV75533) e o estagio de potencia do AP64501 sao representados por fontes comportamentais e chaves ideais dentro de cada netlist.
+scripts/conferir_modelos.py compara esses modelos com as fichas e grava resultados/Conferencia_dos_modelos.csv.
 
-Esses modelos nao representam firmware, tolerancias, ruido, temperatura, rebote e tempo mecanico dos reles, atrasos de propagacao nem a malha de controle do buck.
+Outros valores dos casos 16 a 19:
+- C213: T491A475K025AT, ESR maxima de 6 ohm; 0,6 ohm e hipotese para uma peca com ESR baixa;
+- ceramicos de 10 uF / 50 V (C1210C106K5RACTU): 9,5 uF em 5 V, 7,5 uF em 11 V e 5,35 uF em 15 V;
+- F201: 0,58 ohm a frio (serie 451, 0,250 A);
+- cobre do +5V_SYS: resistencias calculadas no PcbDoc da E20 com 35 um de espessura, a 60 graus;
+- contatos do J100: seis de 5 V em paralelo, com 90 mohm cada um (maximo da especificacao GS-12-1404), mais o retorno;
+- D210 e D211: diodo generico de 1 A, hipotese;
+- correntes: reserva de projeto de docs/notas_tecnicas/Potencia.csv.
+
+O subcircuito OP_FUNC do caso 14 e o MZM do mesmo caso tambem sao didaticos. O DAC, as referencias, os reguladores do caso 12 e o estagio de potencia do caso 13 sao representados por fontes comportamentais e chaves ideais dentro de cada netlist.
+
+Esses modelos nao representam firmware, tolerancias, ruido, temperatura, rebote e tempo mecanico dos reles, atrasos de propagacao nem o modo PFM de carga leve do AP64501.

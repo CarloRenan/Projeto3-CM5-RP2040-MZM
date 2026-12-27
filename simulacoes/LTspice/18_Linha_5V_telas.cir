@@ -1,0 +1,89 @@
+Linha de 5 V com as telas: partida, chaves e degraus de carga
+* SEL de 1 a 6: sem tela, A (SPI), B (DSI), C (HDMI e toque USB), A + B e A + C.
+* SEL de 7 a 12: os mesmos modos com R204 = 39 kohm e C208 = 4,7 nF, um ajuste possivel da compensacao.
+* SEL 13: sem tela, com o CM5 de 0,4 A para 0,9 A, valores tipicos da ficha do modulo.
+* SEL 14 e 15: sem tela, com 20% menos capacitancia, na montagem atual e com o ajuste.
+* SEL 16: C com o menor limite de U1203 (544 mA) e 20% mais capacitancia, para o tempo de carga do banco da USB.
+* 0 ms: entra 12 V. 8 ms: CM5_3V3 liga as chaves. 14 ms: as telas puxam a corrente de projeto.
+* 20 ms: o CM5 vai de 0,4 A para 1,75 A (reserva do projeto). 26 ms: volta para 0,4 A. 32 ms: as telas desligam.
+* Modelo medio do AP64501, sem PFM; TPS2553 funcional; ceramicos com a perda por tensao das fichas.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
+.include "../modelos/funcionais.lib"
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 itl1=300 method=gear
+.temp 27
+.param KC={if(SEL==16,1.2,if(SEL>13,0.8,1))}
+.param MODO={if(SEL==16,4,if(SEL>12,1,if(SEL>6,SEL-6,SEL)))}
+.param FA={if(MODO==2,1,if(MODO==5,1,if(MODO==6,1,0)))}
+.param FB={if(MODO==3,1,if(MODO==5,1,0))}
+.param FC={if(MODO==4,1,if(MODO==6,1,0))}
+.param AJUSTE={if(SEL==15,1,if(SEL>12,0,if(SEL>6,1,0)))}
+.param R204V={if(AJUSTE==1,39k,15.8k)}
+.param C208V={if(AJUSTE==1,4.7n,2.7n)}
+.param IOSUSB={if(SEL==16,0.544,0.605)}
+.param ICM5={if(SEL==13,0.9,1.75)}
+VEXT VIN_P 0 PWL(0 0 0.1m 0 0.2m 12)
+XU200 VIN_P BUCK_SW BUCK_FB BUCK_COMP BUCK_SS BUCK_5V 0 AP64501_MEDIO LX=6.8u
+C203 BUCK_SS 0 10n
+R204 BUCK_COMP BUCK_COMP_RC {R204V}
+C208 BUCK_COMP_RC 0 {C208V}
+C209 BUCK_COMP 0 33p
+L200 BUCK_SW L200_R 6.8u
+RL200 L200_R BUCK_5V 17.8m
+RC205 BUCK_5V C205_R 1.5m
+XC205 C205_R 0 MLCC_FUNC C0=22u VA=8.80 MULT={KC}
+XC206 C205_R 0 MLCC_FUNC C0=22u VA=8.80 MULT={KC}
+XC207 C205_R 0 MLCC_FUNC C0=22u VA=8.80 MULT={KC}
+R202 BUCK_5V BUCK_FB 118k
+R203 BUCK_FB 0 22.1k
+* cobre do +5V_SYS calculado na placa a 60 graus: de R205 ate o CM5, 17,5 mohm; RJ100: contatos do J100 e do J101
+R205 BUCK_5V V5_R205 0.2m
+RCU1 V5_R205 V5_USB 7.6m
+RCU2 V5_USB V5_HDMI 3.6m
+RCU3 V5_HDMI V5_DSI 2.4m
+RCU4 V5_DSI V5SYS 0.5m
+RCU5 V5SYS J100_5V 3.2m
+RJ100 J100_5V CM5_5V 16.8m
+RC110 V5SYS C110_R 1.3m
+RC114 V5SYS C114_R 8.3m
+XC110 C110_R 0 MLCC_FUNC C0=47u VA=5.875 MULT={KC}
+XC111 C110_R 0 MLCC_FUNC C0=47u VA=5.875 MULT={KC}
+XC114 C114_R 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+XC116 C114_R 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+* saidas das telas: U1200 (A), U1202 (B) e U1203 (C), limites tipicos de 397, 801 e 605 mA
+RCU1200 V5SYS U1200_IN 5.2m
+VIU1200 U1200_IN U1200_P 0
+XU1200 U1200_P A_5V_LIM EN_A 0 TPS2553_FUNC IOS=0.397
+RS1200 A_5V_LIM 0 100k
+C1203 A_5V_LIM 0 9.5u
+C1200 A_5V_LIM 0 9.5u
+RCU1202 V5_DSI U1202_IN 2.8m
+VIU1202 U1202_IN U1202_P 0
+XU1202 U1202_P DSI_5V EN_B 0 TPS2553_FUNC IOS=0.801
+RS1202 DSI_5V 0 100k
+C1208 DSI_5V 0 9.5u
+RCU1203 V5_USB U1203_IN 11.7m
+VIU1203 U1203_IN U1203_P 0
+XU1203 U1203_P USB_HOST_5V EN_USB 0 TPS2553_FUNC IOS={IOSUSB}
+RS1203 USB_HOST_5V 0 100k
+XC1214 USB_HOST_5V 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+XC1215 USB_HOST_5V 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+XC1217 USB_HOST_5V 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+XC1218 USB_HOST_5V 0 MLCC_FUNC C0=100u VA=4.615 MULT={KC}
+VCM5_3V3 CM5_3V3 0 PWL(0 0 8m 0 8.01m 3.3)
+EEN_A EN_A 0 CM5_3V3 0 {FA}
+EEN_B EN_B 0 CM5_3V3 0 {FB}
+EEN_USB EN_USB 0 CM5_3V3 0 {FC}
+* cargas: CM5 e telas com potencia constante acima de 3 V, o resto com corrente constante
+VTELA TELA 0 PWL(0 0 14m 0 14.01m 1 32m 1 32.01m 0)
+VCPU ICPU 0 PWL(0 0.4 20m 0.4 20.01m {ICM5} 26m {ICM5} 26.01m 0.4)
+.param VN=5.07
+BCM5 CM5_5V 0 I={if(V(CM5_5V)>3,V(ICPU)*VN/V(CM5_5V),V(ICPU)*max(V(CM5_5V),0)*VN/9)}
+BFAN V5SYS 0 I={0.25*min(max(V(V5SYS)/3,0),1)}
+BOUTROS V5_R205 0 I={0.2535*min(max(V(V5_R205)/3,0),1)}
+BA A_5V_LIM 0 I={0.30*FA*V(TELA)*min(max(V(A_5V_LIM)/3,0),1)}
+BB DSI_5V 0 I={0.64*FB*V(TELA)*VN*min(max(V(DSI_5V)/3,0),1)/max(V(DSI_5V),3)}
+BC USB_HOST_5V 0 I={0.50*FC*V(TELA)*VN*min(max(V(USB_HOST_5V)/3,0),1)/max(V(USB_HOST_5V),3)}
+RHDMI V5_HDMI 0 {if(FC==1,92,1e9)}
+.step param SEL list 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+.tran 2u 38m 0 2u
+.end

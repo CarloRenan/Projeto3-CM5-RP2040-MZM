@@ -1,0 +1,41 @@
+caso,medida,valor,unidade
+sem tela,minimo no CM5 no degrau de subida,4.80828,V
+sem tela,maximo no CM5 no degrau de descida,5.24087,V
+sem tela,"ondulacao, saida do U200, com o CM5 em 0,4 A",2.99535,mVpp
+sem tela,"ondulacao, +5V_SYS junto do banco, com o CM5 em 0,4 A",0.713128,mVpp
+sem tela,"ondulacao, corrente em L200, com o CM5 em 0,4 A",0.760252,App
+sem tela,"ondulacao, saida do U200, com o CM5 em 1,75 A",2.97351,mVpp
+sem tela,"ondulacao, +5V_SYS junto do banco, com o CM5 em 1,75 A",0.676434,mVpp
+sem tela,"ondulacao, corrente em L200, com o CM5 em 1,75 A",0.761179,App
+A+B,minimo no CM5 no degrau de subida,4.80298,V
+A+B,maximo no CM5 no degrau de descida,5.2221,V
+A+B,"ondulacao, saida do U200, com o CM5 em 0,4 A",2.96397,mVpp
+A+B,"ondulacao, +5V_SYS junto do banco, com o CM5 em 0,4 A",0.629491,mVpp
+A+B,"ondulacao, corrente em L200, com o CM5 em 0,4 A",0.761599,App
+A+B,"ondulacao, saida do U200, com o CM5 em 1,75 A",2.9948,mVpp
+A+B,"ondulacao, +5V_SYS junto do banco, com o CM5 em 1,75 A",0.625994,mVpp
+A+B,"ondulacao, corrente em L200, com o CM5 em 1,75 A",0.76202,App
+A+C,minimo no CM5 no degrau de subida,4.85721,V
+A+C,maximo no CM5 no degrau de descida,5.21284,V
+A+C,"ondulacao, saida do U200, com o CM5 em 0,4 A",2.96948,mVpp
+A+C,"ondulacao, +5V_SYS junto do banco, com o CM5 em 0,4 A",0.621286,mVpp
+A+C,"ondulacao, corrente em L200, com o CM5 em 0,4 A",0.763656,App
+A+C,"ondulacao, saida do U200, com o CM5 em 1,75 A",2.99215,mVpp
+A+C,"ondulacao, +5V_SYS junto do banco, com o CM5 em 1,75 A",0.625044,mVpp
+A+C,"ondulacao, corrente em L200, com o CM5 em 1,75 A",0.761093,App
+"sem tela, R204 = 39k e C208 = 4,7n",minimo no CM5 no degrau de subida,4.87043,V
+"sem tela, R204 = 39k e C208 = 4,7n",maximo no CM5 no degrau de descida,5.18334,V
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, saida do U200, com o CM5 em 0,4 A",2.98541,mVpp
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, +5V_SYS junto do banco, com o CM5 em 0,4 A",0.687924,mVpp
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, corrente em L200, com o CM5 em 0,4 A",0.761459,App
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, saida do U200, com o CM5 em 1,75 A",2.9892,mVpp
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, +5V_SYS junto do banco, com o CM5 em 1,75 A",0.674925,mVpp
+"sem tela, R204 = 39k e C208 = 4,7n","ondulacao, corrente em L200, com o CM5 em 1,75 A",0.762644,App
+"A+C, R204 = 39k e C208 = 4,7n",minimo no CM5 no degrau de subida,4.89573,V
+"A+C, R204 = 39k e C208 = 4,7n",maximo no CM5 no degrau de descida,5.16142,V
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, saida do U200, com o CM5 em 0,4 A",2.96985,mVpp
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, +5V_SYS junto do banco, com o CM5 em 0,4 A",0.620169,mVpp
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, corrente em L200, com o CM5 em 0,4 A",0.762192,App
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, saida do U200, com o CM5 em 1,75 A",2.98931,mVpp
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, +5V_SYS junto do banco, com o CM5 em 1,75 A",0.625413,mVpp
+"A+C, R204 = 39k e C208 = 4,7n","ondulacao, corrente em L200, com o CM5 em 1,75 A",0.762135,App

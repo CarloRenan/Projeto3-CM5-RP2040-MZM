@@ -3,7 +3,7 @@ TIA: curva estatica por patamares de corrente nos tres ganhos de JP500
 * R506 (1 kohm) e C510 (15 pF) formam o filtro de RF da entrada.
 * Patamares de 25 ms apos 100 ms de acomodacao; curva amostrada aos 90% de cada patamar. Nao e uma analise .dc.
 * NORM vai de 0 a 1 em 25 patamares; IMAX e a corrente do ultimo patamar em cada ganho.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"
@@ -32,7 +32,7 @@ C509 PD_K FB_HIGH 22p
 RJP12 FB_LOW TIA_OUT {if(SEL==1,10m,1T)}
 RJP34 FB_NOM TIA_OUT {if(SEL==2,10m,1T)}
 RJP56 FB_HIGH TIA_OUT {if(SEL==3,10m,1T)}
-C501 AVDD5 0 100n
+C501 AVDD5 0 1u
 R501 REF_ADC VDARK_DIV 90.9k
 R502 VDARK_DIV 0 10.0k
 C502 VDARK_DIV 0 1u

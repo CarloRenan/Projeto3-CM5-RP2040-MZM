@@ -1,7 +1,7 @@
 Tres canais: I, Q e PHI com pequeno tom de 17 Hz
 * DAC e contatos funcionais; os valores de comando nao sao limites autorizados para o MZM fisico.
 * I = -2,5 V, Q = 0 V e PHI = +2,5 V no driver, cada um com tom de 20 mV de pico.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"

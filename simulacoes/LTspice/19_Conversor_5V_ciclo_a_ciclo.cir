@@ -1,0 +1,77 @@
+Conversor de 5 V ciclo a ciclo com o banco real: ondulacao e degrau do CM5
+* SEL: 1 = sem tela, 5 = A + B, 6 = A + C; 7 e 12 = sem tela e A + C com R204 = 39 kohm e C208 = 4,7 nF.
+* Telas ligadas desde o inicio.
+* O CM5 vai de 0,4 A para 1,75 A em 2 ms e volta em 5 ms. Serve para conferir o modelo medio do caso 18.
+* Modelo funcional do AP64501 com relogio, rampa de compensacao, corrente de pico e chaves; nao e modelo de fabricante.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
+.include "../modelos/funcionais.lib"
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 itl1=300 method=gear
+.temp 27
+.param KC=1
+.param MODO={if(SEL>6,SEL-6,SEL)}
+.param FA={if(MODO==2,1,if(MODO==5,1,if(MODO==6,1,0)))}
+.param FB={if(MODO==3,1,if(MODO==5,1,0))}
+.param FC={if(MODO==4,1,if(MODO==6,1,0))}
+.param R204V={if(SEL>6,39k,15.8k)}
+.param C208V={if(SEL>6,4.7n,2.7n)}
+.param IL0={0.92+0.30*FA+0.64*FB+0.56*FC}
+.param VC0={0.79+0.089*(IL0+0.39)}
+VEXT VIN_P 0 12
+XU200 VIN_P BUCK_SW BUCK_FB BUCK_COMP BUCK_SS 0 AP64501_CICLO
+C203 BUCK_SS 0 10n IC=1.2
+R204 BUCK_COMP BUCK_COMP_RC {R204V}
+C208 BUCK_COMP_RC 0 {C208V} IC={VC0}
+C209 BUCK_COMP 0 33p IC={VC0}
+L200 BUCK_SW L200_R 6.8u IC={IL0}
+RL200 L200_R BUCK_5V 17.8m
+RC205 BUCK_5V C205_R 1.5m
+C205 C205_R 0 {16.6u*KC} IC=5.07
+C206 C205_R 0 {16.6u*KC} IC=5.07
+C207 C205_R 0 {16.6u*KC} IC=5.07
+R202 BUCK_5V BUCK_FB 118k
+R203 BUCK_FB 0 22.1k
+* cobre do +5V_SYS calculado na placa a 60 graus: de R205 ate o CM5, 17,5 mohm; RJ100: contatos do J100 e do J101
+R205 BUCK_5V V5_R205 0.2m
+RCU1 V5_R205 V5_USB 7.6m
+RCU2 V5_USB V5_HDMI 3.6m
+RCU3 V5_HDMI V5_DSI 2.4m
+RCU4 V5_DSI V5SYS 0.5m
+RCU5 V5SYS J100_5V 3.2m
+RJ100 J100_5V CM5_5V 16.8m
+RC110 V5SYS C110_R 1.3m
+RC114 V5SYS C114_R 8.3m
+C110 C110_R 0 {27.3u*KC} IC=5.04
+C111 C110_R 0 {27.3u*KC} IC=5.04
+C114 C114_R 0 {46u*KC} IC=5.04
+C116 C114_R 0 {46u*KC} IC=5.04
+* saidas das telas: U1200 (A), U1202 (B) e U1203 (C), limites tipicos de 397, 801 e 605 mA
+RCU1200 V5SYS U1200_IN 5.2m
+XU1200 U1200_IN A_5V_LIM EN_A 0 TPS2553_FUNC IOS=0.397 VR0=6
+VEN_A EN_A 0 {3.3*FA}
+C1203 A_5V_LIM 0 9.5u IC=5.0
+C1200 A_5V_LIM 0 9.5u IC=5.0
+RCU1202 V5_DSI U1202_IN 2.8m
+XU1202 U1202_IN DSI_5V EN_B 0 TPS2553_FUNC IOS=0.801 VR0=6
+VEN_B EN_B 0 {3.3*FB}
+C1208 DSI_5V 0 9.5u IC=5.0
+RCU1203 V5_USB U1203_IN 11.7m
+XU1203 U1203_IN USB_HOST_5V EN_USB 0 TPS2553_FUNC IOS=0.605 VR0=6
+VEN_USB EN_USB 0 {3.3*FC}
+C1214 USB_HOST_5V 0 {46u*KC} IC=5.0
+C1215 USB_HOST_5V 0 {46u*KC} IC=5.0
+C1217 USB_HOST_5V 0 {46u*KC} IC=5.0
+C1218 USB_HOST_5V 0 {46u*KC} IC=5.0
+VCPU ICPU 0 PWL(0 0.4 2m 0.4 2.01m 1.75 5m 1.75 5.01m 0.4)
+* cargas da reserva de projeto: CM5 e telas com potencia constante, o resto com corrente constante
+.param VN=5.07
+BCM5 CM5_5V 0 I={V(ICPU)*VN/max(V(CM5_5V),2)}
+IFAN V5SYS 0 0.25
+IOUTROS V5_R205 0 0.2535
+IA A_5V_LIM 0 {0.30*FA}
+BB DSI_5V 0 I={0.64*FB*VN/max(V(DSI_5V),2)}
+BC USB_HOST_5V 0 I={0.50*FC*VN/max(V(USB_HOST_5V),2)}
+RHDMI V5_HDMI 0 {if(FC==1,92,1e9)}
+.step param SEL list 1 5 6 7 12
+.save V(BUCK_5V) V(V5SYS) V(CM5_5V) V(BUCK_SW) I(L200)
+.tran 10n 8m 0 10n uic
+.end

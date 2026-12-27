@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Graficos das simulacoes da V2.0 (ngspice), no estilo dos relatorios da V1.1."""
+"""Graficos das simulacoes da V2.1 (ngspice), no estilo dos relatorios da V1.1."""
 import csv, os, numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -312,7 +312,7 @@ m = (t > 0.95) & (t < 0.95 + 5 / 570)
 fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 4.4), sharex=True)
 a1.plot((t[m] - 0.95) * 1e3, D['v(v5sys)'][m] * 1e3 - 5000, color=TEAL)
 a1.set_ylabel('+5V_SYS − 5 V (mV)')
-a1.set_title('Ondulação com 1 A: 15 mVpp na saída e 0,78 App no indutor')
+a1.set_title('Ondulação com 1 A: 7,6 mVpp na saída e 0,76 App no indutor')
 a2.plot((t[m] - 0.95) * 1e3, D['l200#branch'][m], color=ORANGE)
 a2.set_ylabel('I(L200) (A)')
 a2.set_xlabel('Tempo (µs)')
@@ -351,3 +351,212 @@ for xv in (300, 650):
         ax.axvline(xv, color=GRAY, ls=':', lw=0.8)
 axs[-1].set_xlabel('Tempo (ms)')
 salvar(fig, 'S15_Trava_de_falha.png')
+
+# ---------------------------------------------------------------------------
+# V2.1: casos 16 a 19
+# ---------------------------------------------------------------------------
+GRANDE = {'font.size': 11.5, 'axes.titlesize': 12, 'axes.labelsize': 11.5, 'xtick.labelsize': 10.5, 'ytick.labelsize': 10.5,
+          'legend.fontsize': 10.5}
+plt.rcParams.update(GRANDE)
+MODOS = {1: ('Sem tela', NAVY, '-'), 2: ('A', GREEN, '-'), 3: ('B', ORANGE, '-'), 4: ('C', PURPLE, '--'),
+         5: ('A + B', RED, '-'), 6: ('A + C', TEAL, '--')}
+
+def virgula(*eixos):
+    for ax in eixos:
+        ax.xaxis.set_major_formatter(FuncFormatter(_fmt))
+        ax.yaxis.set_major_formatter(FuncFormatter(_fmt))
+
+def corta(D, a, b):
+    m = (D['time'] >= a * 1e-3) & (D['time'] <= b * 1e-3)
+    return {k: v[m] for k, v in D.items()}
+
+# 16 ----------------------------------------------------------------------
+D = {s: load(f'16_Partida_menos_11V_SEL{s}') for s in (1, 2, 3, 4)}
+fig = plt.figure(figsize=(8.4, 7.0), layout='constrained')
+gs = fig.add_gridspec(2, 2, height_ratios=(1.1, 1))
+ax = fig.add_subplot(gs[0, :])
+d = corta(D[1], 0.9, 4)
+x = d['time'] * 1e3 - 1
+ax.plot(x, d['v(reg_p11)'], color=RED, label='+11 V (saída do LM317)')
+ax.plot(x, d['v(reg_n11)'], color=TEAL, lw=2.2, label='−11 V (REG_N11, sobre C213)')
+ax.plot(x, d['v(int_n15)'], color=PURPLE, ls='--', label='−15 V interno (TMR 3-1223)')
+ax.axhline(1.25, color=GRAY, ls=':', lw=1.3)
+ax.text(2.98, 1.6, 'limite de +1,25 V para o C213', color='#37474F', ha='right', fontsize=10.5)
+ax.set_xlim(-0.1, 3)
+ax.set_ylim(-17, 15)
+ax.set_xlabel('Tempo depois da entrada de 12 V (ms)')
+ax.set_ylabel('Tensão (V)')
+ax.set_title('a) Partida com C213 de 4,7 µF')
+ax.legend(loc='center right', bbox_to_anchor=(1, 0.36))
+a2 = fig.add_subplot(gs[1, 0])
+for s, rot, cor, ls in ((3, 'V2.0: cerâmico de 10 µF', ORANGE, '-'), (2, 'V2.1: ESR de 0,6 Ω', BLUE, '--'), (1, 'V2.1: ESR de 6 Ω', TEAL, '-')):
+    d = corta(D[s], 19.995, 20.0601)
+    fim = np.mean(corta(D[s], 24, 24.9)['v(reg_n11)'])
+    a2.plot(d['time'] * 1e6 - 20000, (d['v(reg_n11)'] - fim) * 1e3, color=cor, ls=ls, label=rot, lw=1.7)
+a2.set_xlim(-5, 60)
+a2.set_ylim(-40, 125)
+a2.set_xlabel('Tempo depois do degrau (µs)')
+a2.set_ylabel('Desvio do valor final (mV)')
+a2.set_title('b) Entrada de 85 mA de carga')
+a2.legend(loc='upper right')
+a3 = fig.add_subplot(gs[1, 1])
+for s, rot, cor in ((4, 'F201 aberto', RED), (1, 'normal', TEAL)):
+    d = corta(D[s], 0, 20)
+    a3.plot(d['time'] * 1e3 - 1, d['v(reg_n11)'], color=cor, label=rot, lw=2)
+a3.axhline(1.25, color=GRAY, ls=':', lw=1.3)
+a3.text(18.7, 0.9, 'limite de +1,25 V', color='#37474F', ha='right', va='top', fontsize=10.5)
+a3.set_xlim(-0.5, 19)
+a3.set_ylim(-13, 6)
+a3.set_xlabel('Tempo depois da entrada de 12 V (ms)')
+a3.set_ylabel('REG_N11 (V)')
+a3.set_title('c) Fusível F201 aberto')
+a3.legend(loc='center right')
+virgula(ax, a2, a3)
+salvar(fig, 'S16_Partida_menos_11V.png')
+
+# 17 ----------------------------------------------------------------------
+def malha(s):
+    d = load(f'17_Malha_5V_telas_AC_SEL{s}')
+    T = -(d['real(buck_5v)'] + 1j * d['imag(buck_5v)']) / (d['real(fb_top)'] + 1j * d['imag(fb_top)'])
+    f, db, fase = d['frequency'], 20 * np.log10(np.abs(T)), np.unwrap(np.angle(T)) * 180 / np.pi
+    fase -= 360 * np.round((fase[0] + 90) / 360)
+    k = np.where((db[:-1] > 0) & (db[1:] <= 0))[0][0]
+    lf = np.interp(0, [-db[k], -db[k + 1]], np.log10(f[[k, k + 1]]))
+    return f, db, fase, 10 ** lf, 180 + np.interp(lf, np.log10(f), fase)
+
+fig = plt.figure(figsize=(8.4, 5.4), layout='constrained')
+gs = fig.add_gridspec(2, 2, width_ratios=(1.15, 1))
+g1, g2 = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0])
+for s, rot, cor, ls in ((1, 'Sem tela', NAVY, '-'), (6, 'A + C', TEAL, '--'), (24, 'A + C, com o ajuste', ORANGE, '-.')):
+    f, db, fase, fc, mf = malha(s)
+    g1.semilogx(f, db, color=cor, ls=ls, label=rot)
+    g2.semilogx(f, 180 + fase, color=cor, ls=ls)
+    g2.plot([fc], [mf], 'o', color=cor, ms=6)
+    g1.plot([fc], [0], 'o', color=cor, ms=6)
+for g in (g1, g2):
+    g.set_xlim(100, 1e5)
+    g.xaxis.set_major_formatter(FuncFormatter(lambda v, p: {100: '100', 1e3: '1 k', 1e4: '10 k', 1e5: '100 k'}.get(round(v), '')))
+g1.axhline(0, color=GRAY, lw=1)
+g1.set_ylim(-60, 70)
+g1.set_ylabel('Ganho de malha (dB)')
+g1.set_title('a) Ganho e fase')
+g1.legend(loc='upper right')
+g1.tick_params(labelbottom=False)
+g2.axhline(45, color=GRAY, lw=1.3, ls=':')
+g2.set_ylim(0, 120)
+g2.set_yticks([0, 30, 45, 60, 90, 120])
+g2.set_ylabel('Fase + 180° (graus)')
+g2.set_xlabel('Frequência (Hz)')
+g3 = fig.add_subplot(gs[:, 1])
+for k in range(1, 7):
+    y = 7 - k
+    for base_, cor, mk, dy in ((0, NAVY, 'o', 0.13), (18, ORANGE, 's', -0.13)):
+        v = [malha(base_ + k + 6 * j)[4] for j in (0, 1, 2)]
+        g3.plot([min(v), max(v)], [y + dy] * 2, color=cor, lw=2.4, alpha=0.55, solid_capstyle='butt')
+        g3.plot([v[0]], [y + dy], mk, color=cor, ms=7,
+                label=None if k > 1 else ('Montagem atual: 15,8 kΩ e 2,7 nF' if base_ == 0 else 'Ajuste possível: 39 kΩ e 4,7 nF'))
+g3.plot([45, 45], [0.1, 6.55], color=GRAY, lw=1.3, ls=':')
+g3.text(45.6, 0.42, '45°, mínimo da ficha', color='#37474F', fontsize=10.5, va='center')
+g3.set_yticks(range(6, 0, -1))
+g3.set_yticklabels([MODOS[k][0] for k in range(1, 7)])
+g3.set_ylim(0.1, 7.6)
+g3.set_xlim(38, 88)
+g3.set_xlabel('Graus (barra: ±20% de capacitância)')
+g3.set_title('b) Margem de fase por modo')
+g3.legend(loc='upper center')
+g3.grid(axis='y', visible=False)
+salvar(fig, 'S17_Malha_5V.png')
+
+# 18 ----------------------------------------------------------------------
+D = {s: load(f'18_Linha_5V_telas_SEL{s}') for s in range(1, 14)}
+V, C = 'v(cm5_5v)', {k: v for k, v in MODOS.items()}
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.9), layout='constrained')
+a1, a2 = axs
+d = corta(D[1], 0, 5)
+a1.plot(d['time'] * 1e3 - 0.1, d[V], color=NAVY, lw=2)
+a1.axhspan(4.75, 5.25, color='#E8F4EC', zorder=0)
+a1.text(4.8, 4.62, 'faixa do CM5:\n4,75 V a 5,25 V', color=GREEN, ha='right', va='top', fontsize=10.5)
+a1.set_xlim(0, 4.9)
+a1.set_ylim(0, 5.6)
+a1.set_xlabel('Tempo depois da entrada de 12 V (ms)')
+a1.set_ylabel('Tensão no CM5 (V)')
+a1.set_title('a) Partida da linha de 5 V')
+d = corta(D[4], 7.8, 13)
+x = d['time'] * 1e3 - 8
+a2.plot(x, d['v(usb_host_5v)'], color=PURPLE, lw=2, label='USB_HOST_5V (400 µF)')
+db = corta(D[3], 7.8, 13)
+a2.plot(db['time'] * 1e3 - 8, db['v(dsi_5v)'], color=ORANGE, ls='--', label='DSI_5V (10 µF)')
+a2.set_ylim(0, 7.6)
+a2.set_xlim(-0.2, 4.5)
+a2.set_ylabel('Tensão (V)')
+a2.set_xlabel('Tempo depois de ligar a chave (ms)')
+a3 = a2.twinx()
+a3.plot(x, d['viu1203#branch'], color=GRAY, lw=1.6, ls=':', label='corrente em U1203')
+a3.set_ylim(0, 0.95)
+a3.set_ylabel('Corrente (A)', color='#37474F')
+a3.yaxis.set_major_formatter(FuncFormatter(_fmt))
+a3.spines['right'].set_visible(True)
+a3.grid(False)
+h = a2.get_legend_handles_labels(); h2 = a3.get_legend_handles_labels()
+a2.legend(h[0] + h2[0], h[1] + h2[1], loc='upper right')
+a2.set_title('b) Chaves das telas ao ligar')
+salvar(fig, 'S18a_Partida_e_chaves_5V.png')
+
+fig, ax = plt.subplots(figsize=(8.4, 4.4), layout='constrained')
+ax.axhspan(4.75, 5.25, color='#E8F4EC', zorder=0)
+for s in range(1, 7):
+    d = corta(D[s], 6, 38)
+    ax.plot(d['time'] * 1e3, d[V], color=C[s][1], ls=C[s][2], lw=1.5, label=C[s][0])
+for t0, rot in ((8, 'chaves\nligam'), (14, 'telas puxam\ncorrente'), (20, 'CM5 sobe\npara 1,75 A'), (26, 'CM5 volta\na 0,4 A'), (32, 'telas\ndesligam')):
+    ax.axvline(t0, color=GRAY, lw=0.9, ls=':')
+    ax.text(t0 + 0.25, 5.352, rot, fontsize=10.5, va='top', color='#37474F',
+            bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': 0.8})
+ax.set_xlim(6, 38)
+ax.set_ylim(4.68, 5.36)
+ax.set_xlabel('Tempo (ms)')
+ax.set_ylabel('Tensão no CM5 (V)')
+ax.set_title('Tensão nos contatos do CM5 nos seis modos')
+ax.legend(ncol=6, loc='lower center', bbox_to_anchor=(0.5, -0.30))
+salvar(fig, 'S18b_CM5_seis_modos.png')
+
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.9), sharey=True, layout='constrained')
+for ax, t0, tit in ((axs[0], 20, 'a) CM5 de 0,4 A para 1,75 A'), (axs[1], 26, 'b) CM5 de 1,75 A para 0,4 A')):
+    ax.axhspan(4.75, 5.25, color='#E8F4EC', zorder=0)
+    for s, cor, ls, rot in ((1, NAVY, '-', 'Sem tela, montagem atual'), (6, TEAL, '--', 'A + C, montagem atual'),
+                            (7, ORANGE, '-', 'Sem tela, com o ajuste'), (12, RED, '--', 'A + C, com o ajuste')):
+        d = corta(D[s], t0 - 0.1, t0 + 1.5)
+        ax.plot(d['time'] * 1e3 - t0, d[V], color=cor, ls=ls, lw=1.8, label=rot)
+    ax.set_xlim(-0.1, 1.5)
+    ax.set_xlabel('Tempo depois do degrau (ms)')
+    ax.set_title(tit)
+axs[0].set_ylim(4.7, 5.3)
+axs[0].set_ylabel('Tensão no CM5 (V)')
+axs[0].legend(loc='upper right', fontsize=10)
+salvar(fig, 'S18c_Degrau_do_CM5.png')
+
+# 19 ----------------------------------------------------------------------
+N = {s: load(f'19_Conversor_5V_ciclo_a_ciclo_SEL{s}') for s in (1, 5, 6)}
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.9), layout='constrained')
+a1, a2 = axs
+for s, cor in ((1, NAVY), (6, TEAL)):
+    d = corta(N[s], 1.9, 3.5)
+    a1.plot(d['time'] * 1e3 - 2, d[V], color=cor, lw=2.6, alpha=0.45, label=C[s][0] + ', ciclo a ciclo')
+    m = corta(D[s], 19.9, 21.5)
+    a1.plot(m['time'] * 1e3 - 20, m[V], color=cor, lw=1.3, ls='--', label=C[s][0] + ', modelo médio')
+a1.set_xlim(-0.1, 1.5)
+a1.set_ylim(4.76, 5.14)
+a1.set_xlabel('Tempo depois do degrau (ms)')
+a1.set_ylabel('Tensão no CM5 (V)')
+a1.set_title('a) Degrau do CM5 nos dois modelos')
+a1.legend(loc='lower right')
+d = corta(N[6], 4.98, 4.98 + 5 / 570)
+x = (d['time'] - d['time'][0]) * 1e6
+for no, rot, cor in (('v(buck_5v)', 'saída do U200', ORANGE), ('v(v5sys)', '+5V_SYS junto do banco', TEAL)):
+    a2.plot(x, (d[no] - np.mean(d[no])) * 1e3, color=cor, label=rot, lw=1.8)
+a2.set_ylim(-3, 4.6)
+a2.set_xlim(0, 8.7)
+a2.set_xlabel('Tempo (µs)')
+a2.set_ylabel('Ondulação (mV)')
+a2.set_title('b) Ondulação no modo A + C')
+a2.legend(loc='upper right')
+salvar(fig, 'S19_Conversor_5V_ciclo_a_ciclo.png')

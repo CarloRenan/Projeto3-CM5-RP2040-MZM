@@ -1,0 +1,73 @@
+caso,medida,valor,unidade
+"sem tela, capacitancia tipica",frequencia de cruzamento,4154.5,Hz
+"sem tela, capacitancia tipica",margem de fase,47.3217,graus
+"A, capacitancia tipica",frequencia de cruzamento,3894.41,Hz
+"A, capacitancia tipica",margem de fase,46.5501,graus
+"B, capacitancia tipica",frequencia de cruzamento,4027.7,Hz
+"B, capacitancia tipica",margem de fase,45.3388,graus
+"C, capacitancia tipica",frequencia de cruzamento,2712.9,Hz
+"C, capacitancia tipica",margem de fase,45.7802,graus
+"A+B, capacitancia tipica",frequencia de cruzamento,3788.34,Hz
+"A+B, capacitancia tipica",margem de fase,44.6148,graus
+"A+C, capacitancia tipica",frequencia de cruzamento,2631.75,Hz
+"A+C, capacitancia tipica",margem de fase,44.6853,graus
+"sem tela, capacitancia -20%",frequencia de cruzamento,4876.63,Hz
+"sem tela, capacitancia -20%",margem de fase,49.4323,graus
+"A, capacitancia -20%",frequencia de cruzamento,4483.83,Hz
+"A, capacitancia -20%",margem de fase,48.7842,graus
+"B, capacitancia -20%",frequencia de cruzamento,4681.77,Hz
+"B, capacitancia -20%",margem de fase,47.3649,graus
+"C, capacitancia -20%",frequencia de cruzamento,3107.02,Hz
+"C, capacitancia -20%",margem de fase,47.974,graus
+"A+B, capacitancia -20%",frequencia de cruzamento,4328.22,Hz
+"A+B, capacitancia -20%",margem de fase,46.7241,graus
+"A+C, capacitancia -20%",frequencia de cruzamento,2988.36,Hz
+"A+C, capacitancia -20%",margem de fase,46.6618,graus
+"sem tela, capacitancia +20%",frequencia de cruzamento,3666.47,Hz
+"sem tela, capacitancia +20%",margem de fase,45.2438,graus
+"A, capacitancia +20%",frequencia de cruzamento,3480.25,Hz
+"A, capacitancia +20%",margem de fase,44.4943,graus
+"B, capacitancia +20%",frequencia de cruzamento,3576.61,Hz
+"B, capacitancia +20%",margem de fase,43.3868,graus
+"C, capacitancia +20%",frequencia de cruzamento,2439.35,Hz
+"C, capacitancia +20%",margem de fase,44.1154,graus
+"A+B, capacitancia +20%",frequencia de cruzamento,3402.62,Hz
+"A+B, capacitancia +20%",margem de fase,42.6912,graus
+"A+C, capacitancia +20%",frequencia de cruzamento,2379.38,Hz
+"A+C, capacitancia +20%",margem de fase,43.1836,graus
+"sem tela, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,7247.2,Hz
+"sem tela, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,64.1096,graus
+"A, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,6688.11,Hz
+"A, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,66.3013,graus
+"B, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,6949.25,Hz
+"B, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,64.2503,graus
+"C, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,4179.25,Hz
+"C, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,82.1878,graus
+"A+B, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,6432.23,Hz
+"A+B, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,66.2619,graus
+"A+C, capacitancia tipica, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,3965.33,Hz
+"A+C, capacitancia tipica, R204 = 39k e C208 = 4,7n",margem de fase,81.6909,graus
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,8735.45,Hz
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,59.3464,graus
+"A, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,7948.67,Hz
+"A, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,62.5158,graus
+"B, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,8312.35,Hz
+"B, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,59.9229,graus
+"C, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,5123.92,Hz
+"C, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,80.0885,graus
+"A+B, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,7594.19,Hz
+"A+B, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,62.8155,graus
+"A+C, capacitancia -20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,4805.96,Hz
+"A+C, capacitancia -20%, R204 = 39k e C208 = 4,7n",margem de fase,79.8739,graus
+"sem tela, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,6179.55,Hz
+"sem tela, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,67.3943,graus
+"A, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,5763.91,Hz
+"A, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,68.9292,graus
+"B, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,5959.39,Hz
+"B, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,67.2411,graus
+"C, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,3534.36,Hz
+"C, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,83.0447,graus
+"A+B, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,5571.32,Hz
+"A+B, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,68.6535,graus
+"A+C, capacitancia +20%, R204 = 39k e C208 = 4,7n",frequencia de cruzamento,3381.78,Hz
+"A+C, capacitancia +20%, R204 = 39k e C208 = 4,7n",margem de fase,82.4119,graus

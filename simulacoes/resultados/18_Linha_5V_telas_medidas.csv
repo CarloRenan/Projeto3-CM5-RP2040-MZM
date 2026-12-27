@@ -1,0 +1,207 @@
+caso,medida,valor,unidade
+sem tela,maximo no CM5 na partida,5.09735,V
+sem tela,"instante em que o CM5 chega a 4,75 V",2.04,ms
+sem tela,maior recuo da tensao durante a subida,0,mV
+sem tela,minimo no CM5 ao ligar as chaves,5.05372,V
+sem tela,minimo no CM5 quando as telas puxam corrente,5.05372,V
+sem tela,CM5 antes do degrau,5.05372,V
+sem tela,"minimo no CM5 quando ele sobe de 0,4 A",4.8099,V
+sem tela,CM5 em regime com a carga maxima,5.00664,V
+sem tela,"maximo no CM5 quando ele volta a 0,4 A",5.24547,V
+sem tela,maximo no CM5 quando as telas desligam,5.05372,V
+sem tela,corrente media maxima em L200,2.82675,A
+A,maximo no CM5 na partida,5.09735,V
+A,"instante em que o CM5 chega a 4,75 V",2.04,ms
+A,maior recuo da tensao durante a subida,0,mV
+A,minimo no CM5 ao ligar as chaves,5.04143,V
+A,minimo no CM5 quando as telas puxam corrente,5.00957,V
+A,CM5 antes do degrau,5.0494,V
+A,"minimo no CM5 quando ele sobe de 0,4 A",4.81361,V
+A,CM5 em regime com a carga maxima,5.00229,V
+A,"maximo no CM5 quando ele volta a 0,4 A",5.23349,V
+A,maximo no CM5 quando as telas desligam,5.09371,V
+A,corrente media maxima em L200,3.1294,A
+A,corrente maxima em U1200 ao ligar,0.0800501,A
+A,tempo de U1200 ate 95% da saida,1.15,ms
+B,maximo no CM5 na partida,5.09735,V
+B,"instante em que o CM5 chega a 4,75 V",2.04,ms
+B,maior recuo da tensao durante a subida,0,mV
+B,minimo no CM5 ao ligar as chaves,5.04759,V
+B,minimo no CM5 quando as telas puxam corrente,4.95515,V
+B,CM5 antes do degrau,5.0447,V
+B,"minimo no CM5 quando ele sobe de 0,4 A",4.80079,V
+B,CM5 em regime com a carga maxima,4.9975,V
+B,"maximo no CM5 quando ele volta a 0,4 A",5.23663,V
+B,maximo no CM5 quando as telas desligam,5.1426,V
+B,corrente media maxima em L200,3.5208,A
+B,corrente maxima em U1202 ao ligar,0.0405441,A
+B,tempo de U1202 ate 95% da saida,1.15,ms
+C,maximo no CM5 na partida,5.09648,V
+C,"instante em que o CM5 chega a 4,75 V",2.04,ms
+C,maior recuo da tensao durante a subida,0,mV
+C,minimo no CM5 ao ligar as chaves,4.96548,V
+C,minimo no CM5 quando as telas puxam corrente,5.00028,V
+C,CM5 antes do degrau,5.04911,V
+C,"minimo no CM5 quando ele sobe de 0,4 A",4.8591,V
+C,CM5 em regime com a carga maxima,5.00198,V
+C,"maximo no CM5 quando ele volta a 0,4 A",5.22617,V
+C,maximo no CM5 quando as telas desligam,5.10198,V
+C,corrente media maxima em L200,3.29051,A
+C,corrente maxima em U1203 ao ligar,0.605,A
+C,tempo de U1203 ate 95% da saida,2.48,ms
+A+B,maximo no CM5 na partida,5.09735,V
+A+B,"instante em que o CM5 chega a 4,75 V",2.04,ms
+A+B,maior recuo da tensao durante a subida,0,mV
+A+B,minimo no CM5 ao ligar as chaves,5.03531,V
+A+B,minimo no CM5 quando as telas puxam corrente,4.91487,V
+A+B,CM5 antes do degrau,5.04038,V
+A+B,"minimo no CM5 quando ele sobe de 0,4 A",4.80402,V
+A+B,CM5 em regime com a carga maxima,4.99314,V
+A+B,"maximo no CM5 quando ele volta a 0,4 A",5.22426,V
+A+B,maximo no CM5 quando as telas desligam,5.17845,V
+A+B,corrente media maxima em L200,3.82072,A
+A+B,corrente maxima em U1200 ao ligar,0.0800501,A
+A+B,tempo de U1200 ate 95% da saida,1.15,ms
+A+B,corrente maxima em U1202 ao ligar,0.0405441,A
+A+B,tempo de U1202 ate 95% da saida,1.15,ms
+A+C,maximo no CM5 na partida,5.09648,V
+A+C,"instante em que o CM5 chega a 4,75 V",2.04,ms
+A+C,maior recuo da tensao durante a subida,0,mV
+A+C,minimo no CM5 ao ligar as chaves,4.9533,V
+A+C,minimo no CM5 quando as telas puxam corrente,4.96753,V
+A+C,CM5 antes do degrau,5.04479,V
+A+C,"minimo no CM5 quando ele sobe de 0,4 A",4.85695,V
+A+C,CM5 em regime com a carga maxima,4.99763,V
+A+C,"maximo no CM5 quando ele volta a 0,4 A",5.21497,V
+A+C,maximo no CM5 quando as telas desligam,5.13076,V
+A+C,corrente media maxima em L200,3.60439,A
+A+C,corrente maxima em U1200 ao ligar,0.0800501,A
+A+C,tempo de U1200 ate 95% da saida,1.15,ms
+A+C,corrente maxima em U1203 ao ligar,0.605,A
+A+C,tempo de U1203 ate 95% da saida,2.48,ms
+"sem tela, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05372,V
+"sem tela, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"sem tela, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.194,mV
+"sem tela, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,5.05372,V
+"sem tela, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,5.05372,V
+"sem tela, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.05372,V
+"sem tela, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.87189,V
+"sem tela, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,5.00664,V
+"sem tela, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.18543,V
+"sem tela, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.05372,V
+"sem tela, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,2.53288,A
+"A, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05372,V
+"A, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"A, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.194,mV
+"A, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,5.04489,V
+"A, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,5.02157,V
+"A, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.0494,V
+"A, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.87142,V
+"A, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,5.00229,V
+"A, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.17708,V
+"A, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.08162,V
+"A, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,2.81257,A
+"A, R204 = 39k e C208 = 4,7n",corrente maxima em U1200 ao ligar,0.0800501,A
+"A, R204 = 39k e C208 = 4,7n",tempo de U1200 ate 95% da saida,1.15,ms
+"B, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05372,V
+"B, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"B, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.194,mV
+"B, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,5.04933,V
+"B, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,4.9827,V
+"B, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.0447,V
+"B, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.86226,V
+"B, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,4.9975,V
+"B, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.17655,V
+"B, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.11521,V
+"B, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,3.20011,A
+"B, R204 = 39k e C208 = 4,7n",corrente maxima em U1202 ao ligar,0.0405441,A
+"B, R204 = 39k e C208 = 4,7n",tempo de U1202 ate 95% da saida,1.15,ms
+"C, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05309,V
+"C, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"C, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.12,mV
+"C, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,4.99048,V
+"C, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,5.0134,V
+"C, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.04911,V
+"C, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.89928,V
+"C, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,5.00198,V
+"C, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.17043,V
+"C, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.08875,V
+"C, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,3.01643,A
+"C, R204 = 39k e C208 = 4,7n",corrente maxima em U1203 ao ligar,0.605,A
+"C, R204 = 39k e C208 = 4,7n",tempo de U1203 ate 95% da saida,2.48,ms
+"A+B, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05372,V
+"A+B, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"A+B, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.194,mV
+"A+B, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,5.0405,V
+"A+B, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,4.95276,V
+"A+B, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.04038,V
+"A+B, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.86224,V
+"A+B, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,4.99314,V
+"A+B, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.16828,V
+"A+B, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.14093,V
+"A+B, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,3.48293,A
+"A+B, R204 = 39k e C208 = 4,7n",corrente maxima em U1200 ao ligar,0.0800501,A
+"A+B, R204 = 39k e C208 = 4,7n",tempo de U1200 ate 95% da saida,1.15,ms
+"A+B, R204 = 39k e C208 = 4,7n",corrente maxima em U1202 ao ligar,0.0405441,A
+"A+B, R204 = 39k e C208 = 4,7n",tempo de U1202 ate 95% da saida,1.15,ms
+"A+C, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05309,V
+"A+C, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"A+C, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,1.12,mV
+"A+C, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,4.98169,V
+"A+C, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,4.98794,V
+"A+C, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.04479,V
+"A+C, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.89545,V
+"A+C, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,4.99763,V
+"A+C, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.16268,V
+"A+C, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.11001,V
+"A+C, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,3.32417,A
+"A+C, R204 = 39k e C208 = 4,7n",corrente maxima em U1200 ao ligar,0.0800501,A
+"A+C, R204 = 39k e C208 = 4,7n",tempo de U1200 ate 95% da saida,1.15,ms
+"A+C, R204 = 39k e C208 = 4,7n",corrente maxima em U1203 ao ligar,0.605,A
+"A+C, R204 = 39k e C208 = 4,7n",tempo de U1203 ate 95% da saida,2.48,ms
+"sem tela, CM5 ate 0,9 A",maximo no CM5 na partida,5.09735,V
+"sem tela, CM5 ate 0,9 A","instante em que o CM5 chega a 4,75 V",2.04,ms
+"sem tela, CM5 ate 0,9 A",maior recuo da tensao durante a subida,0,mV
+"sem tela, CM5 ate 0,9 A",minimo no CM5 ao ligar as chaves,5.05372,V
+"sem tela, CM5 ate 0,9 A",minimo no CM5 quando as telas puxam corrente,5.05372,V
+"sem tela, CM5 ate 0,9 A",CM5 antes do degrau,5.05372,V
+"sem tela, CM5 ate 0,9 A","minimo no CM5 quando ele sobe de 0,4 A",4.9655,V
+"sem tela, CM5 ate 0,9 A",CM5 em regime com a carga maxima,5.03639,V
+"sem tela, CM5 ate 0,9 A","maximo no CM5 quando ele volta a 0,4 A",5.12396,V
+"sem tela, CM5 ate 0,9 A",maximo no CM5 quando as telas desligam,5.05372,V
+"sem tela, CM5 ate 0,9 A",corrente media maxima em L200,1.8883,A
+"sem tela, capacitancia -20%",maximo no CM5 na partida,5.08647,V
+"sem tela, capacitancia -20%","instante em que o CM5 chega a 4,75 V",2.04,ms
+"sem tela, capacitancia -20%",maior recuo da tensao durante a subida,0,mV
+"sem tela, capacitancia -20%",minimo no CM5 ao ligar as chaves,5.05372,V
+"sem tela, capacitancia -20%",minimo no CM5 quando as telas puxam corrente,5.05372,V
+"sem tela, capacitancia -20%",CM5 antes do degrau,5.05372,V
+"sem tela, capacitancia -20%","minimo no CM5 quando ele sobe de 0,4 A",4.79228,V
+"sem tela, capacitancia -20%",CM5 em regime com a carga maxima,5.00664,V
+"sem tela, capacitancia -20%","maximo no CM5 quando ele volta a 0,4 A",5.26316,V
+"sem tela, capacitancia -20%",maximo no CM5 quando as telas desligam,5.05372,V
+"sem tela, capacitancia -20%",corrente media maxima em L200,2.82684,A
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",maximo no CM5 na partida,5.05372,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n","instante em que o CM5 chega a 4,75 V",2.05,ms
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",maior recuo da tensao durante a subida,2.095,mV
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",minimo no CM5 ao ligar as chaves,5.05372,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",minimo no CM5 quando as telas puxam corrente,5.05372,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",CM5 antes do degrau,5.05372,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n","minimo no CM5 quando ele sobe de 0,4 A",4.85944,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",CM5 em regime com a carga maxima,5.00664,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n","maximo no CM5 quando ele volta a 0,4 A",5.19759,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",maximo no CM5 quando as telas desligam,5.05372,V
+"sem tela, capacitancia -20%, R204 = 39k e C208 = 4,7n",corrente media maxima em L200,2.5801,A
+"C, limite de 544 mA e capacitancia +20%",maximo no CM5 na partida,5.10632,V
+"C, limite de 544 mA e capacitancia +20%","instante em que o CM5 chega a 4,75 V",2.04,ms
+"C, limite de 544 mA e capacitancia +20%",maior recuo da tensao durante a subida,0,mV
+"C, limite de 544 mA e capacitancia +20%",minimo no CM5 ao ligar as chaves,4.97869,V
+"C, limite de 544 mA e capacitancia +20%",minimo no CM5 quando as telas puxam corrente,5.00396,V
+"C, limite de 544 mA e capacitancia +20%",CM5 antes do degrau,5.04911,V
+"C, limite de 544 mA e capacitancia +20%","minimo no CM5 quando ele sobe de 0,4 A",4.86927,V
+"C, limite de 544 mA e capacitancia +20%",CM5 em regime com a carga maxima,5.00198,V
+"C, limite de 544 mA e capacitancia +20%","maximo no CM5 quando ele volta a 0,4 A",5.22179,V
+"C, limite de 544 mA e capacitancia +20%",maximo no CM5 quando as telas desligam,5.09834,V
+"C, limite de 544 mA e capacitancia +20%",corrente media maxima em L200,3.25533,A
+"C, limite de 544 mA e capacitancia +20%",corrente maxima em U1203 ao ligar,0.544,A
+"C, limite de 544 mA e capacitancia +20%",tempo de U1203 ate 95% da saida,3.3,ms

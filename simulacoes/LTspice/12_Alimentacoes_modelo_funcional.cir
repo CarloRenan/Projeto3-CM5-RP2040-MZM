@@ -2,7 +2,7 @@ Alimentacoes: regime estatico a partir da entrada de 12 V
 * Reguladores e TMR funcionais; Iadj=0, sem limites de corrente, perdas internas, estabilidade, ruido ou temperatura.
 * Resistencias de passagem, quedas minimas e cargas sao hipoteses do modelo, indicadas abaixo.
 * D201 (SMBJ13A) nao esta modelado: comeca a conduzir perto de 14,4 V e limita a faixa util de entrada.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .temp 27
 VEXT EXT_P12 0 12
 * F200 + Q200 (P-MOSFET contra inversao): 30 mohm no total
@@ -32,7 +32,7 @@ B337 NEG_INT 0 V={max(min(V(VIN_N)+2,0),min(V(ADJ_NEG)-1.25,0))}
 R337 NEG_INT REG_N11 0.05
 R212 REG_N11 ADJ_NEG 120
 R213 ADJ_NEG 0 931
-C213 0 REG_N11 10u
+C213 0 REG_N11 4.7u
 R215 REG_N11 N11 1m
 * U212 LT1763-5 alimentado por VIN_P atraves de FB210: queda minima de 0,3 V
 RFB210 VIN_P VIN_A_FILT 0.15

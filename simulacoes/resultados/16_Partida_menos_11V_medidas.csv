@@ -1,0 +1,35 @@
+caso,medida,valor,unidade
+"V2.1, ESR 6 ohm",maximo do REG_N11 na partida (0 a 15 ms),0.0203898,V
+"V2.1, ESR 6 ohm",minimo do REG_N11 na partida (0 a 15 ms),-11.0118,V
+"V2.1, ESR 6 ohm","REG_N11 em regime (18 a 19,9 ms)",-11.0079,V
+"V2.1, ESR 6 ohm",maximo do REG_N11 no desligamento (40 a 80 ms),-0.1368,V
+"V2.1, ESR 6 ohm",REG_N11 com a carga extra de 85 mA,-11.0054,V
+"V2.1, ESR 6 ohm",desvio quando a carga entra,79.91,mV
+"V2.1, ESR 6 ohm",desvio quando a carga sai,-80.15,mV
+"V2.1, ESR 6 ohm",tempo ate ficar a menos de 5 mV depois da carga,4.4,us
+"V2.1, ESR 6 ohm",corrente maxima em F201 na partida,247.058,mA
+"V2.1, ESR 6 ohm",I2t em F201 na partida,23.636,uA2s
+"V2.1, ESR 0,6 ohm",maximo do REG_N11 na partida (0 a 15 ms),0.0203898,V
+"V2.1, ESR 0,6 ohm",minimo do REG_N11 na partida (0 a 15 ms),-11.0301,V
+"V2.1, ESR 0,6 ohm","REG_N11 em regime (18 a 19,9 ms)",-11.0079,V
+"V2.1, ESR 0,6 ohm",maximo do REG_N11 no desligamento (40 a 80 ms),-0.13633,V
+"V2.1, ESR 0,6 ohm",REG_N11 com a carga extra de 85 mA,-11.0054,V
+"V2.1, ESR 0,6 ohm",desvio quando a carga entra,37.51,mV
+"V2.1, ESR 0,6 ohm",desvio quando a carga sai,-37.51,mV
+"V2.1, ESR 0,6 ohm",tempo ate ficar a menos de 5 mV depois da carga,16,us
+"V2.1, ESR 0,6 ohm",corrente maxima em F201 na partida,247.113,mA
+"V2.1, ESR 0,6 ohm",I2t em F201 na partida,23.8632,uA2s
+"V2.0, ceramico",maximo do REG_N11 na partida (0 a 15 ms),0.0203898,V
+"V2.0, ceramico",minimo do REG_N11 na partida (0 a 15 ms),-11.059,V
+"V2.0, ceramico","REG_N11 em regime (18 a 19,9 ms)",-11.0079,V
+"V2.0, ceramico",maximo do REG_N11 no desligamento (40 a 80 ms),-0.325497,V
+"V2.0, ceramico",REG_N11 com a carga extra de 85 mA,-11.0054,V
+"V2.0, ceramico",desvio quando a carga entra,34.48,mV
+"V2.0, ceramico",desvio quando a carga sai,-34.48,mV
+"V2.0, ceramico",tempo ate ficar a menos de 5 mV depois da carga,49.4,us
+"V2.0, ceramico",corrente maxima em F201 na partida,309.339,mA
+"V2.0, ceramico",I2t em F201 na partida,36.3893,uA2s
+"V2.1, F201 aberto",maximo do REG_N11 na partida (0 a 15 ms),3.58823,V
+"V2.1, F201 aberto",minimo do REG_N11 na partida (0 a 15 ms),0.0211808,V
+"V2.1, F201 aberto","REG_N11 em regime (18 a 19,9 ms)",3.93344,V
+"V2.1, F201 aberto",maximo do REG_N11 no desligamento (40 a 80 ms),4.62169,V

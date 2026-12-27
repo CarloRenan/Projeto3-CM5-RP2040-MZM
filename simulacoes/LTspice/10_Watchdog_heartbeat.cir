@@ -2,7 +2,7 @@ Watchdog: perda de bordas com heartbeat do CM5 travado em nivel alto
 * Modelo funcional do CD74HCT123 (U1000), da trava U1002 e da porta AND U1001.
 * tW nominal = 0,45 x 330 kohm x 3,3 uF = 0,49 s. Nao executa firmware nem valida tolerancias.
 * Transicoes suavizadas apenas para convergencia; nao sao atrasos de datasheet.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"

@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Gera os netlists LTspice (.cir) da V2.0 a partir dos valores dos esquematicos.
+"""Gera os netlists LTspice (.cir) da V2.1 a partir dos valores dos esquematicos.
 
-Valores conferidos em hardware/altium (Conectividade_pinos.csv e BOM_PCB.csv, V2.7).
+Valores conferidos em hardware/altium (Conectividade_pinos.csv e BOM_PCB.csv, V2.8).
 Os arquivos ficam em ASCII, como na V1.1, para abrir sem problemas de codificacao.
 """
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'LTspice')
 
-HDR = """* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+HDR = """* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"
@@ -52,7 +52,7 @@ R500 PD_K FB_NOM 220k
 C500 PD_K FB_NOM 100p
 R508 PD_K FB_HIGH 1.00Meg
 C509 PD_K FB_HIGH 22p
-{j}C501 AVDD5 0 100n
+{j}C501 AVDD5 0 1u
 R501 REF_ADC VDARK_DIV 90.9k
 R502 VDARK_DIV 0 10.0k
 C502 VDARK_DIV 0 1u
@@ -317,7 +317,7 @@ files['12_Alimentacoes_modelo_funcional.cir'] = f"""Alimentacoes: regime estatic
 * Reguladores e TMR funcionais; Iadj=0, sem limites de corrente, perdas internas, estabilidade, ruido ou temperatura.
 * Resistencias de passagem, quedas minimas e cargas sao hipoteses do modelo, indicadas abaixo.
 * D201 (SMBJ13A) nao esta modelado: comeca a conduzir perto de 14,4 V e limita a faixa util de entrada.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .temp 27
 VEXT EXT_P12 0 12
 * F200 + Q200 (P-MOSFET contra inversao): 30 mohm no total
@@ -347,7 +347,7 @@ B337 NEG_INT 0 V={{max(min(V(VIN_N)+2,0),min(V(ADJ_NEG)-1.25,0))}}
 R337 NEG_INT REG_N11 0.05
 R212 REG_N11 ADJ_NEG 120
 R213 ADJ_NEG 0 931
-C213 0 REG_N11 10u
+C213 0 REG_N11 4.7u
 R215 REG_N11 N11 1m
 * U212 LT1763-5 alimentado por VIN_P atraves de FB210: queda minima de 0,3 V
 RFB210 VIN_P VIN_A_FILT 0.15
@@ -375,7 +375,7 @@ files['13_Buck_PWM_potencia.cir'] = f"""Buck: estagio de potencia com PWM fixo a
 * Modelo didatico em malha aberta; nao e macromodelo do AP64501 e nao valida compensacao R204/C208/C209, partida ou EMI.
 * Frequencia de 570 kHz e resistencias das chaves adotadas como hipoteses; L200 = XAL7070-682 (6,8 uH, DCR tipica 17,8 mohm).
 * C205 a C207 com valor nominal; a reducao de capacitancia com a tensao continua nao esta modelada.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .temp 27
 VEXT VIN_P 0 12
 .param FSW=570k D=0.8*(1+118k/22.1k)/12
@@ -435,6 +435,231 @@ R306 MCU_3V3 RELAYS_CLOSED_N 10k
 SREL RELAYS_CLOSED_N 0 ENABLE 0 CONTATO
 VDAC DAC_I 0 {g(DAC_M25)}
 .tran 100u 1.0 0 100u
+.end
+"""
+
+# ---------------------------------------------------------------------------
+# V2.1: casos 16 a 19
+# ---------------------------------------------------------------------------
+HDR21 = """* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
+.include "../modelos/funcionais.lib"
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 itl1=300 method=gear
+.temp 27
+"""
+
+def modos(modo='SEL', kc='1'):
+    """Modos de tela: FA, FB e FC valem 1 quando a saida A, B ou C esta em uso."""
+    return f""".param KC={kc}
+.param MODO={modo}
+.param FA={{if(MODO==2,1,if(MODO==5,1,if(MODO==6,1,0)))}}
+.param FB={{if(MODO==3,1,if(MODO==5,1,0))}}
+.param FC={{if(MODO==4,1,if(MODO==6,1,0))}}
+"""
+
+def u200(modelo='AP64501_MEDIO', r204='15.8k', c208='2.7n', injecao=False, mlcc=False, ic=False):
+    """U200 com L200, C205 a C207, compensacao e divisor. C0V e a capacitancia de 22 uF com 5 V aplicados."""
+    if modelo == 'AP64501_MEDIO':
+        x = 'XU200 VIN_P BUCK_SW BUCK_FB BUCK_COMP BUCK_SS BUCK_5V 0 AP64501_MEDIO LX=6.8u'
+    else:
+        x = 'XU200 VIN_P BUCK_SW BUCK_FB BUCK_COMP BUCK_SS 0 AP64501_CICLO'
+    i = lambda v: f' IC={v}' if ic else ''
+    s = f"""{x}
+C203 BUCK_SS 0 10n{i('1.2')}
+R204 BUCK_COMP BUCK_COMP_RC {r204}
+C208 BUCK_COMP_RC 0 {c208}{i('{VC0}')}
+C209 BUCK_COMP 0 33p{i('{VC0}')}
+L200 BUCK_SW L200_R 6.8u{i('{IL0}')}
+RL200 L200_R BUCK_5V 17.8m
+RC205 BUCK_5V C205_R 1.5m
+"""
+    for c in ('205', '206', '207'):
+        s += (f'XC{c} C205_R 0 MLCC_FUNC C0=22u VA=8.80 MULT={{KC}}\n' if mlcc else f'C{c} C205_R 0 {{16.6u*KC}}{i("5.07")}\n')
+    if injecao:
+        s += '* VINJ abre a malha para medir o ganho: T = -V(BUCK_5V)/V(FB_TOP)\nVINJ BUCK_5V FB_TOP DC 0 AC 1\nR202 FB_TOP BUCK_FB 118k\n'
+    else:
+        s += 'R202 BUCK_5V BUCK_FB 118k\n'
+    return s + 'R203 BUCK_FB 0 22.1k\n'
+
+def trilho(mlcc=False, ic=False):
+    """Cobre do +5V_SYS (RCU), contatos do J100 (RJ100) e banco C110, C111, C114 e C116."""
+    i = ' IC=5.04' if ic else ''
+    s = """* cobre do +5V_SYS calculado na placa a 60 graus: de R205 ate o CM5, 17,5 mohm; RJ100: contatos do J100 e do J101
+R205 BUCK_5V V5_R205 0.2m
+RCU1 V5_R205 V5_USB 7.6m
+RCU2 V5_USB V5_HDMI 3.6m
+RCU3 V5_HDMI V5_DSI 2.4m
+RCU4 V5_DSI V5SYS 0.5m
+RCU5 V5SYS J100_5V 3.2m
+RJ100 J100_5V CM5_5V 16.8m
+RC110 V5SYS C110_R 1.3m
+RC114 V5SYS C114_R 8.3m
+"""
+    for c, no, c0, va, ef in (('110', 'C110_R', '47u', '5.875', '27.3u'), ('111', 'C110_R', '47u', '5.875', '27.3u'),
+                              ('114', 'C114_R', '100u', '4.615', '46u'), ('116', 'C114_R', '100u', '4.615', '46u')):
+        s += (f'XC{c} {no} 0 MLCC_FUNC C0={c0} VA={va} MULT={{KC}}\n' if mlcc else f'C{c} {no} 0 {{{ef}*KC}}{i}\n')
+    return s
+
+def saidas(chave=False, mlcc=False, ic=False, ios_usb='0.605'):
+    """Saidas das telas. Com chave=True usa o TPS2553 funcional; sem ela, 85 mohm fixos. Com ic=True a chave comeca ligada."""
+    i = ' IC=5.0' if ic else ''
+    s = '* saidas das telas: U1200 (A), U1202 (B) e U1203 (C), limites tipicos de 397, 801 e 605 mA\n' if chave else \
+        '* saidas das telas com as chaves fechadas: 85 mohm, valor tipico do TPS2553\n'
+    dados = (('1200', 'V5SYS', '5.2m', 'A_5V_LIM', 'EN_A', '0.397', 'FA', ('1203', '1200')),
+             ('1202', 'V5_DSI', '2.8m', 'DSI_5V', 'EN_B', '0.801', 'FB', ('1208',)),
+             ('1203', 'V5_USB', '11.7m', 'USB_HOST_5V', 'EN_USB', ios_usb, 'FC', ('1214', '1215', '1217', '1218')))
+    for u, no, rcu, sai, en, ios, f, caps in dados:
+        s += f'RCU{u} {no} U{u}_IN {rcu}\n'
+        if chave and ic:
+            s += f'XU{u} U{u}_IN {sai} {en} 0 TPS2553_FUNC IOS={ios} VR0=6\nV{en} {en} 0 {{3.3*{f}}}\n'
+        elif chave:
+            s += f'VIU{u} U{u}_IN U{u}_P 0\nXU{u} U{u}_P {sai} {en} 0 TPS2553_FUNC IOS={ios}\nRS{u} {sai} 0 100k\n'
+        else:
+            s += f'RU{u} U{u}_IN {sai} {{if({f}==1,85m,1e9)}}\n'
+        for c in caps:
+            if u != '1203':
+                s += f'C{c} {sai} 0 9.5u{i}\n'
+            elif mlcc:
+                s += f'XC{c} {sai} 0 MLCC_FUNC C0=100u VA=4.615 MULT={{KC}}\n'
+            else:
+                s += f'C{c} {sai} 0 {{46u*KC}}{i}\n'
+    return s
+
+def cargas_fixas(icm5):
+    return f"""* cargas da reserva de projeto: CM5 e telas com potencia constante, o resto com corrente constante
+.param VN=5.07
+BCM5 CM5_5V 0 I={{{icm5}*VN/max(V(CM5_5V),2)}}
+IFAN V5SYS 0 0.25
+IOUTROS V5_R205 0 0.2535
+IA A_5V_LIM 0 {{0.30*FA}}
+BB DSI_5V 0 I={{0.64*FB*VN/max(V(DSI_5V),2)}}
+BC USB_HOST_5V 0 I={{0.50*FC*VN/max(V(USB_HOST_5V),2)}}
+RHDMI V5_HDMI 0 {{if(FC==1,92,1e9)}}
+"""
+
+# 16 ---------------------------------------------------------------------
+files['16_Partida_menos_11V.cir'] = f"""Saida de -11 V: partida, degrau de carga e desligamento
+* SEL: 1 = V2.1, C213 de 4,7 uF de tantalo com 6 ohm de ESR (maximo da ficha); 2 = o mesmo com 0,6 ohm;
+* 3 = V2.0, C213 ceramico de 10 uF (7,5 uF com 11 V aplicados); 4 = V2.1 com o fusivel F201 aberto.
+* Ceramicos de 10 uF / 50 V com a tensao aplicada: 5,35 uF em 15 V e 7,5 uF em 11 V.
+* Reguladores funcionais ajustados as curvas das fichas; sem temperatura, protecao termica ou tolerancias.
+{HDR21}.param C213V={{if(SEL==3,7.5u,4.7u)}}
+.param ESR213={{if(SEL==2,0.6,if(SEL==3,5m,6))}}
+.param RFUS={{if(SEL==4,1e9,0.58)}}
+* U220 com a curva de subida da nota de aplicacao (12 V aplicados em 1 ms); desligado em 40 ms
+VPERFIL PERFIL 0 PWL(0 0 1.1m 0 1.44m 1.2 1.88m 3.7 2.11m 6.9 2.37m 12.7 2.53m 14.5 2.9m 15 40m 15 40.01m 0)
+XU220P PERFIL INT_P15 0 TMR3_FUNC
+XU220N PERFIL 0 INT_N15 TMR3_FUNC
+C210 INT_P15 0 5.35u
+C224 INT_P15 0 100n
+C222 0 INT_N15 5.35u
+C223 0 INT_N15 100n
+VIF201 INT_N15 F201_A 0
+RF201 F201_A VIN_N {{RFUS}}
+C212 0 VIN_N 5.35u
+XU210 ADJ_POS INT_P15 REG_P11 LM317_FUNC
+R210 REG_P11 ADJ_POS 120
+R211 ADJ_POS 0 931
+C211 REG_P11 0 7.5u
+D210 REG_P11 INT_P15 DS1M
+R214 REG_P11 P11 10m
+XU211 ADJ_NEG VIN_N REG_N11 LM337_FUNC
+R212 REG_N11 ADJ_NEG 120
+R213 ADJ_NEG 0 931
+C213 0 C213_R {{C213V}}
+RC213 C213_R REG_N11 {{ESR213}}
+D211 VIN_N REG_N11 DS1M
+R215 REG_N11 N11 10m
+* 100 nF junto de cada OPA197, LEDs, supervisao e corrente de repouso dos tres OPA197 (1,5 mA cada, maximo da ficha)
+C701 P11 0 300n
+C702 0 N11 300n
+R217 P11 LED_D212 5.1k
+D212 LED_D212 0 DLED
+R218 0 LED_D213 5.1k
+D213 LED_D213 N11 DLED
+R1006 P11 0 66k
+R1008 N11 RAIL_NEG 113k
+R1009 RAIL_NEG REF_BUF 10k
+VREFBUF REF_BUF 0 2.5
+BIQ P11 N11 I={{4.5m*min(max(V(P11,N11)/4.5,0),1)}}
+* carga extra de 85 mA entre 20 ms e 25 ms: leva a saida de -15 V aos 100 mA nominais do TMR 3-1223
+VCARGA CARGA 0 PWL(0 0 20m 0 20.001m 1 25m 1 25.001m 0)
+BCARGA 0 N11 I={{85m*V(CARGA)*min(max(-V(N11)/2,0),1)}}
+.model DS1M D(IS=5n N=1.9 RS=40m)
+.model DLED D(IS=1e-20 N=1.8 RS=5)
+.step param SEL list 1 2 3 4
+.tran 0.5u 80m 0 0.5u
+.end
+"""
+
+# 17 ---------------------------------------------------------------------
+files['17_Malha_5V_telas_AC.cir'] = f"""Conversor de 5 V: ganho de malha com o banco real e as telas
+* SEL de 1 a 6: sem tela, A (SPI), B (DSI), C (HDMI e toque USB), A + B e A + C, com a capacitancia tipica em 5 V.
+* SEL de 7 a 12: os mesmos modos com 20% menos capacitancia; de 13 a 18, com 20% a mais.
+* SEL de 19 a 36: repete os 18 primeiros com R204 = 39 kohm e C208 = 4,7 nF, um ajuste possivel da compensacao.
+* Modelo medio do AP64501 com os valores tipicos da ficha; valido bem abaixo dos 570 kHz.
+{HDR21}.param BLOCO={{if(SEL>18,SEL-18,SEL)}}
+{modos('{if(BLOCO>12,BLOCO-12,if(BLOCO>6,BLOCO-6,BLOCO))}', '{if(BLOCO>12,1.2,if(BLOCO>6,0.8,1))}')}.param R204V={{if(SEL>18,39k,15.8k)}}
+.param C208V={{if(SEL>18,4.7n,2.7n)}}
+VEXT VIN_P 0 12
+{u200(r204='{R204V}', c208='{C208V}', injecao=True)}{trilho()}{saidas()}{cargas_fixas('1.75')}* ponto de partida do calculo do ponto de operacao
+.nodeset V(BUCK_5V)=5.07 V(V5SYS)=5.03 V(CM5_5V)=5.0 V(BUCK_SS)=1.2 V(BUCK_COMP)=1.1 V(BUCK_FB)=0.8
+.nodeset V(A_5V_LIM)=5 V(DSI_5V)=5 V(USB_HOST_5V)=5
+.step param SEL list {' '.join(str(k) for k in range(1, 37))}
+.ac dec 100 10 200k
+.end
+"""
+
+# 18 ---------------------------------------------------------------------
+files['18_Linha_5V_telas.cir'] = f"""Linha de 5 V com as telas: partida, chaves e degraus de carga
+* SEL de 1 a 6: sem tela, A (SPI), B (DSI), C (HDMI e toque USB), A + B e A + C.
+* SEL de 7 a 12: os mesmos modos com R204 = 39 kohm e C208 = 4,7 nF, um ajuste possivel da compensacao.
+* SEL 13: sem tela, com o CM5 de 0,4 A para 0,9 A, valores tipicos da ficha do modulo.
+* SEL 14 e 15: sem tela, com 20% menos capacitancia, na montagem atual e com o ajuste.
+* SEL 16: C com o menor limite de U1203 (544 mA) e 20% mais capacitancia, para o tempo de carga do banco da USB.
+* 0 ms: entra 12 V. 8 ms: CM5_3V3 liga as chaves. 14 ms: as telas puxam a corrente de projeto.
+* 20 ms: o CM5 vai de 0,4 A para 1,75 A (reserva do projeto). 26 ms: volta para 0,4 A. 32 ms: as telas desligam.
+* Modelo medio do AP64501, sem PFM; TPS2553 funcional; ceramicos com a perda por tensao das fichas.
+{HDR21}{modos('{if(SEL==16,4,if(SEL>12,1,if(SEL>6,SEL-6,SEL)))}', '{if(SEL==16,1.2,if(SEL>13,0.8,1))}')}.param AJUSTE={{if(SEL==15,1,if(SEL>12,0,if(SEL>6,1,0)))}}
+.param R204V={{if(AJUSTE==1,39k,15.8k)}}
+.param C208V={{if(AJUSTE==1,4.7n,2.7n)}}
+.param IOSUSB={{if(SEL==16,0.544,0.605)}}
+.param ICM5={{if(SEL==13,0.9,1.75)}}
+VEXT VIN_P 0 PWL(0 0 0.1m 0 0.2m 12)
+{u200(r204='{R204V}', c208='{C208V}', mlcc=True)}{trilho(mlcc=True)}{saidas(chave=True, mlcc=True, ios_usb='{IOSUSB}')}VCM5_3V3 CM5_3V3 0 PWL(0 0 8m 0 8.01m 3.3)
+EEN_A EN_A 0 CM5_3V3 0 {{FA}}
+EEN_B EN_B 0 CM5_3V3 0 {{FB}}
+EEN_USB EN_USB 0 CM5_3V3 0 {{FC}}
+* cargas: CM5 e telas com potencia constante acima de 3 V, o resto com corrente constante
+VTELA TELA 0 PWL(0 0 14m 0 14.01m 1 32m 1 32.01m 0)
+VCPU ICPU 0 PWL(0 0.4 20m 0.4 20.01m {{ICM5}} 26m {{ICM5}} 26.01m 0.4)
+.param VN=5.07
+BCM5 CM5_5V 0 I={{if(V(CM5_5V)>3,V(ICPU)*VN/V(CM5_5V),V(ICPU)*max(V(CM5_5V),0)*VN/9)}}
+BFAN V5SYS 0 I={{0.25*min(max(V(V5SYS)/3,0),1)}}
+BOUTROS V5_R205 0 I={{0.2535*min(max(V(V5_R205)/3,0),1)}}
+BA A_5V_LIM 0 I={{0.30*FA*V(TELA)*min(max(V(A_5V_LIM)/3,0),1)}}
+BB DSI_5V 0 I={{0.64*FB*V(TELA)*VN*min(max(V(DSI_5V)/3,0),1)/max(V(DSI_5V),3)}}
+BC USB_HOST_5V 0 I={{0.50*FC*V(TELA)*VN*min(max(V(USB_HOST_5V)/3,0),1)/max(V(USB_HOST_5V),3)}}
+RHDMI V5_HDMI 0 {{if(FC==1,92,1e9)}}
+.step param SEL list {' '.join(str(k) for k in range(1, 17))}
+.tran 2u 38m 0 2u
+.end
+"""
+
+# 19 ---------------------------------------------------------------------
+files['19_Conversor_5V_ciclo_a_ciclo.cir'] = f"""Conversor de 5 V ciclo a ciclo com o banco real: ondulacao e degrau do CM5
+* SEL: 1 = sem tela, 5 = A + B, 6 = A + C; 7 e 12 = sem tela e A + C com R204 = 39 kohm e C208 = 4,7 nF.
+* Telas ligadas desde o inicio.
+* O CM5 vai de 0,4 A para 1,75 A em 2 ms e volta em 5 ms. Serve para conferir o modelo medio do caso 18.
+* Modelo funcional do AP64501 com relogio, rampa de compensacao, corrente de pico e chaves; nao e modelo de fabricante.
+{HDR21}{modos('{if(SEL>6,SEL-6,SEL)}')}.param R204V={{if(SEL>6,39k,15.8k)}}
+.param C208V={{if(SEL>6,4.7n,2.7n)}}
+.param IL0={{0.92+0.30*FA+0.64*FB+0.56*FC}}
+.param VC0={{0.79+0.089*(IL0+0.39)}}
+VEXT VIN_P 0 12
+{u200('AP64501_CICLO', r204='{R204V}', c208='{C208V}', ic=True)}{trilho(ic=True)}{saidas(chave=True, ic=True)}VCPU ICPU 0 PWL(0 0.4 2m 0.4 2.01m 1.75 5m 1.75 5.01m 0.4)
+{cargas_fixas('V(ICPU)')}.step param SEL list 1 5 6 7 12
+.save V(BUCK_5V) V(V5SYS) V(CM5_5V) V(BUCK_SW) I(L200)
+.tran 10n 8m 0 10n uic
 .end
 """
 

@@ -4,6 +4,8 @@
 Uso:  python3 rodar_ngspice.py            (todos)
       python3 rodar_ngspice.py 03 10      (apenas os ensaios indicados)
 
+Depois dos casos 13 e 16 a 19, scripts/medidas.py calcula os valores citados no relatorio.
+
 Requer ngspice 42 ou mais recente. O modo de compatibilidade LTspice/PSpice
 (ngbehavior=ltpsa) e a opcao rshunt=1e12 sao acrescentados so na copia de execucao;
 os arquivos .cir continuam prontos para o LTspice.
@@ -35,19 +37,49 @@ VETORES = {
     '14': ['v(dac_i)', 'v(bias_out_i)', 'v(potencia_optica)', 'v(tia_out)', 'v(photo_adc)'],
     '15': ['v(mcu_arm)', 'v(fault_n)', 'v(fault_latched_n)', 'v(wd_mcu)', 'v(wd_cm5)', 'v(enable)',
            'v(bias_out_i)', 'v(relays_closed_n)'],
+    '16': ['v(int_p15)', 'v(int_n15)', 'v(vin_n)', 'v(reg_p11)', 'v(reg_n11)', 'vif201#branch'],
+    '17': ['buck_5v', 'fb_top'],
+    '18': ['v(buck_5v)', 'v(cm5_5v)', 'v(a_5v_lim)', 'v(dsi_5v)', 'v(usb_host_5v)', 'l200#branch',
+           'viu1200#branch', 'viu1202#branch', 'viu1203#branch'],
+    '19': ['v(buck_5v)', 'v(v5sys)', 'v(cm5_5v)', 'v(buck_sw)', 'l200#branch'],
 }
-AC = {'03'}
+AC = {'03', '17'}
+
+# Janelas gravadas nos casos longos: (inicio, fim, passo) em segundos. Fora delas o CSV nao tem pontos.
+JANELAS = {
+    '16': [(0, 5e-3, 5e-6), (5e-3, 19.99e-3, 5e-5), (19.99e-3, 20.1e-3, 1e-7), (20.1e-3, 24.99e-3, 1e-5),
+           (24.99e-3, 25.1e-3, 1e-7), (25.1e-3, 80e-3, 5e-5)],
+    '18': [(0, 38e-3, 1e-5)],
+    '19': [(0, 1.98e-3, 4e-6), (1.98e-3, 2e-3, 2e-8), (2e-3, 4.98e-3, 2e-6), (4.98e-3, 5e-3, 2e-8), (5e-3, 8e-3, 2e-6)],
+}
+
+def reamostra(dados, janelas):
+    """Interpola as colunas nos instantes das janelas, para nao gravar milhoes de pontos."""
+    t = [float(l[0]) for l in dados]
+    alvo = []
+    for a, b, passo in janelas:
+        n = int(round((b - a) / passo))
+        alvo += [a + k * passo for k in range(n)]
+    alvo.append(janelas[-1][1])
+    saida, k = [], 0
+    for x in alvo:
+        while k < len(t) - 2 and t[k + 1] < x:
+            k += 1
+        f = min(max((x - t[k]) / (t[k + 1] - t[k]), 0.0), 1.0) if t[k + 1] > t[k] else 0.0
+        linha = [float(p) + f * (float(q) - float(p)) for p, q in zip(dados[k][1:], dados[k + 1][1:])]
+        saida.append([f'{x:.9g}'] + [f'{v:.7g}' for v in linha])
+    return saida
 
 OPC_TRAN = '.options rshunt=1e12 reltol=1e-3 method=gear'
 OPC_AC = '.options rshunt=1e12 reltol=1e-5 abstol=1e-12 vntol=1e-6 itl1=300 method=gear'
 
 def deck(texto, sel=None, saida='out.txt', vetores=(), ac=False):
     t = re.sub(r'(?im)^\.options .*$', OPC_AC if ac else OPC_TRAN, texto)
-    t = re.sub(r'(?im)^\.step .*$', '', t)
+    t = re.sub(r'(?im)^\.(step|save) .*$', '', t)
     t = re.sub(r'(?im)^\.end\s*$', '', t)
     if sel is not None:
         t += f'\n.param SEL={sel}\n'
-    if vetores and vetores[0] in ('tia_out',):
+    if ac:
         cols = ' '.join(f'real({v}) imag({v})' for v in vetores)
     else:
         cols = ' '.join(vetores)
@@ -98,7 +130,9 @@ def executar(cod):
             linhas = open(out).read().split('\n')
             cab = linhas[0].split()
             dados = [l.split() for l in linhas[1:] if l.strip()]
-        if cod in AC:
+        if cod in JANELAS:
+            dados = reamostra(dados, JANELAS[cod])
+        if cod == '03':
             i = cab.index('real(tia_out)'); j = cab.index('real(photo_adc)')
             r0 = float(dados[0][j]) / float(dados[0][i])
             if abs(r0 - 1) > 0.01:

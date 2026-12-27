@@ -3,7 +3,7 @@ Trava de falha (U1002) e novo armamento pelo RP2040
 * MCU_ARM baixo tambem zera os monoestaveis (ARM_WD); eles voltam no proximo pulso de heartbeat.
 * RELAYS_CLOSED_N representa a cadeia de contatos NA dos tres reles com pull-up de 10 kohm (R306).
 * Modelos funcionais; nao executa firmware.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"

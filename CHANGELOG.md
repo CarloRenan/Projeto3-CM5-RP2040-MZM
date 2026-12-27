@@ -56,7 +56,14 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 
 - Desenho da placa feito no Altium Draftsman (`docs/relatorios/PDF/DWF.pdf`), vistas 3D da placa e imagens das seis camadas de cobre.
 - Os cinco relatórios, em Word e PDF, a apresentação e a planilha de componentes descrevem a V2.1 e foram revisados em 27/12/2026. O [índice](docs/relatorios/README.md) reúne os arquivos.
-- As simulações são as da V2.0. Só C501 e C213 têm valor diferente na V2.1.
+
+### Simulações (27/12/2026)
+
+- Os 15 casos da V2.0 foram executados de novo com C501 de 1 µF e C213 de 4,7 µF. Os resultados não mudaram.
+- Quatro casos novos: partida, degrau de carga e desligamento da saída de −11 V (16), ganho de malha do conversor de 5 V com as telas (17), tensão no CM5 nos seis modos de tela (18) e conversor de 5 V ciclo a ciclo (19).
+- Na simulação, a saída de −11 V parte sem inverter C213, desde que F201 esteja íntegro. A tensão no CM5 fica entre 4,801 V e 5,245 V, e a margem de fase do conversor, entre 42,7° e 49,4°.
+- R204 de 39 kΩ e C208 de 4,7 nF aparecem como ajuste possível da compensação. A lista de materiais continua com 15,8 kΩ e 2,7 nF.
+- A ondulação do caso 13 foi corrigida de 14,8 mVpp para 7,6 mVpp. O valor antigo incluía o resto da oscilação do filtro LC.
 
 ## V2.0 — 13 de dezembro de 2026
 

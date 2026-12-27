@@ -1,0 +1,56 @@
+Saida de -11 V: partida, degrau de carga e desligamento
+* SEL: 1 = V2.1, C213 de 4,7 uF de tantalo com 6 ohm de ESR (maximo da ficha); 2 = o mesmo com 0,6 ohm;
+* 3 = V2.0, C213 ceramico de 10 uF (7,5 uF com 11 V aplicados); 4 = V2.1 com o fusivel F201 aberto.
+* Ceramicos de 10 uF / 50 V com a tensao aplicada: 5,35 uF em 15 V e 7,5 uF em 11 V.
+* Reguladores funcionais ajustados as curvas das fichas; sem temperatura, protecao termica ou tolerancias.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
+.include "../modelos/funcionais.lib"
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 itl1=300 method=gear
+.temp 27
+.param C213V={if(SEL==3,7.5u,4.7u)}
+.param ESR213={if(SEL==2,0.6,if(SEL==3,5m,6))}
+.param RFUS={if(SEL==4,1e9,0.58)}
+* U220 com a curva de subida da nota de aplicacao (12 V aplicados em 1 ms); desligado em 40 ms
+VPERFIL PERFIL 0 PWL(0 0 1.1m 0 1.44m 1.2 1.88m 3.7 2.11m 6.9 2.37m 12.7 2.53m 14.5 2.9m 15 40m 15 40.01m 0)
+XU220P PERFIL INT_P15 0 TMR3_FUNC
+XU220N PERFIL 0 INT_N15 TMR3_FUNC
+C210 INT_P15 0 5.35u
+C224 INT_P15 0 100n
+C222 0 INT_N15 5.35u
+C223 0 INT_N15 100n
+VIF201 INT_N15 F201_A 0
+RF201 F201_A VIN_N {RFUS}
+C212 0 VIN_N 5.35u
+XU210 ADJ_POS INT_P15 REG_P11 LM317_FUNC
+R210 REG_P11 ADJ_POS 120
+R211 ADJ_POS 0 931
+C211 REG_P11 0 7.5u
+D210 REG_P11 INT_P15 DS1M
+R214 REG_P11 P11 10m
+XU211 ADJ_NEG VIN_N REG_N11 LM337_FUNC
+R212 REG_N11 ADJ_NEG 120
+R213 ADJ_NEG 0 931
+C213 0 C213_R {C213V}
+RC213 C213_R REG_N11 {ESR213}
+D211 VIN_N REG_N11 DS1M
+R215 REG_N11 N11 10m
+* 100 nF junto de cada OPA197, LEDs, supervisao e corrente de repouso dos tres OPA197 (1,5 mA cada, maximo da ficha)
+C701 P11 0 300n
+C702 0 N11 300n
+R217 P11 LED_D212 5.1k
+D212 LED_D212 0 DLED
+R218 0 LED_D213 5.1k
+D213 LED_D213 N11 DLED
+R1006 P11 0 66k
+R1008 N11 RAIL_NEG 113k
+R1009 RAIL_NEG REF_BUF 10k
+VREFBUF REF_BUF 0 2.5
+BIQ P11 N11 I={4.5m*min(max(V(P11,N11)/4.5,0),1)}
+* carga extra de 85 mA entre 20 ms e 25 ms: leva a saida de -15 V aos 100 mA nominais do TMR 3-1223
+VCARGA CARGA 0 PWL(0 0 20m 0 20.001m 1 25m 1 25.001m 0)
+BCARGA 0 N11 I={85m*V(CARGA)*min(max(-V(N11)/2,0),1)}
+.model DS1M D(IS=5n N=1.9 RS=40m)
+.model DLED D(IS=1e-20 N=1.8 RS=5)
+.step param SEL list 1 2 3 4
+.tran 0.5u 80m 0 0.5u
+.end

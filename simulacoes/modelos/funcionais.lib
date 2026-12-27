@@ -1,4 +1,4 @@
-* CM5 V2.0: modelos funcionais explicitamente simplificados.
+* CM5 V2.1: modelos funcionais explicitamente simplificados.
 * Nao sao modelos de fabricante. Nao representam firmware, contatos mecanicos,
 * rebote, indutancia de bobina, atraso de propagacao ou ruidos de comparadores.
 .model CONTATO SW(Ron=0.1 Roff=1e12 Vt=1.65 Vh=0.02)
@@ -12,7 +12,7 @@ SOUT OUT G C G CMP_SW
 * Monoestavel funcional (CD74HCT123) com transicoes suaves para estabilidade numerica.
 .subckt MONO_FUNC HB CLR Q G PARAMS: RX=330k CX=3.3u
 * Memoria com constante RX*CX e limiar exp(-0.45): tW = 0.45*RX*CX.
-* V2.0: RX = 330 kohm (R1000/R1001) e CX = 3,3 uF (C1000/C1001) -> tW nominal = 0,49 s.
+* RX = 330 kohm (R1000/R1001) e CX = 3,3 uF (C1000/C1001) -> tW nominal = 0,49 s.
 * Detector RC de borda de ~100 us; recarga rapida. Nao e modelo de fabricante.
 RDELAY HB HD 1k
 CDELAY HD G 100n
@@ -34,3 +34,77 @@ CMEM MEM G 1u
 RLEAK MEM G 1e12
 BQ Q G V={3.3*(1+tanh((V(MEM,G)-0.5)/0.01))/2}
 .ends LATCH_FUNC
+* ---------------------------------------------------------------------------
+* V2.1: reguladores, conversores e chaves dos casos 16 a 19.
+* Modelos funcionais ajustados a valores e curvas das fichas. Nao sao modelos de fabricante.
+* ---------------------------------------------------------------------------
+* Uma saida do TMR 3-1223: segue a tensao do no PERFIL, com RO em serie, e so fornece corrente.
+* Para a saida negativa, ligar OUT em GND e G no no negativo.
+.subckt TMR3_FUNC PERFIL OUT G PARAMS: RO=0.5
+BO G OUT I={max((V(PERFIL)-V(OUT,G))/RO,0)}
+.ends TMR3_FUNC
+* LM337-N: V(X) e a parte da corrente de saida que o laco integra (1 V = 1 A).
+* RE, LE e RP reproduzem a impedancia de saida da ficha (figura 5-10); VDO e RDO, a queda minima (figura 5-4).
+.subckt LM337_FUNC ADJ IN OUT PARAMS: LE=0.25u RE=3.5m RP=0.225 VDO=1.55 RDO=0.56 ILIM=2.2 IADJ=65u
+BERR ER 0 V={V(OUT,ADJ)+1.25}
+BMAX XM 0 V={min(ILIM,max((V(OUT,IN)-VDO)/RDO,0))}
+CX X 0 1u
+BX 0 X I={1u/LE*(V(ER)-RE*V(X))}
+BCL X 0 I={100*max(V(X)-V(XM),0)-100*max(-V(X),0)}
+BOUT OUT IN I={min(max(V(X)+V(ER)/RP,0),V(XM))}
+BADJ ADJ IN I={IADJ*min(max(V(OUT,IN)/VDO,0),1)}
+.ends LM337_FUNC
+* LM317-N: mesma estrutura, com as figuras 12 (impedancia de saida) e 4 (queda minima) da ficha.
+.subckt LM317_FUNC ADJ IN OUT PARAMS: LE=0.36u RE=1.5m RP=0.62 VDO=1.55 RDO=0.43 ILIM=2.2 IADJ=50u
+BERR ER 0 V={V(ADJ,OUT)+1.25}
+BMAX XM 0 V={min(ILIM,max((V(IN,OUT)-VDO)/RDO,0))}
+CX X 0 1u
+BX 0 X I={1u/LE*(V(ER)-RE*V(X))}
+BCL X 0 I={100*max(V(X)-V(XM),0)-100*max(-V(X),0)}
+BOUT IN OUT I={min(max(V(X)+V(ER)/RP,0),V(XM))}
+BADJ IN ADJ I={IADJ*min(max(V(IN,OUT)/VDO,0),1)}
+.ends LM317_FUNC
+* AP64501 em valor medio, conducao continua e controle por corrente de pico.
+* GM, RT, SE, FSW, RHS, RLS, ILIM, 0,8 V e 4 uA vem da ficha. LX repete L200. O modo PFM de carga leve nao esta no modelo.
+.subckt AP64501_MEDIO VIN SW FB COMP SS VO G PARAMS: GM=0.15m RT=0.089 SE=1.87 FSW=570k LX=6.8u RHS=45m RLS=20m ILIM=8
+BSS G SS I={if(V(VIN,G)>4,4u-1m*max(V(SS,G)-1.2,0),-1m*V(SS,G))}
+BEA G COMP I={GM*(min(V(SS,G),0.8)-V(FB,G))}
+REA COMP G 100Meg
+BCL COMP G I={1m*max(V(COMP,G)-SE*V(D,G)-RT*ILIM,0)-1m*max(-V(COMP,G),0)}
+VIL SWI SW 0
+BD D G V={min(max((V(COMP,G)-RT*I(VIL))/(SE+RT*max(V(VIN,G)-V(VO,G),0)/(2*LX*FSW)),0),0.95)}
+RD D G 1Meg
+BSW SWI G V={V(D,G)*V(VIN,G)-I(VIL)*(RHS*V(D,G)+RLS*(1-V(D,G)))}
+.ends AP64501_MEDIO
+* AP64501 ciclo a ciclo: relogio, rampa de compensacao SE, comparador de corrente de pico, trava e chaves.
+.subckt AP64501_CICLO VIN SW FB COMP SS G PARAMS: GM=0.15m RT=0.089 SE=1.87 FSW=570k RHS=45m RLS=20m ILIM=8
+BSS G SS I={if(V(VIN,G)>4,4u-1m*max(V(SS,G)-1.2,0),-1m*V(SS,G))}
+BEA G COMP I={GM*(min(V(SS,G),0.8)-V(FB,G))}
+REA COMP G 100Meg
+VCK CK G PULSE(0 1 0 5n 5n 40n {1/FSW})
+VRP RP G PULSE(0 {SE} 0 {1/FSW-20n} 10n 10n {1/FSW})
+VIL SWI SW 0
+BQ QI G V={if(V(CK,G)>0.5,1,if(V(RP,G)+RT*I(VIL)>min(V(COMP,G),V(RP,G)+RT*ILIM),0,if(V(Q,G)>0.5,1,0)))}
+RQ QI Q 1k
+CQ Q G 5p
+BQN QN G V={1-V(Q,G)}
+SHS VIN SWI Q G CH_HS
+SLS SWI G QN G CH_LS
+.model CH_HS SW(Ron={RHS} Roff=10Meg Vt=0.5 Vh=0)
+.model CH_LS SW(Ron={RLS} Roff=10Meg Vt=0.5 Vh=0)
+.ends AP64501_CICLO
+* TPS2553: rampa de subida (TR de 10 a 90%), resistencia RON e corrente limitada em IOS.
+* VR0=6 com .tran uic comeca com a rampa pronta, isto e, com a chave ja ligada.
+.subckt TPS2553_FUNC IN OUT EN G PARAMS: IOS=0.605 RON=85m TR=0.95m VR0=0
+CR RAMPA G 1n IC={VR0}
+BR G RAMPA I={4n/TR*min(max((if(V(EN,G)>1.5,6,0)-V(RAMPA,G))/0.05,-1),1)}
+BP IN OUT I={if(V(EN,G)>1.5,min(max((min(V(IN,G),V(RAMPA,G))-V(OUT,G))/RON,-1.5),IOS),0)}
+.ends TPS2553_FUNC
+* Capacitor ceramico com perda por tensao continua: C(V) = MULT*C0/(1+(V/VA)^2), ajustada a curva da ficha.
+* A carga C0*VA*atan(V/VA) aparece em VQ (1 V = 1 uC) e a corrente e a derivada dela.
+.subckt MLCC_FUNC A B PARAMS: C0=100u VA=4.6 MULT=1
+BQ VQ 0 V={1Meg*MULT*C0*VA*atan(V(A,B)/VA)}
+VS VQ VC 0
+CQ VC 0 1u
+BI A B I={I(VS)}
+.ends MLCC_FUNC

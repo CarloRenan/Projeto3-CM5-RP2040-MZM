@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Gera os desenhos .asc do LTspice a partir dos netlists .cir da V2.0 e confere a conectividade.
+"""Gera os desenhos .asc do LTspice a partir dos netlists .cir da V2.1 e confere a conectividade.
 
-Cada componente usa os simbolos CV_*.asy da pasta LTspice (os mesmos da V1.1). As ligacoes sao feitas por
+Cada componente usa os simbolos CV_*.asy da pasta LTspice (os da V1.1 e os criados para os casos 16 a 19). As ligacoes sao feitas por
 rotulos de rede (FLAG) em todos os pinos, como nos desenhos da V1.1: rotulos iguais unem redes.
 A conferencia le o .asc gerado, monta o netlist que o LTspice produziria e compara com o .cir linha a linha.
 """
@@ -28,6 +28,9 @@ def le_asy(path):
     pinos.sort(key=lambda q: q['ordem'])
     return prefixo, pinos
 
+
+# Simbolos de subcircuito: o nome da instancia vai sem o X, que o LTspice acrescenta.
+SUBCIRCUITOS = ('CV_OP', 'CV_CMP', 'CV_MONO', 'CV_REG', 'CV_TMR', 'CV_TPS', 'CV_U200M', 'CV_U200C', 'CV_CX')
 
 SIMB = {os.path.basename(f)[:-4]: le_asy(f) for f in glob.glob(os.path.join(PASTA, 'CV_*.asy'))}
 
@@ -78,6 +81,8 @@ def simbolo(el):
         return 'CV_E', 4
     if t == 'S':
         return 'CV_SW', 4
+    if t == 'D':
+        return 'CV_D', 2
     if t == 'X':
         p = el.split()
         modelo = [w for w in p[1:] if '=' not in w][-1]
@@ -87,6 +92,11 @@ def simbolo(el):
             return 'CV_CMP', 4
         if modelo in ('MONO_FUNC', 'LATCH_FUNC'):
             return 'CV_MONO', 4
+        novos = {'LM317_FUNC': ('CV_REG', 3), 'LM337_FUNC': ('CV_REG', 3), 'TMR3_FUNC': ('CV_TMR', 3),
+                 'TPS2553_FUNC': ('CV_TPS', 4), 'AP64501_MEDIO': ('CV_U200M', 7), 'AP64501_CICLO': ('CV_U200C', 6),
+                 'MLCC_FUNC': ('CV_CX', 2)}
+        if modelo in novos:
+            return novos[modelo]
     raise ValueError('sem simbolo para: ' + el)
 
 
@@ -105,7 +115,7 @@ def gera(cir, asc):
     y0 = 96 + 48 * (len(coms) + 4)
     out.append(f'SHEET 1 {col * larg + 256} {y0 + nlin * alt + 96 + 48 * (len(dirs) + 2)}')
     out.append(f'TEXT 64 32 Left 3 ;{titulo}')
-    out.append('TEXT 64 80 Left 2 ;Desenho do netlist {}: rotulos iguais unem redes. Resultados da V2.0 obtidos no ngspice 42 a partir do .cir.'.format(os.path.basename(cir)))
+    out.append('TEXT 64 80 Left 2 ;Desenho do netlist {}: rotulos iguais unem redes. Resultados da V2.1 obtidos no ngspice 42 a partir do .cir.'.format(os.path.basename(cir)))
     for k, c in enumerate(coms):
         out.append(f'TEXT 64 {128 + 48 * k} Left 2 ;{c}')
     for i, el in enumerate(els):
@@ -115,9 +125,9 @@ def gera(cir, asc):
         cx = 160 + (i % col) * larg
         cy = y0 + (i // col) * alt
         out.append(f'SYMBOL {sym} {cx} {cy} R0')
-        inst = nome[1:] if (sym in ('CV_OP', 'CV_CMP', 'CV_MONO') and nome.upper().startswith('X')) else nome
+        inst = nome[1:] if (sym in SUBCIRCUITOS and nome.upper().startswith('X')) else nome
         out.append(f'SYMATTR InstName {inst}')
-        if sym in ('CV_OP', 'CV_CMP', 'CV_MONO'):
+        if sym in SUBCIRCUITOS:
             p = resto.split()
             out.append(f'SYMATTR Value {p[0]}')
             if len(p) > 1:

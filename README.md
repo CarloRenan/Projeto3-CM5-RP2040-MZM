@@ -48,7 +48,7 @@ Os relatórios, a apresentação e a planilha de componentes da V2.1 estão no [
 - **Fabricação (Gerbers, furação, vias preenchidas, pontes de máscara):** [hardware/fabricacao](hardware/fabricacao), com o [pacote para a PCBWay](hardware/fabricacao/PCBWay_V2_8/LEIA-ME.md)
 - **Verificação da V2.1 (DRC do Altium e conferências):** [hardware/verificacao/v2.1](hardware/verificacao/v2.1)
 - **Modelos STEP:** [hardware/modelos_3d](hardware/modelos_3d)
-- **Simulações:** os 15 casos da V2.0 estão em [simulacoes](simulacoes), com uma nota sobre os dois capacitores que mudaram
+- **Simulações:** 19 casos com os valores da V2.1, para LTspice e ngspice, em [simulacoes](simulacoes)
 
 ## Autores
 

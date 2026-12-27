@@ -1,7 +1,7 @@
 Referencias: resposta dos divisores e buffers a degrau
 * Referencias ideais com degraus impostos; nao valida partida, ruido ou estabilidade do ADR431 e do DAC80504.
 * Degraus de 2,5 V para 2,4 V aos 100 ms e de volta aos 130 ms, depois da acomodacao inicial.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"

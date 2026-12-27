@@ -1,0 +1,7 @@
+caso,medida,valor,unidade
+1 A,"media do +5V_SYS de 0,8 a 1,0 ms",5.03396,V
+1 A,ondulacao em cinco ciclos de chaveamento,7.61085,mVpp
+1 A,"variacao em 200 us, com o resto da oscilacao do LC",14.8211,mVpp
+1 A,ondulacao da corrente em L200,0.755715,App
+2 A,"media do +5V_SYS de 1,8 a 2,0 ms",4.98271,V
+2 A,minimo no degrau,4.70218,V

@@ -1,7 +1,7 @@
 Comparadores: perda das alimentacoes analogicas
 * Quedas impostas por fontes PWL; nao representam a dinamica fisica dos reguladores.
 * +11VA e supervisionada por R1006/R1007; -11VA por R1008/R1009; ambas contra VRAIL = 1,5 V.
-* Projeto CM5 V2.0 (revisao de projeto V2.7), entrada de 12 V no borne J200.
+* Projeto CM5 V2.1 (revisao de projeto V2.8), entrada de 12 V no borne J200.
 .include "../modelos/OPA380_TI.lib"
 .include "../modelos/OPAx197_TI.lib"
 .include "../modelos/funcionais.lib"

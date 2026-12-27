@@ -40,13 +40,14 @@ A [BOM comparada](relatorios/apoio/Comparacao_BOM.csv) detalha as 89 inclusões,
 - **Referências.** Lista em ordem alfabética, com a referência completa do repositório, e citação no texto de todas as fontes listadas.
 - **Apresentação.** Figuras dos slides 14, 20 e 21, brasão do rodapé e notas dos slides 10, 18, 19, 20 e 21.
 - **Planilha.** Descrição das peças novas no mesmo padrão das demais e aba de alterações sem os 15 pontos de teste que já existiam.
+- **Simulações.** Os 15 casos da V2.0 foram executados de novo com C501 de 1 µF e C213 de 4,7 µF, sem mudança nos resultados, e quatro casos novos cobrem a partida da saída de −11 V e a linha de 5 V com as telas. A ondulação do caso 13 foi corrigida de 14,8 mVpp para 7,6 mVpp: o valor antigo incluía o resto da oscilação do filtro LC. O [relatório de simulações](relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf), o relatório principal, o roteiro de ensaios e os slides 21 a 23 foram atualizados.
 
 As tabelas de pinos, redes e coordenadas foram comparadas de novo com os CSVs da V2.1, sem diferença.
 
 ## Resultados que ainda exigem confirmação
 
 - **Altium.** O DRC de 26/12/2026 às 20h50min20s registra zero avisos e zero violações. Há 91 regras habilitadas em 95. A gravação do PcbDoc citada às 20h59 é posterior. Não se comprovou nova verificação nativa dessa gravação. Nenhum DRC ou ERC novo foi executado.
-- **Simulação.** Os 15 casos, curvas e números pertencem à V2.0. Os cenários com C501, C213 e o banco de 5 V são discutidos no [relatório](relatorios/PDF/Relatorio_LTspice_CM5_RP2040_MZM.pdf). A varredura CC do caso 12 não caracteriza o transitório do capacitor novo.
+- **Simulação.** Os reguladores, o conversor de 5 V e as chaves das telas são modelos funcionais ajustados às fichas, sem temperatura nem tolerâncias do integrado. A folga simulada no CM5 é de 51 mV no mínimo e de 5 mV no máximo, e a margem de fase do conversor fica perto de 45°. A troca de R204 para 39 kΩ e de C208 para 4,7 nF melhora os dois valores no modelo, mas não está na montagem E20. A bancada precisa confirmar esses números.
 - **Bancada.** Os campos de medição foram mantidos em aberto. O orçamento de corrente, a temperatura de junção e a capacitância efetiva são estimativas. A partida de U200, as telas, o toque, as falhas, o comportamento térmico e a cadeia óptica requerem ensaio físico.
 - **Fabricação e compras.** O aceite do fabricante, a impedância real, as tolerâncias e os lotes não foram confirmados. Os links de catálogo e fichas foram organizados por código sem verificação de disponibilidade externa. ESP_CM5, PAR_CM5_BOTTOM, PAR_CM5_TOP, PD_EXT, PSU_EXT e SWD_CABO não têm uma fonte comercial confirmada na planilha.
 - **Acervo.** Os vídeos permanecem como [registros históricos](../media/README.md). Os links para fontes de projeto, código, mídias e arquivos de produção levam ao repositório. As tabelas comparativas e os roteiros de apoio estão na [pasta de relatórios](relatorios/apoio).
