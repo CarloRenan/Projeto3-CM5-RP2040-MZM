@@ -1,0 +1,118 @@
+﻿Designador;Situação;Qtd_V27;Descrição_V27;Fabricante_V27;MPN_V27;Footprint_V27;Qtd_V28;Descrição_V28;Fabricante_V28;MPN_V28;Footprint_V28
+C110;Alteração;1;47 uF / 16 V X7R 1210;Murata;GRM32ER71C476KE15L;C1210;1;47 uF / 10 V X7R 1210;Murata;GRM32ER71A476KE15L;C1210
+C111;Alteração;1;47 uF / 16 V X7R 1210;Murata;GRM32ER71C476KE15L;C1210;1;47 uF / 10 V X7R 1210;Murata;GRM32ER71A476KE15L;C1210
+C114;Alteração;1;100 uF / 10 V polimero;Panasonic;10SVP100M;POLY_6P3X5P9;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+C116;Inclusão;;;;;;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+C213;Alteração;1;10 uF / 35 V X7R 1206;Murata;GRM31CR7YA106KA12L;C1206;1;4.7 uF / 25 V Ta;KEMET;T491A475K025AT;T491_A
+C501;Alteração;1;100 nF / 50 V X7R;KEMET;C0805C104K5RACTU;C0805;1;1 uF / 25 V X7R;KEMET;C0805C105K3RACTU;C0805
+C504;Alteração;1;100 nF / 50 V C0G;KEMET;C1206C104J5GACTU;C1206;1;100 nF / 50 V C0G;YAGEO;CC1206JKNPO9BN104;C1206
+C1200;Inclusão;;;;;;1;10u / Junto a J1200;KEMET;C1210C106K5RACTU;C1210
+C1201;Inclusão;;;;;;1;100n / Junto a J1200;KEMET;C0805C104K5RACTU;C0805
+C1202;Inclusão;;;;;;1;100n / Entrada de U1200;KEMET;C0805C104K5RACTU;C0805
+C1203;Inclusão;;;;;;1;10u / Saída de U1200 e entrada de U1201;KEMET;C1210C106K5RACTU;C1210
+C1204;Inclusão;;;;;;1;10u / Saída do LDO junto a U1201;KEMET;C1210C106K5RACTU;C1210
+C1205;Inclusão;;;;;;1;100n / Junto a J1204;KEMET;C0805C104K5RACTU;C0805
+C1206;Inclusão;;;;;;1;100n / Alimentação de U1204;KEMET;C0805C104K5RACTU;C0805
+C1207;Inclusão;;;;;;1;100n / Entrada de U1202;KEMET;C0805C104K5RACTU;C0805
+C1208;Inclusão;;;;;;1;10u / Saída de U1202;KEMET;C1210C106K5RACTU;C1210
+C1209;Inclusão;;;;;;1;100n / Pino 22 do FPC;KEMET;C0805C104K5RACTU;C0805
+C1210;Inclusão;;;;;;1;100n / VCC5V de U1205;KEMET;C0805C104K5RACTU;C0805
+C1211;Inclusão;;;;;;1;100n / VCCA de U1205;KEMET;C0805C104K5RACTU;C0805
+C1212;Inclusão;;;;;;1;100n / Linha de 5 V no micro-HDMI;KEMET;C0805C104K5RACTU;C0805
+C1213;Inclusão;;;;;;1;100n / Entrada de U1203;KEMET;C0805C104K5RACTU;C0805
+C1214;Inclusão;;;;;;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+C1215;Inclusão;;;;;;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+C1216;Inclusão;;;;;;1;100n / Saída de U1203;KEMET;C0805C104K5RACTU;C0805
+C1217;Inclusão;;;;;;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+C1218;Inclusão;;;;;;1;100 uF / 10 V X5R 1210;Murata;GRM32ER61A107ME20L;C1210
+D100;Alteração;1;SS14-13-F;Diodes Incorporated;SS14-13-F;DO-214AC;1;SS14-E3/61T;Vishay;SS14-E3/61T;DO-214AC
+D300;Alteração;1;SS14;Diodes Incorporated;SS14-13-F;DO-214AC;1;SS14;Vishay;SS14-E3/61T;DO-214AC
+D1200;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / A_VCC;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1202;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / LCD_CS_N;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1203;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / LCD_RST;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1204;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / LCD_DC;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1205;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / A_MOSI;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1206;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / A_SCK;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1207;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / LCD_LED;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1208;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / LCD_SDO;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1209;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / TOUCH_CS_N;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1210;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / SPI0_MISO;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1211;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / T_IRQ_N;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1212;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / DISP_3V3;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1213;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / CM5_SDA;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1214;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / CM5_SCL;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1215;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / CTP_RST;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1216;Inclusão;;;;;;1;ESD 5,5 V / Porta A e I²C / CTP_INT;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1236;Inclusão;;;;;;1;ESD 5,5 V / Proteção adicional no conector B / DSI_5V;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1240;Inclusão;;;;;;1;ESD 5,5 V / Proteção da porta host / USB_HOST_P;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1241;Inclusão;;;;;;1;ESD 5,5 V / Proteção da porta host / USB_HOST_N;Texas Instruments;TPD1E05U06DYAR;DYA-2
+D1242;Inclusão;;;;;;1;ESD 5,5 V / Proteção da porta host / USB_HOST_5V;Texas Instruments;TPD1E05U06DYAR;DYA-2
+F100;Alteração;1;PTC 0.50 A / 1206;Littelfuse;1206L050/24YR;R1206;1;PTC 0.50 A / 1206;Littelfuse;1206L050/24WR;R1206
+J103;Retirada;1;I2C JST SH 4 vias;JST;BM04B-SRSS-TB(LF)(SN);JST_SH_4V;;;;;
+J1200;Inclusão;;;;;;1;1x14 / 2,54 / SPI0 e toque XPT2046;Samtec;TSW-114-07-G-S;HDR_1X14_P254
+J1201;Inclusão;;;;;;1;MIPI0 / 22P / FFC de 22 vias, passo 0,5 mm, contatos inferiores;Hirose;FH12-22S-0.5SH(55);FH12-22S-0.5SH
+J1202;Inclusão;;;;;;1;HDMI1 / D / Micro-HDMI tipo D com terminais em uma fileira;Yamaichi;PKS019-4011-0;PKS019-4011-0
+J1203;Inclusão;;;;;;1;USB-A / Host USB 2.0 vertical, porta 3-0 para o toque da tela HDMI;Molex;105057-0001;105057-0001
+J1204;Inclusão;;;;;;1;Qwiic / I²C do CM5 e toque capacitivo;JST;BM04B-SRSS-TB(LF)(SN);JST_SH_4V
+J1205;Inclusão;;;;;;1;1x2 / 2,54 / Reset e interrupção do toque capacitivo;Samtec;TSW-102-07-G-S;HDR_1X02_P254
+J1206;Inclusão;;;;;;1;DSI / 5 V / Cabo auxiliar de alimentação para painel DSI;JST;B2B-XH-A(LF)(SN);B2B-XH-A
+JP1200;Inclusão;;;;;;1;1x3 / 2,54 / Seleção de VCC, 1-2 para 3,3 V ou 2-3 para 5 V;Samtec;TSW-103-07-G-S;HDR_1X03_P254
+JP1201;Inclusão;;;;;;0;ABERTO / Ponte de solda aberta para leitura do LCD. Fechar somente com SDO em alta impedância quando CS estiver alto.;PCB;Ponte de cobre;SJ_ABERTO_2
+JP1202;Inclusão;;;;;;1;1x3 / 2,54 / Um só shunt para habilitar B ou C;Samtec;TSW-103-07-G-S;HDR_1X03_P254
+Q1200;Inclusão;;;;;;1;AO3401A / PMOS de lado alto para iluminação;Alpha & Omega Semiconductor;AO3401A;ONSC-SOT-23-3-318-08_V
+Q1201;Inclusão;;;;;;1;2N7002 / Acionamento de Q1200;Diodes Incorporated;2N7002-7-F;ONSC-SOT-23-3-318-08_V
+R1200;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO8;YAGEO;RC0603FR-0733RL;R-0603
+R1201;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO5;YAGEO;RC0603FR-0733RL;R-0603
+R1202;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO27;YAGEO;RC0603FR-0733RL;R-0603
+R1203;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO10;YAGEO;RC0603FR-0733RL;R-0603
+R1204;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO11;YAGEO;RC0603FR-0733RL;R-0603
+R1205;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO7;YAGEO;RC0603FR-0733RL;R-0603
+R1206;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO16;YAGEO;RC0603FR-0733RL;R-0603
+R1207;Inclusão;;;;;;1;33R / Série junto ao CM5, GPIO18;YAGEO;RC0603FR-0733RL;R-0603
+R1208;Inclusão;;;;;;1;10k / Polarização de LCD_CS_N;YAGEO;RC0603FR-0710KL;R-0603
+R1209;Inclusão;;;;;;1;10k / Polarização de TOUCH_CS_N;YAGEO;RC0603FR-0710KL;R-0603
+R1210;Inclusão;;;;;;1;10k / Polarização de T_IRQ_N;YAGEO;RC0603FR-0710KL;R-0603
+R1211;Inclusão;;;;;;1;1k / Retorno de gate do PMOS, medir desligamento em PWM;YAGEO;RC0603FR-071KL;R-0603
+R1212;Inclusão;;;;;;1;100k / Mantém NMOS desligado na partida;YAGEO;RC0603FR-07100KL;R-0603
+R1213;Inclusão;;;;;;1;0R / Ponte trocável para iluminação, verificar limitação no módulo;YAGEO;RC0603JR-070RL;R-0603
+R1214;Inclusão;;;;;;1;66k5 / ILIM A, tolerância de 1%;YAGEO;RC0603FR-0766K5L;R-0603
+R1215;Inclusão;;;;;;1;10k / B desativada sem shunt;YAGEO;RC0603FR-0710KL;R-0603
+R1216;Inclusão;;;;;;1;10k / C desativada sem shunt;YAGEO;RC0603FR-0710KL;R-0603
+R1217;Inclusão;;;;;;1;100k / Define entrada de U1204 durante a partida;YAGEO;RC0603FR-07100KL;R-0603
+R1218;Inclusão;;;;;;1;10k / Inibição do USB sem VCC lógico;YAGEO;RC0603FR-0710KL;R-0603
+R1219;Inclusão;;;;;;1;32k4 / ILIM B, tolerância de 1%;YAGEO;RC0603FR-0732K4L;R-0603
+R1220;Inclusão;;;;;;1;43k2 / ILIM C, tolerância de 1%;YAGEO;RC0603FR-0743K2L;R-0603
+R1221;Inclusão;;;;;;1;10 kΩ / Pull-down de EN de U1200 em CM5_3V3;YAGEO;RC0603FR-0710KL;R-0603
+R1222;Inclusão;;;;;;1;100 kΩ / Pull-up comum dos FAULT para CM5_3V3;YAGEO;RC0603FR-07100KL;R-0603
+TP100;Inclusão;;;;;;0;Ponto de teste CM5_ACT_N;;;TP06R
+TP201;Inclusão;;;;;;0;Ponto de teste GND;;;TP06R
+TP202;Inclusão;;;;;;0;Ponto de teste GND;;;TP06R
+TP400;Inclusão;;;;;;0;Ponto de teste REF_ADC;;;TP06R
+TP500;Inclusão;;;;;;0;Ponto de teste TIA_OUT;;;TP06R
+TP600;Inclusão;;;;;;0;Ponto de teste DAC_SPARE;;;TP06R
+TP601;Inclusão;;;;;;0;Ponto de teste VMID_DAC;;;TP06R
+TP700;Inclusão;;;;;;0;Ponto de teste BIAS_F_I;;;TP06R
+TP701;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_I;;;TP06R
+TP800;Inclusão;;;;;;0;Ponto de teste BIAS_F_Q;;;TP06R
+TP801;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_Q;;;TP06R
+TP900;Inclusão;;;;;;0;Ponto de teste BIAS_F_PHI;;;TP06R
+TP901;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_PHI;;;TP06R
+TP1000;Inclusão;;;;;;0;Ponto de teste RELAY_EN;;;TP06R
+TP1100;Inclusão;;;;;;0;Ponto de teste FAULT_N;;;TP06R
+TP1200;Inclusão;;;;;;0;Ponto de teste HDMI_5V;;;TP10R
+TP1201;Inclusão;;;;;;0;Ponto de teste GND;;;TP10R
+TP1202;Inclusão;;;;;;0;Ponto de teste DSI_5V;;;TP10R
+TP1203;Inclusão;;;;;;0;Ponto de teste A_5V_LIM;;;TP10R
+TP1204;Inclusão;;;;;;0;Ponto de teste DISP_3V3;;;TP10R
+TP1205;Inclusão;;;;;;0;Ponto de teste USB_HOST_5V;;;TP10R
+TP1206;Inclusão;;;;;;0;Ponto de teste EN_B;;;TP10R
+TP1207;Inclusão;;;;;;0;Ponto de teste EN_C;;;TP10R
+U1101;Alteração;1;LM339BDR;Texas Instruments;LM339BDR;SOIC14;1;LM339BIDR;Texas Instruments;LM339BIDR;SOIC14
+U1102;Alteração;1;LM339BDR;Texas Instruments;LM339BDR;SOIC14;1;LM339BIDR;Texas Instruments;LM339BIDR;SOIC14
+U1200;Inclusão;;;;;;1;TPS2553 / Proteção da entrada de 5 V da Porta A e do LDO;Texas Instruments;TPS2553DBVR;DBV-6
+U1201;Inclusão;;;;;;1;TLV76733 / Regulador exclusivo de 3,3 V com pad térmico em GND;Texas Instruments;TLV76733DGNR;DGN-8-EP
+U1202;Inclusão;;;;;;1;TPS2553 / 5 V auxiliar para B;Texas Instruments;TPS2553DBVR;DBV-6
+U1203;Inclusão;;;;;;1;TPS2553 / Proteção do VBUS de J1203;Texas Instruments;TPS2553DBVR;DBV-6
+U1204;Inclusão;;;;;;1;74LVC1G08 / USB host somente quando C e VBUS_EN ativos;Texas Instruments;SN74LVC1G08DBVR;DBV-5
+U1205;Inclusão;;;;;;1;TPD12S016 / Companheiro HDMI1, tradução DDC, CEC e HPD, ESD e chave de 5 V;Texas Instruments;TPD12S016PWR;PW-24
+Y400;Alteração;1;XO 7.680 MHz / 3.3 V;SiTime;SIT8008AC-72-33S-7.680000;XO_PQFN_2016;1;XO 7.680 MHz / 3.3 V;SiTime;SIT8008BC-72-33S-7.680000;XO_PQFN_2016
