@@ -16,7 +16,7 @@ Esta edição preserva a estrutura dos relatórios, os formatos editáveis e as 
 | PCB | V2.7, 135 × 100 mm | V2.8, 145 × 105 mm |
 | Cobre | 4 camadas | 6 camadas, L2 e L5 de GND |
 | Esquemas | 17 folhas | 18 folhas, incluindo 18_Telas |
-| Referências da BOM da placa | 276 | 379, das quais 353 com montagem |
+| Referências nos esquemáticos | 291 | 379, das quais 353 com montagem |
 | Contatos e redes | 1.069 pinos em 167 redes | 1.338 pinos em 236 redes, 146 pinos NC |
 | Vias | 908, das quais 450 de GND | 1.198, das quais 746 de GND |
 | Vias com preenchimento | 60 | 32 |
@@ -24,7 +24,7 @@ Esta edição preserva a estrutura dos relatórios, os formatos editáveis e as 
 | I²C externo | J103 | J1204 com a ordem de pinos Qwiic |
 | Telas | Ausentes | SPI, DSI ou HDMI com toque USB. A pode acompanhar B ou C |
 
-A [BOM comparada](relatorios/apoio/Comparacao_BOM.csv) detalha as 104 inclusões, 12 alterações e a retirada de J103. A lista de posições soma 387 designadores ao incluir H1 a H8. As peças a montar se distribuem em 134 na face superior e 219 na inferior. SH500 e os 24 pontos de teste ficam sem montagem e JP1201 permanece aberto.
+A [BOM comparada](relatorios/apoio/Comparacao_BOM.csv) detalha as 89 inclusões, as 12 alterações e a retirada de J103. As inclusões são as 88 referências da folha 18 e C116. Os 16 pontos de teste da V2.0 continuam na placa e não contam como peças novas. A lista de posições soma 387 designadores ao incluir H1 a H8. As peças a montar se distribuem em 134 na face superior e 219 na inferior. SH500 e os 24 pontos de teste ficam sem montagem e JP1201 permanece aberto.
 
 ## Critérios de conferência
 
@@ -32,6 +32,16 @@ A [BOM comparada](relatorios/apoio/Comparacao_BOM.csv) detalha as 104 inclusões
 2. A tabela de [mudanças dos contatos](relatorios/apoio/Conectividade_comparada.csv) discrimina os 41 pinos comuns que deixaram de ser NC. As 77 linhas dos conectores e seletores foram confrontadas com os nomes de rede. As coordenadas de pino 1 vêm de Polaridade.csv e as origens de Coordenadas_Montagem.csv.
 3. Os relatórios e os slides foram renderizados em PDF. Os sumários com referência de página foram conferidos na paginação exportada. A apresentação tem 24 slides com notas de fala. As nove abas da planilha separam os 125 grupos da placa, os 12 itens externos e as tabelas de conferência.
 4. A [documentação de fechamento](relatorios/apoio/LEIA-ME_pacote_V2_8.md) reúne os roteiros, o mapa de fixação e as evidências disponíveis. As medições de geometria, os recortes e os resultados de fabricação são atribuídos aos registros da V2.1. Relatórios de ERC, KiCad e rastreamento de trilhas específicos da V2.0 foram excluídos por falta de equivalência comprovada.
+
+## Correções de 27/12/2026
+
+- **Figuras.** Os mapas de conectores e de pontos de teste, a árvore de alimentação, a comunicação entre os módulos, a janela da antena e os detalhes de cada conector foram refeitos com a geometria e as redes do PcbDoc da V2.1. A capa do guia de conexões mostrava a placa V2.0.
+- **Textos.** Resumo e abstract dos relatórios, limites de entrada de 12 V, alturas das peças, nomes dos quadros da serigrafia e critério da partida de C213.
+- **Referências.** Lista em ordem alfabética, com a referência completa do repositório, e citação no texto de todas as fontes listadas.
+- **Apresentação.** Figuras dos slides 14, 20 e 21, brasão do rodapé e notas dos slides 10, 18, 19, 20 e 21.
+- **Planilha.** Descrição das peças novas no mesmo padrão das demais e aba de alterações sem os 15 pontos de teste que já existiam.
+
+As tabelas de pinos, redes e coordenadas foram comparadas de novo com os CSVs da V2.1, sem diferença.
 
 ## Resultados que ainda exigem confirmação
 

@@ -6,7 +6,7 @@ Os quatro furos de Ø 2,70 mm se deslocaram 10 mm em X em relação à V2.0. Os 
 
 ### Peças reposicionadas
 
-A [comparação das origens](Pecas_movidas.csv) mostra 297 designadores comuns com mudança de posição, rotação ou face, incluindo sete furos. O critério considera diferenças acima de 0,0001 mm ou 0,0001°. O centro de montagem usado no pick-and-place pode diferir da origem e das coordenadas do pino 1. A [comparação das listas](Comparacao_BOM.csv) separa 104 inclusões, a retirada de J103 e 12 alterações de quantidade, descrição, fabricante, código ou encapsulamento.
+A [comparação das origens](Pecas_movidas.csv) mostra 297 designadores comuns com mudança de posição, rotação ou face, incluindo sete furos. O critério considera diferenças acima de 0,0001 mm ou 0,0001°. O centro de montagem usado no pick-and-place pode diferir da origem e das coordenadas do pino 1. A [comparação das listas](Comparacao_BOM.csv) separa 89 inclusões, a retirada de J103 e 12 alterações de quantidade, descrição, fabricante, código ou encapsulamento.
 
 ### Redes e interfaces
 

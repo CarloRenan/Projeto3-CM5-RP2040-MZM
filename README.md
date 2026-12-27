@@ -36,7 +36,7 @@ A V2.1 acrescenta à V2.0 três opções de tela: SPI, DSI e HDMI. A placa tem c
 | Vistas 3D da placa e as seis camadas de cobre | [Imagens](docs/imagens/placa_v2_1) |
 | Desenho da placa: vistas, camadas, empilhamento e furos | [PDF](docs/relatorios/PDF/DWF.pdf) |
 
-Os relatórios e a apresentação ainda são os da V2.0 e continuam na [branch V2.0](https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/tree/V2.0/docs/relatorios). Eles descrevem a placa sem as telas.
+Os relatórios, a apresentação e a planilha de componentes da V2.1 estão no [índice de documentos](docs/relatorios/README.md).
 
 ## Arquivos da placa
 

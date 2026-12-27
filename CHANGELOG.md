@@ -55,7 +55,7 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 ### Documentação
 
 - Desenho da placa feito no Altium Draftsman (`docs/relatorios/PDF/DWF.pdf`), vistas 3D da placa e imagens das seis camadas de cobre.
-- Os relatórios, a apresentação e a planilha de componentes ainda são os da V2.0 e ficaram na branch `V2.0`.
+- Os cinco relatórios, em Word e PDF, a apresentação e a planilha de componentes descrevem a V2.1 e foram revisados em 27/12/2026. O [índice](docs/relatorios/README.md) reúne os arquivos.
 - As simulações são as da V2.0. Só C501 e C213 têm valor diferente na V2.1.
 
 ## V2.0 — 13 de dezembro de 2026

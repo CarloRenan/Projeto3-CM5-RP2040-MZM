@@ -84,21 +84,6 @@ R1219;Inclusão;;;;;;1;32k4 / ILIM B, tolerância de 1%;YAGEO;RC0603FR-0732K4L;R
 R1220;Inclusão;;;;;;1;43k2 / ILIM C, tolerância de 1%;YAGEO;RC0603FR-0743K2L;R-0603
 R1221;Inclusão;;;;;;1;10 kΩ / Pull-down de EN de U1200 em CM5_3V3;YAGEO;RC0603FR-0710KL;R-0603
 R1222;Inclusão;;;;;;1;100 kΩ / Pull-up comum dos FAULT para CM5_3V3;YAGEO;RC0603FR-07100KL;R-0603
-TP100;Inclusão;;;;;;0;Ponto de teste CM5_ACT_N;;;TP06R
-TP201;Inclusão;;;;;;0;Ponto de teste GND;;;TP06R
-TP202;Inclusão;;;;;;0;Ponto de teste GND;;;TP06R
-TP400;Inclusão;;;;;;0;Ponto de teste REF_ADC;;;TP06R
-TP500;Inclusão;;;;;;0;Ponto de teste TIA_OUT;;;TP06R
-TP600;Inclusão;;;;;;0;Ponto de teste DAC_SPARE;;;TP06R
-TP601;Inclusão;;;;;;0;Ponto de teste VMID_DAC;;;TP06R
-TP700;Inclusão;;;;;;0;Ponto de teste BIAS_F_I;;;TP06R
-TP701;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_I;;;TP06R
-TP800;Inclusão;;;;;;0;Ponto de teste BIAS_F_Q;;;TP06R
-TP801;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_Q;;;TP06R
-TP900;Inclusão;;;;;;0;Ponto de teste BIAS_F_PHI;;;TP06R
-TP901;Inclusão;;;;;;0;Ponto de teste BIAS_OUT_PHI;;;TP06R
-TP1000;Inclusão;;;;;;0;Ponto de teste RELAY_EN;;;TP06R
-TP1100;Inclusão;;;;;;0;Ponto de teste FAULT_N;;;TP06R
 TP1200;Inclusão;;;;;;0;Ponto de teste HDMI_5V;;;TP10R
 TP1201;Inclusão;;;;;;0;Ponto de teste GND;;;TP10R
 TP1202;Inclusão;;;;;;0;Ponto de teste DSI_5V;;;TP10R
