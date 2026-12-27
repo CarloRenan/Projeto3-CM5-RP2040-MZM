@@ -22,17 +22,17 @@ Os arquivos de envio ficam em [PCBWay_V2_8](PCBWay_V2_8/LEIA-ME.md). Antes do pe
 
 | Do Top para o Bottom | Função | Espessura |
 | --- | --- | ---: |
-| L1 · Top | Sinais e componentes | 0,035 mm |
+| L1 · Top | Componentes, sinais, alimentação e GND | 0,035 mm |
 | Dielétrico L1–L2 | | 0,150 mm |
 | L2 | Plano de GND | 0,035 mm |
 | Dielétrico L2–L3 | | 0,180 mm |
-| L3 | GND, 5 V e sinais | 0,035 mm |
+| L3 | GND, alimentação e sinais | 0,035 mm |
 | Dielétrico L3–L4 | | 0,730 mm |
-| L4 | Sinais e GND | 0,035 mm |
+| L4 | GND, sinais e alimentação | 0,035 mm |
 | Dielétrico L4–L5 | | 0,180 mm |
 | L5 | Plano de GND | 0,035 mm |
 | Dielétrico L5–L6 | | 0,150 mm |
-| L6 · Bottom | Sinais e componentes | 0,035 mm |
+| L6 · Bottom | Componentes, sinais, alimentação e GND | 0,035 mm |
 | **Soma nominal** | | **1,600 mm** |
 
 ### Pares diferenciais
@@ -53,7 +53,8 @@ Os valores vêm de um modelo bidimensional com Dk de 4,2 e sem a máscara ([tabe
 - As abas do J1203 (Molex 105057-0001) têm pouca folga nos rasgos. Conferir a dimensão acabada depois da metalização.
 - As 32 vias a preencher estão em [VIPPO.csv](VIPPO.csv), por X, Y e rede. Doze delas ficam sob o pad térmico do U200. As outras 1.166 recebem só a máscara, nas duas faces.
 - As pontes de máscara mais finas estão em [Mask_webs.csv](Mask_webs.csv).
-- Nas camadas internas, os planos chegam a 0,15 mm da borda dos dez furos não metalizados, menos que os 8 mil (0,20 mm) que a PCBWay pede no processo normal de seis camadas. A correção para 0,35 mm está descrita em [Antes do pedido](PCBWay_V2_8/LEIA-ME.md#antes-do-pedido).
+- Nas camadas internas, as zonas de cobre ficam a 0,35 mm ou mais da borda dos dez furos não metalizados. O cobre mais próximo é a trilha CM5_3V3, em L4, a 0,225 mm do H6. A [PCBWay](https://www.pcbway.com/capabilities.html) pede 8 mil (0,20 mm) no processo normal de seis camadas.
+- O cobre ocupa 85,2% de L1, 96,0% de L2, 92,3% de L3, 92,7% de L4, 96,0% de L5 e 86,5% de L6. As zonas ficam a 0,41 mm da borda da placa.
 - A janela da antena do CM5, de X 32,30 a 47,30 mm e Y 38,80 a 46,80 mm, fica sem cobre nas seis camadas. O substrato permanece inteiro.
 
 ## Montagem

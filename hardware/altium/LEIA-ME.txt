@@ -23,28 +23,31 @@ folhas indica V2.1, PCB V2.8 e 26/12/2026, com a identificação
 Sete componentes têm código de compra novo, no mesmo encapsulamento:
 F100, C504, U1101, U1102, D100, D300 e Y400. O esquemático e as duas
 BOMs trazem os códigos novos. Os nomes de biblioteca ficaram como
-estavam, para não quebrar os vínculos. Na placa, o campo Comment de
-U1101, U1102 e D100 ainda guarda o código antigo. Ele não aparece na
-serigrafia.
+estavam, para não quebrar os vínculos.
 
-PLANOS DE COBRE
+ZONAS DE COBRE
 
-O PcbDoc está salvo sem o preenchimento dos planos. Ao abrir, use
-Tools > Polygon Pours > Repour All. Sem isso, as camadas de GND e a
-área de 5 V aparecem vazias, e os Gerbers saem sem elas.
+O PcbDoc está salvo com os 50 polígonos preenchidos. São 43 zonas de
+alimentação, em L1, L3, L4 e L6, e sete de GND. Se mudar algo na placa,
+use Tools > Polygon Pours > Repour All, rode o DRC e salve antes de
+exportar os Gerbers.
 
-Os Gerbers de hardware/fabricacao saíram de uma versão um pouco mais
-nova da placa, com os planos preenchidos. A única outra diferença é o
-texto de identificação da face inferior, agora só "CM5 / RP2040 /
-MZM-IQ".
+Não apague as regiões com nome Livre_... e Sob_L200. São recortes. Os
+primeiros afastam as zonas dos furos sem metalização, dos fiduciais,
+dos pares diferenciais e das redes do fotodiodo. O último tira o cobre
+de baixo do indutor L200. O Altium 26.11.1 lista no DRC as regras de
+folga com InPolygon, mas não as aplicou nesta placa. Por isso, essas
+folgas dependem dos recortes, e não das regras.
 
 VERIFICAÇÃO
 
-Os 1.338 pinos de 379 componentes coincidem com as ilhas da placa. São
-236 redes e 146 pinos sem ligação. H1 a H8 são furos mecânicos.
+DRC do Altium em 26/12/2026, às 20:50, com as zonas preenchidas: zero
+violação. Os 1.338 pinos de 379 componentes coincidem com as ilhas da
+placa. São 236 redes e 146 pinos sem ligação. H1 a H8 são furos
+mecânicos.
 
 SHA-256 de CM5_RP2040_MZM_12V.PcbDoc
-f3ec92480f523a29c5f293a478780c1257cd6ec8a84b9775cd4c37963f746f11
+0eb669e5b12e042dafcfd9733a8dd2f41ebc7f7fd950384ac529def523545026
 
 Projeto-base, branch V2.0
 https://github.com/CarloRenan/Projeto3-CM5-RP2040-MZM/tree/V2.0/hardware/altium

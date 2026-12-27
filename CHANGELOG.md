@@ -2,12 +2,14 @@
 
 ## V2.1 — 26 de dezembro de 2026
 
-Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão de projeto V2.8. O nome interno da montagem aprovada é E17.
+Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão de projeto V2.8. O nome interno da montagem aprovada é E20.
 
 ### Placa e layout
 
 - Contorno de 135 × 100 mm para **145 × 105 mm**, com a mesma espessura de 1,6 mm.
-- De quatro para **seis camadas**: L1 (sinais), L2 (GND), L3 (GND, 5 V e sinais), L4 (sinais e GND), L5 (GND) e L6 (sinais).
+- De quatro para **seis camadas**: L2 e L5 são planos de GND. L1, L3, L4 e L6 levam sinais, alimentação e GND.
+- **Zonas de cobre:** são 43 de alimentação, em L1, L3, L4 e L6, e o GND preenche as seis camadas. O cobre ocupa 85,2% do Top e 86,5% do Bottom.
+- 74 recortes afastam as zonas dos furos não metalizados, dos fiduciais, dos pares diferenciais e das redes do fotodiodo. As folgas estão em `hardware/verificacao/v2.1/Verificacao_Independente_V2_1.md`.
 - Referências de 299 para **387** e componentes montados de 274 para **353** (134 no Top e 219 no Bottom). As redes com ligação passaram de 167 para **236**.
 - **1.198 vias**, todas de 0,30/0,60 mm, das quais 746 de GND. Na V2.0 eram 908 e 450. As vias que exigem preenchimento (VIPPO) caíram de 60 para 32.
 - O CM5 e a maior parte das peças da V2.0 andaram 10 mm em X. A janela sem cobre da antena agora vai de X 32,3 a 47,3 mm e de Y 38,8 a 46,8 mm, nas seis camadas.
@@ -43,13 +45,11 @@ Acrescenta três opções de tela à placa V2.0. A V2.1 corresponde à revisão 
 | D100 e D300 | SS14-13-F | SS14-E3/61T |
 | Y400 | SIT8008AC-72-33S-7.680000 | SIT8008BC-72-33S-7.680000 |
 
-- O campo Comment do PcbDoc ainda guarda os códigos antigos de U1101, U1102 e D100. Ele não aparece na serigrafia, e a BOM e os esquemáticos trazem os novos.
-
 ### Verificação e fabricação
 
-- DRC nativo do Altium em 26/12/2026, às 11:11, com os planos preenchidos: 88 regras, 0 violações e 0 avisos.
-- Conferência independente do PcbDoc com 0 folgas abaixo da regra, 0 redes abertas e 0 divergências entre esquemático e placa.
-- Gerbers X2, furação NC Drill e pick-and-place exportados do Altium em 26/12/2026, às 11:05, e conferidos com o PcbDoc. Antes do pedido faltam três correções, descritas em `hardware/fabricacao/PCBWay_V2_8/LEIA-ME.md`.
+- DRC nativo do Altium em 26/12/2026, às 20:50, com as zonas preenchidas: 95 regras, 0 violações e 0 avisos.
+- Conferência independente do PcbDoc e dos Gerbers com 0 folgas abaixo da regra, 0 curtos, 0 redes abertas e 0 divergências entre esquemático e placa.
+- Gerbers X2, furação NC Drill e pick-and-place exportados do Altium em 26/12/2026, às 20:56, e conferidos com o PcbDoc.
 - BOM de montagem no formato da PCBWay, com os 353 componentes e as duas barras do Pico, e especificação com o empilhamento de seis camadas.
 
 ### Documentação

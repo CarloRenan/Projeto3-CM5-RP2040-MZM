@@ -17,7 +17,8 @@ A V2.1 acrescenta à V2.0 três opções de tela: SPI, DSI e HDMI. A placa tem c
 - **Telas:** a opção A usa SPI0, com toque resistivo XPT2046, em J1200. A opção B usa DSI, por cabo FFC de 22 vias, em J1201. A opção C usa HDMI, no micro-HDMI J1202, com o USB-A J1203 para o toque. O jumper JP1202 habilita B ou C, uma de cada vez.
 - **Proteção das telas:** cada opção tem uma chave TPS2553 que limita a corrente de 5 V, e as três avisam falha ao CM5 pelo GPIO21. A HDMI passa pelo TPD12S016. As linhas da tela SPI, do I²C e do USB têm diodos contra descargas eletrostáticas.
 - **I²C externo:** J1204, na ordem de pinos do Qwiic, substitui o J103 da V2.0. J1205 leva o reset e a interrupção do toque capacitivo.
-- **Camadas:** de quatro para seis. L2 e L5 são planos de GND sem trilhas, L3 leva GND, 5 V e sinais, e L4 leva sinais e GND.
+- **Camadas:** de quatro para seis. L2 e L5 são planos de GND sem trilhas. L3 e L4 levam GND, alimentação e sinais.
+- **Zonas de cobre:** a alimentação usa 43 zonas em quatro camadas, e o GND preenche também as duas faces. O cobre ocupa 85,2% da face superior e 86,5% da inferior.
 - **Vias:** 1.198, das quais 746 de GND (eram 908 e 450). As vias que exigem preenchimento caíram de 60 para 32.
 - **Capacitores:** C114 deixou de ser de polímero e, com o novo C116, forma um banco cerâmico de 5 V. C213 passou a tântalo de 4,7 µF, e C501, a 1 µF.
 - **Circuitos da V2.0:** nenhuma ligação mudou. As telas usam 41 pinos do CM5 que estavam livres.

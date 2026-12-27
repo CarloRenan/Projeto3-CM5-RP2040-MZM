@@ -1,11 +1,11 @@
 Altium Designer Pick and Place Locations
-C:\Users\Renan\Downloads\1\Pick Place\Pick Place for CM5_RP2040_MZM_12V.txt
+C:\Users\Renan\Downloads\CM5_V28_E20\CM5_V28_E20\Altium\Pick Place\Pick Place for CM5_RP2040_MZM_12V.txt
 
 ========================================================================================================================
 File Design Information:
 
 Date:       26/12/26
-Time:       11:05
+Time:       20:56
 Revision:   Not in VersionControl
 Variant:    No variations
 Units used: mil
@@ -140,7 +140,7 @@ R905       "1k / 1% / 0.25 W"                                          BottomLay
 C403       "10 uF / 50 V X7R"                                          BottomLayer C1210                  1895.596      2824.997      90       ""          
 R804       "22R / 1% / 0.25 W"                                         BottomLayer R1206                  5120.472      1047.244      0        ""          
 L200       "6.8 uH / XAL7070-682MEC"                                   TopLayer    XAL7070                4842.520      3444.475      0        ""          
-U1102      LM339BDR                                                    BottomLayer SOIC14                 4102.378      1389.991      180      ""          
+U1102      LM339BIDR                                                   BottomLayer SOIC14                 4102.378      1389.991      180      ""          
 R1112      "26.7k / 0.1%"                                              BottomLayer R-0603                 3500.106      858.268       180      ""          
 D300       SS14                                                        TopLayer    DO-214AC               3413.386      1706.693      0        ""          
 C216       "10 nF / 50 V C0G"                                          TopLayer    C0805                  5384.209      2456.311      0        ""          
@@ -207,7 +207,7 @@ C213       "4.7 uF / 25 V Ta"                                          TopLayer 
 U800       OPA197ID                                                    BottomLayer SOIC8                  4947.195      1250.381      180      ""          
 R1101      "78.7k / 0.1%"                                              BottomLayer R-0603                 4271.654      1304.582      270      ""          
 R1009      "10.0k / 0.1%"                                              BottomLayer R-0603                 3177.165      1652.820      180      ""          
-U1101      LM339BDR                                                    BottomLayer SOIC14                 3504.149      1237.914      270      ""          
+U1101      LM339BIDR                                                   BottomLayer SOIC14                 3504.149      1237.914      270      ""          
 R201       "100k / 1%"                                                 TopLayer    R-0603                 4438.976      3522.122      0        ""          
 C212       "10 uF / 50 V X7R"                                          TopLayer    C1210                  5205.709      2052.953      270      ""          
 R1003      "100k / 1%"                                                 BottomLayer R-0603                 3549.213      1571.653      180      ""          
@@ -260,7 +260,7 @@ C803       "3.3 nF / 50 V C0G 1%"                                      BottomLay
 C804       "3.3 nF / 50 V C0G 1%"                                      BottomLayer C0805                  5042.297      1397.974      0        ""          
 C903       "3.3 nF / 50 V C0G 1%"                                      BottomLayer C0805                  5108.268      570.446       0        ""          
 C904       "3.3 nF / 50 V C0G 1%"                                      BottomLayer C0805                  5152.909      851.500       0        ""          
-D100       SS14-13-F                                                   BottomLayer DO-214AC               911.417       3255.905      0        ""          
+D100       SS14-E3/61T                                                 BottomLayer DO-214AC               911.417       3255.905      0        ""          
 D1000      1N4148W-7-F                                                 BottomLayer SOD-123                4131.890      690.903       0        ""          
 D1001      1N4148W-7-F                                                 BottomLayer SOD-123                4253.930      990.158       90       ""          
 D1002      "LED 0603 vermelho"                                         TopLayer    LED0603                1992.126      1208.661      0        ""          

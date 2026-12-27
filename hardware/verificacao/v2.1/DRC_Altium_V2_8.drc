@@ -1,9 +1,27 @@
 Protel Design System Design Rule Check
-PCB File : C:\Users\Renan\Downloads\CM5_V28_E17\CM5_V28_E17\Altium\CM5_RP2040_MZM_12V.PcbDoc
+PCB File : C:\Users\Renan\Downloads\CM5_V28_E20\CM5_V28_E20\Altium\CM5_RP2040_MZM_12V.PcbDoc
 Date     : 26/12/2026
-Time     : 11:11:46
+Time     : 20:50:20
 
 Processing Rule : Clearance Constraint (Gap=0.15mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1.9mm) (Disabled)(InPolygon And (OnLayer('Top Layer') Or OnLayer('Bottom Layer'))),(IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) > 2.54))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.35mm) (InPolygon),(PadIsPlated = 'False')
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=1mm) (InPolygon And (OnLayer('Top Layer') Or OnLayer('Bottom Layer'))),(IsPad And (Name = 'FDT1' Or Name = 'FDT2' Or Name = 'FDT3' Or Name = 'FDB1' Or Name = 'FDB2' Or Name = 'FDB3'))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.5mm) (InPolygon And (OnLayer('Top Layer') Or OnLayer('Bottom Layer'))),(InDifferentialPair('USB_CM5') Or InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST') Or InDifferentialPair('MIPI0_D0') Or InDifferentialPair('MIPI0_D1') Or InDifferentialPair('MIPI0_C') Or InDifferentialPair('MIPI0_D2') Or InDifferentialPair('MIPI0_D3') Or InDifferentialPair('HDMI1_TX2') Or InDifferentialPair('HDMI1_TX1') Or InDifferentialPair('HDMI1_TX0') Or InDifferentialPair('HDMI1_CLK'))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (Disabled)(InPolygon And (OnLayer('Top Layer') Or OnLayer('Bottom Layer'))),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.5mm) (InPolygon And (OnLayer('Top Layer') Or OnLayer('Bottom Layer'))),(InNet('PD_K') Or InNet('PD_RAW') Or InNet('FB_NOM') Or InNet('FB_LOW') Or InNet('FB_HIGH'))
 Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
@@ -15,6 +33,36 @@ Rule Violations :0
 Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
 Rule Violations :0
 
+Processing Rule : Width Constraint (Min=1.5mm) (Max=3mm) (Preferred=2.5mm) (InNet('BUCK_SW'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.8mm) (Max=2.5mm) (Preferred=0.8mm) ((InNet('+5V_SYS')) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93))) Or ((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) >= 58.10) And (AsMM(Y2) >= 58.10)) Or ((InNet('+5V_SYS') And ((OnLayer('Top Layer') And (InRegionAbsolute(970.4725,2322.4409,1018.5039,2370.4724) Or InRegionAbsolute(952.6772,2306.6929,1018.5039,2354.7244) Or InRegionAbsolute(960.5512,2290.9449,1018.5039,2338.9764) Or InRegionAbsolute(960.5512,2275.1969,1018.5039,2323.2283) Or InRegionAbsolute(952.6772,2259.4488,1018.5039,2307.4803) Or InRegionAbsolute(970.4725,2243.7008,1018.5039,2291.7323) Or InRegionAbsolute(1479.9213,1018.7008,1527.9528,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(3767.3225,752.7559,3815.3539,800.7874) Or InRegionAbsolute(3470.2571,1032.7327,3518.2886,1080.7642) Or InRegionAbsolute(3898.2488,1307.8740,3946.2803,1355.9055) Or InRegionAbsolute(661.0236,2916.9291,709.0551,2964.9606) Or InRegionAbsolute(588.1890,2800.7874,636.2205,2848.8189) Or InRegionAbsolute(3699.0158,1537.0079,3747.0473,1585.0394) Or InRegionAbsolute(3351.9528,430.7087,3399.9843,478.7402) Or InRegionAbsolute(3686.4173,717.0197,3734.4488,765.0512) Or InRegionAbsolute(3530.1331,1116.4575,3578.1646,1164.4890) Or InRegionAbsolute(3980.9213,1315.9752,4028.9528,1364.0067))))))))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.2mm) ((All) And Not ((InDifferentialPair('USB_CM5')) Or (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST')) Or (InNet('+5V_SYS') Or InNet('EXT_P12') Or InNet('P12_FUSED') Or InNet('VIN_P') Or InNet('BUCK_5V') Or InNet('+11VA') Or InNet('-11VA') Or InNet('AVDD5') Or InNet('INT_N15') Or InNet('INT_P15') Or InNet('PER_3V3') Or InNet('VIN_N') Or InNet('GND') Or InNet('BUCK_SW') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V') Or InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=0.8mm) (Preferred=0.48mm) (InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=3mm) (Preferred=0.5mm) ((InNet('GND') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V')))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=2.5mm) (Preferred=0.5mm) (((InNet('+11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1566.5354,1018.7008,1614.5669,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(5077.1658,1668.8976,5125.1973,1716.9291) Or InRegionAbsolute(5094.5945,1184.6457,5142.6260,1232.6772) Or InRegionAbsolute(5092.4788,690.7256,5140.5102,738.7571) Or InRegionAbsolute(3985.2366,377.5591,4033.2681,425.5906) Or InRegionAbsolute(4982.8740,1679.0803,5030.9055,1727.1118) Or InRegionAbsolute(5020.6201,1201.3650,5068.6516,1249.3965) Or InRegionAbsolute(5018.4799,727.3642,5066.5114,775.3957))))) Or (InNet('-11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1657.5788,1097.6370,1705.6102,1145.6685))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4695.2756,1765.7480,4743.3071,1813.7795) Or InRegionAbsolute(4715.8752,1275.4850,4763.9067,1323.5165) Or InRegionAbsolute(4719.4579,797.8126,4767.4894,845.8441) Or InRegionAbsolute(3245.0788,1532.7472,3293.1102,1580.7787) Or InRegionAbsolute(4787.9921,1779.0803,4836.0236,1827.1118) Or InRegionAbsolute(4825.7382,1301.3650,4873.7697,1349.3965) Or InRegionAbsolute(4823.5980,827.3642,4871.6295,875.3957))))) Or (InNet('AVDD5') And ((OnLayer('Top Layer') And (InRegionAbsolute(4786.7126,1916.2362,4834.7441,1964.2677) Or InRegionAbsolute(1829.2937,930.1181,1877.3252,978.1496) Or InRegionAbsolute(4964.0835,1902.5346,5012.1150,1950.5661) Or InRegionAbsolute(4964.0835,1977.3378,5012.1150,2025.3693))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4170.8662,468.1102,4218.8977,516.1417) Or InRegionAbsolute(1798.8780,2932.0327,1846.9095,2980.0642) Or InRegionAbsolute(1357.5878,1769.2913,1405.6193,1817.3228) Or InRegionAbsolute(2348.9618,1524.1343,2396.9933,1572.1657) Or InRegionAbsolute(1007.4803,1956.3783,1055.5118,2004.4098) Or InRegionAbsolute(1946.4567,1389.2004,1994.4882,1437.2319) Or InRegionAbsolute(3765.3543,2503.7071,3813.3858,2551.7386) Or InRegionAbsolute(3424.8036,2330.1642,3472.8351,2378.1957) Or InRegionAbsolute(4138.3858,838.7374,4186.4173,886.7689) Or InRegionAbsolute(1871.5736,2934.3823,1919.6051,2982.4138) Or InRegionAbsolute(1376.2760,1919.4461,1424.3075,1967.4776) Or InRegionAbsolute(2409.7217,817.4567,2457.7532,865.4882) Or InRegionAbsolute(1243.9827,1841.1185,1292.0142,1889.1500) Or InRegionAbsolute(2488.4347,1338.1437,2536.4662,1386.1752) Or InRegionAbsolute(3639.3701,3076.4823,3687.4016,3137.1929) Or InRegionAbsolute(3728.7563,2279.1850,3776.7878,2327.2165))))) Or (InNet('INT_N15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4957.1732,2121.2480,5005.2047,2169.2795))))) Or (InNet('INT_P15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4811.4055,2596.3819,4859.4370,2644.4134))))) Or (InNet('PER_3V3') And ((OnLayer('Top Layer') And (InRegionAbsolute(4885.8977,2033.6181,4933.9291,2081.6496) Or InRegionAbsolute(4853.8477,1902.5346,4901.8791,1950.5661))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(2417.3039,2976.8063,2465.3354,3024.8378) Or InRegionAbsolute(3424.8032,2887.7953,3472.8347,2935.8268) Or InRegionAbsolute(2444.6083,3123.0122,2492.6398,3171.0437) Or InRegionAbsolute(2226.3650,3244.6752,2274.3965,3292.7067) Or InRegionAbsolute(2379.1536,3262.5984,2427.1851,3310.6299) Or InRegionAbsolute(3765.3543,2808.8398,3813.3858,2856.8713) Or InRegionAbsolute(1981.2992,3357.1630,2029.3307,3405.1945) Or InRegionAbsolute(2230.9197,3341.4496,2278.9512,3389.4811) Or InRegionAbsolute(2376.9685,3399.2126,2425.0000,3447.2441) Or InRegionAbsolute(3834.8788,2168.3071,3882.9102,2216.3386) Or InRegionAbsolute(3834.2520,3058.0709,3882.2835,3106.1024) Or InRegionAbsolute(2254.0087,2852.2213,2302.0402,2900.2528) Or InRegionAbsolute(3457.7756,2749.2126,3505.8071,2797.2441) Or InRegionAbsolute(2672.6437,3159.7576,2720.6752,3229.8606) Or InRegionAbsolute(2131.9319,3241.4693,2203.0697,3289.5008) Or InRegionAbsolute(3684.6457,3031.2067,3744.5669,3079.2382) Or InRegionAbsolute(3600.0000,2966.2461,3648.0315,3014.2776) Or InRegionAbsolute(3659.0551,3076.4823,3707.0866,3124.5138) Or InRegionAbsolute(3684.6457,3050.8917,3732.6772,3098.9232) Or InRegionAbsolute(2304.0858,3084.5941,2352.1173,3132.6256) Or InRegionAbsolute(2304.0858,3131.8382,2352.1173,3179.8697))))) Or (InNet('VIN_N') And ((OnLayer('Top Layer') And (InRegionAbsolute(4640.7599,2722.4409,4688.7914,2770.4724)))))))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.18mm) (Max=2.5mm) (Preferred=0.55mm) ((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=2mm) (Max=2.5mm) (Preferred=2mm) (((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) >= 58.10) And (AsMM(Y2) >= 58.10)) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=0.315mm) (Preferred=0.22mm) (InDifferentialPair('USB_CM5'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.22mm) (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST'))
+Rule Violations :0
+
 Processing Rule : Width Constraint (Min=0.5mm) (Max=2.5mm) (Preferred=0.5mm) (((InNet('+11VA') Or InNet('-11VA') Or InNet('AVDD5') Or InNet('INT_N15') Or InNet('INT_P15') Or InNet('PER_3V3') Or InNet('VIN_N')) And Not ((InNet('+11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1566.5354,1018.7008,1614.5669,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(5077.1658,1668.8976,5125.1973,1716.9291) Or InRegionAbsolute(5094.5945,1184.6457,5142.6260,1232.6772) Or InRegionAbsolute(5092.4788,690.7256,5140.5102,738.7571) Or InRegionAbsolute(3985.2366,377.5591,4033.2681,425.5906) Or InRegionAbsolute(4982.8740,1679.0803,5030.9055,1727.1118) Or InRegionAbsolute(5020.6201,1201.3650,5068.6516,1249.3965) Or InRegionAbsolute(5018.4799,727.3642,5066.5114,775.3957))))) Or (InNet('-11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1657.5788,1097.6370,1705.6102,1145.6685))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4695.2756,1765.7480,4743.3071,1813.7795) Or InRegionAbsolute(4715.8752,1275.4850,4763.9067,1323.5165) Or InRegionAbsolute(4719.4579,797.8126,4767.4894,845.8441) Or InRegionAbsolute(3245.0788,1532.7472,3293.1102,1580.7787) Or InRegionAbsolute(4787.9921,1779.0803,4836.0236,1827.1118) Or InRegionAbsolute(4825.7382,1301.3650,4873.7697,1349.3965) Or InRegionAbsolute(4823.5980,827.3642,4871.6295,875.3957))))) Or (InNet('AVDD5') And ((OnLayer('Top Layer') And (InRegionAbsolute(4786.7126,1916.2362,4834.7441,1964.2677) Or InRegionAbsolute(1829.2937,930.1181,1877.3252,978.1496) Or InRegionAbsolute(4964.0835,1902.5346,5012.1150,1950.5661) Or InRegionAbsolute(4964.0835,1977.3378,5012.1150,2025.3693))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4170.8662,468.1102,4218.8977,516.1417) Or InRegionAbsolute(1798.8780,2932.0327,1846.9095,2980.0642) Or InRegionAbsolute(1357.5878,1769.2913,1405.6193,1817.3228) Or InRegionAbsolute(2348.9618,1524.1343,2396.9933,1572.1657) Or InRegionAbsolute(1007.4803,1956.3783,1055.5118,2004.4098) Or InRegionAbsolute(1946.4567,1389.2004,1994.4882,1437.2319) Or InRegionAbsolute(3765.3543,2503.7071,3813.3858,2551.7386) Or InRegionAbsolute(3424.8036,2330.1642,3472.8351,2378.1957) Or InRegionAbsolute(4138.3858,838.7374,4186.4173,886.7689) Or InRegionAbsolute(1871.5736,2934.3823,1919.6051,2982.4138) Or InRegionAbsolute(1376.2760,1919.4461,1424.3075,1967.4776) Or InRegionAbsolute(2409.7217,817.4567,2457.7532,865.4882) Or InRegionAbsolute(1243.9827,1841.1185,1292.0142,1889.1500) Or InRegionAbsolute(2488.4347,1338.1437,2536.4662,1386.1752) Or InRegionAbsolute(3639.3701,3076.4823,3687.4016,3137.1929) Or InRegionAbsolute(3728.7563,2279.1850,3776.7878,2327.2165))))) Or (InNet('INT_N15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4957.1732,2121.2480,5005.2047,2169.2795))))) Or (InNet('INT_P15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4811.4055,2596.3819,4859.4370,2644.4134))))) Or (InNet('PER_3V3') And ((OnLayer('Top Layer') And (InRegionAbsolute(4885.8977,2033.6181,4933.9291,2081.6496) Or InRegionAbsolute(4853.8477,1902.5346,4901.8791,1950.5661))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(2417.3039,2976.8063,2465.3354,3024.8378) Or InRegionAbsolute(3424.8032,2887.7953,3472.8347,2935.8268) Or InRegionAbsolute(2444.6083,3123.0122,2492.6398,3171.0437) Or InRegionAbsolute(2226.3650,3244.6752,2274.3965,3292.7067) Or InRegionAbsolute(2379.1536,3262.5984,2427.1851,3310.6299) Or InRegionAbsolute(3765.3543,2808.8398,3813.3858,2856.8713) Or InRegionAbsolute(1981.2992,3357.1630,2029.3307,3405.1945) Or InRegionAbsolute(2230.9197,3341.4496,2278.9512,3389.4811) Or InRegionAbsolute(2376.9685,3399.2126,2425.0000,3447.2441) Or InRegionAbsolute(3834.8788,2168.3071,3882.9102,2216.3386) Or InRegionAbsolute(3834.2520,3058.0709,3882.2835,3106.1024) Or InRegionAbsolute(2254.0087,2852.2213,2302.0402,2900.2528) Or InRegionAbsolute(3457.7756,2749.2126,3505.8071,2797.2441) Or InRegionAbsolute(2672.6437,3159.7576,2720.6752,3229.8606) Or InRegionAbsolute(2131.9319,3241.4693,2203.0697,3289.5008) Or InRegionAbsolute(3684.6457,3031.2067,3744.5669,3079.2382) Or InRegionAbsolute(3600.0000,2966.2461,3648.0315,3014.2776) Or InRegionAbsolute(3659.0551,3076.4823,3707.0866,3124.5138) Or InRegionAbsolute(3684.6457,3050.8917,3732.6772,3098.9232) Or InRegionAbsolute(2304.0858,3084.5941,2352.1173,3132.6256) Or InRegionAbsolute(2304.0858,3131.8382,2352.1173,3179.8697))))) Or (InNet('VIN_N') And ((OnLayer('Top Layer') And (InRegionAbsolute(4640.7599,2722.4409,4688.7914,2770.4724))))))) Or ((InNet('+5V_SYS') And ((OnLayer('Top Layer') And (InRegionAbsolute(970.4725,2322.4409,1018.5039,2370.4724) Or InRegionAbsolute(952.6772,2306.6929,1018.5039,2354.7244) Or InRegionAbsolute(960.5512,2290.9449,1018.5039,2338.9764) Or InRegionAbsolute(960.5512,2275.1969,1018.5039,2323.2283) Or InRegionAbsolute(952.6772,2259.4488,1018.5039,2307.4803) Or InRegionAbsolute(970.4725,2243.7008,1018.5039,2291.7323) Or InRegionAbsolute(1479.9213,1018.7008,1527.9528,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(3767.3225,752.7559,3815.3539,800.7874) Or InRegionAbsolute(3470.2571,1032.7327,3518.2886,1080.7642) Or InRegionAbsolute(3898.2488,1307.8740,3946.2803,1355.9055) Or InRegionAbsolute(661.0236,2916.9291,709.0551,2964.9606) Or InRegionAbsolute(588.1890,2800.7874,636.2205,2848.8189) Or InRegionAbsolute(3699.0158,1537.0079,3747.0473,1585.0394) Or InRegionAbsolute(3351.9528,430.7087,3399.9843,478.7402) Or InRegionAbsolute(3686.4173,717.0197,3734.4488,765.0512) Or InRegionAbsolute(3530.1331,1116.4575,3578.1646,1164.4890) Or InRegionAbsolute(3980.9213,1315.9752,4028.9528,1364.0067)))))) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93))) Or ((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) >= 58.10) And (AsMM(Y2) >= 58.10))))
 Rule Violations :0
 
@@ -24,37 +72,7 @@ Rule Violations :0
 Processing Rule : Width Constraint (Min=1.2mm) (Max=2mm) (Preferred=1.5mm) ((InNet('VIN_P') And (InRegionAbsolute(4343.8977,3457.1614,4473.8189,3587.0827) Or InRegionAbsolute(4292.0225,3206.5287,4421.9437,3336.4500))) Or (InNet('BUCK_5V') And (InRegionAbsolute(4703.4890,3198.4169,4833.4102,3328.3382) Or InRegionAbsolute(4417.2165,3036.4327,4547.1378,3166.3539))))
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=2mm) (Max=2.5mm) (Preferred=2mm) (((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) >= 58.10) And (AsMM(Y2) >= 58.10)) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))))
-Rule Violations :0
-
 Processing Rule : Width Constraint (Min=1.5mm) (Max=2mm) (Preferred=1.6mm) ((InNet('EXT_P12') Or InNet('P12_FUSED')))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=0.8mm) (Preferred=0.48mm) (InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.2mm) ((All) And Not ((InDifferentialPair('USB_CM5')) Or (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST')) Or (InNet('+5V_SYS') Or InNet('EXT_P12') Or InNet('P12_FUSED') Or InNet('VIN_P') Or InNet('BUCK_5V') Or InNet('+11VA') Or InNet('-11VA') Or InNet('AVDD5') Or InNet('INT_N15') Or InNet('INT_P15') Or InNet('PER_3V3') Or InNet('VIN_N') Or InNet('GND') Or InNet('BUCK_SW') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V') Or InNet('CM5_3V3') Or InNet('DISP_3V3') Or InNet('A_VCC') Or InNet('A_5V_LIM') Or InNet('DSI_5V') Or InNet('LCD_LED') Or InNet('BL_OUT') Or InNet('HDMI_5V') Or InNet('USB_HOST_5V'))))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=3mm) (Preferred=0.5mm) ((InNet('GND') Or InNet('REG_A5') Or InNet('REG_P11') Or InNet('REG_N11') Or InNet('VIN_A_FILT') Or InNet('VIN_DC') Or InNet('COIL_RETURN') Or InNet('COIL_5V') Or InNet('PICO_VSYS') Or InNet('FAN_5V')))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=2.5mm) (Preferred=0.5mm) (((InNet('+11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1566.5354,1018.7008,1614.5669,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(5077.1658,1668.8976,5125.1973,1716.9291) Or InRegionAbsolute(5094.5945,1184.6457,5142.6260,1232.6772) Or InRegionAbsolute(5092.4788,690.7256,5140.5102,738.7571) Or InRegionAbsolute(3985.2366,377.5591,4033.2681,425.5906) Or InRegionAbsolute(4982.8740,1679.0803,5030.9055,1727.1118) Or InRegionAbsolute(5020.6201,1201.3650,5068.6516,1249.3965) Or InRegionAbsolute(5018.4799,727.3642,5066.5114,775.3957))))) Or (InNet('-11VA') And ((OnLayer('Top Layer') And (InRegionAbsolute(1657.5788,1097.6370,1705.6102,1145.6685))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4695.2756,1765.7480,4743.3071,1813.7795) Or InRegionAbsolute(4715.8752,1275.4850,4763.9067,1323.5165) Or InRegionAbsolute(4719.4579,797.8126,4767.4894,845.8441) Or InRegionAbsolute(3245.0788,1532.7472,3293.1102,1580.7787) Or InRegionAbsolute(4787.9921,1779.0803,4836.0236,1827.1118) Or InRegionAbsolute(4825.7382,1301.3650,4873.7697,1349.3965) Or InRegionAbsolute(4823.5980,827.3642,4871.6295,875.3957))))) Or (InNet('AVDD5') And ((OnLayer('Top Layer') And (InRegionAbsolute(4786.7126,1916.2362,4834.7441,1964.2677) Or InRegionAbsolute(1829.2937,930.1181,1877.3252,978.1496) Or InRegionAbsolute(4964.0835,1902.5346,5012.1150,1950.5661) Or InRegionAbsolute(4964.0835,1977.3378,5012.1150,2025.3693))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(4170.8662,468.1102,4218.8977,516.1417) Or InRegionAbsolute(1798.8780,2932.0327,1846.9095,2980.0642) Or InRegionAbsolute(1357.5878,1769.2913,1405.6193,1817.3228) Or InRegionAbsolute(2348.9618,1524.1343,2396.9933,1572.1657) Or InRegionAbsolute(1007.4803,1956.3783,1055.5118,2004.4098) Or InRegionAbsolute(1946.4567,1389.2004,1994.4882,1437.2319) Or InRegionAbsolute(3765.3543,2503.7071,3813.3858,2551.7386) Or InRegionAbsolute(3424.8036,2330.1642,3472.8351,2378.1957) Or InRegionAbsolute(4138.3858,838.7374,4186.4173,886.7689) Or InRegionAbsolute(1871.5736,2934.3823,1919.6051,2982.4138) Or InRegionAbsolute(1376.2760,1919.4461,1424.3075,1967.4776) Or InRegionAbsolute(2409.7217,817.4567,2457.7532,865.4882) Or InRegionAbsolute(1243.9827,1841.1185,1292.0142,1889.1500) Or InRegionAbsolute(2488.4347,1338.1437,2536.4662,1386.1752) Or InRegionAbsolute(3639.3701,3076.4823,3687.4016,3137.1929) Or InRegionAbsolute(3728.7563,2279.1850,3776.7878,2327.2165))))) Or (InNet('INT_N15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4957.1732,2121.2480,5005.2047,2169.2795))))) Or (InNet('INT_P15') And ((OnLayer('Top Layer') And (InRegionAbsolute(4811.4055,2596.3819,4859.4370,2644.4134))))) Or (InNet('PER_3V3') And ((OnLayer('Top Layer') And (InRegionAbsolute(4885.8977,2033.6181,4933.9291,2081.6496) Or InRegionAbsolute(4853.8477,1902.5346,4901.8791,1950.5661))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(2417.3039,2976.8063,2465.3354,3024.8378) Or InRegionAbsolute(3424.8032,2887.7953,3472.8347,2935.8268) Or InRegionAbsolute(2444.6083,3123.0122,2492.6398,3171.0437) Or InRegionAbsolute(2226.3650,3244.6752,2274.3965,3292.7067) Or InRegionAbsolute(2379.1536,3262.5984,2427.1851,3310.6299) Or InRegionAbsolute(3765.3543,2808.8398,3813.3858,2856.8713) Or InRegionAbsolute(1981.2992,3357.1630,2029.3307,3405.1945) Or InRegionAbsolute(2230.9197,3341.4496,2278.9512,3389.4811) Or InRegionAbsolute(2376.9685,3399.2126,2425.0000,3447.2441) Or InRegionAbsolute(3834.8788,2168.3071,3882.9102,2216.3386) Or InRegionAbsolute(3834.2520,3058.0709,3882.2835,3106.1024) Or InRegionAbsolute(2254.0087,2852.2213,2302.0402,2900.2528) Or InRegionAbsolute(3457.7756,2749.2126,3505.8071,2797.2441) Or InRegionAbsolute(2672.6437,3159.7576,2720.6752,3229.8606) Or InRegionAbsolute(2131.9319,3241.4693,2203.0697,3289.5008) Or InRegionAbsolute(3684.6457,3031.2067,3744.5669,3079.2382) Or InRegionAbsolute(3600.0000,2966.2461,3648.0315,3014.2776) Or InRegionAbsolute(3659.0551,3076.4823,3707.0866,3124.5138) Or InRegionAbsolute(3684.6457,3050.8917,3732.6772,3098.9232) Or InRegionAbsolute(2304.0858,3084.5941,2352.1173,3132.6256) Or InRegionAbsolute(2304.0858,3131.8382,2352.1173,3179.8697))))) Or (InNet('VIN_N') And ((OnLayer('Top Layer') And (InRegionAbsolute(4640.7599,2722.4409,4688.7914,2770.4724)))))))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.8mm) (Max=2.5mm) (Preferred=0.8mm) ((InNet('+5V_SYS')) And Not (((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93))) Or ((InNet('+5V_SYS') And OnLayer('GND L3') And (InRegionAbsolute(4077.5197,2966.2992,4419.5276,3878.1890) Or InRegionAbsolute(4021.4173,3798.9764,4156.7323,3910.6693) Or InRegionAbsolute(3247.7953,3831.4567,4100.6299,3910.6693) Or InRegionAbsolute(3082.4410,3571.6142,3327.0079,3910.6693) Or InRegionAbsolute(3035.1969,3524.3701,3161.6536,3650.8268) Or InRegionAbsolute(2359.0158,3459.4094,3114.4095,3603.5827) Or InRegionAbsolute(1886.5748,3444.6457,2438.2284,3538.6220) Or InRegionAbsolute(844.2992,3110.9843,1965.7874,3523.8583) Or InRegionAbsolute(844.2992,2265.5118,977.0079,3190.1969))) And (AsMM(Y1) >= 58.10) And (AsMM(Y2) >= 58.10)) Or ((InNet('+5V_SYS') And ((OnLayer('Top Layer') And (InRegionAbsolute(970.4725,2322.4409,1018.5039,2370.4724) Or InRegionAbsolute(952.6772,2306.6929,1018.5039,2354.7244) Or InRegionAbsolute(960.5512,2290.9449,1018.5039,2338.9764) Or InRegionAbsolute(960.5512,2275.1969,1018.5039,2323.2283) Or InRegionAbsolute(952.6772,2259.4488,1018.5039,2307.4803) Or InRegionAbsolute(970.4725,2243.7008,1018.5039,2291.7323) Or InRegionAbsolute(1479.9213,1018.7008,1527.9528,1066.7323))) Or (OnLayer('Bottom Layer') And (InRegionAbsolute(3767.3225,752.7559,3815.3539,800.7874) Or InRegionAbsolute(3470.2571,1032.7327,3518.2886,1080.7642) Or InRegionAbsolute(3898.2488,1307.8740,3946.2803,1355.9055) Or InRegionAbsolute(661.0236,2916.9291,709.0551,2964.9606) Or InRegionAbsolute(588.1890,2800.7874,636.2205,2848.8189) Or InRegionAbsolute(3699.0158,1537.0079,3747.0473,1585.0394) Or InRegionAbsolute(3351.9528,430.7087,3399.9843,478.7402) Or InRegionAbsolute(3686.4173,717.0197,3734.4488,765.0512) Or InRegionAbsolute(3530.1331,1116.4575,3578.1646,1164.4890) Or InRegionAbsolute(3980.9213,1315.9752,4028.9528,1364.0067))))))))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.18mm) (Max=2.5mm) (Preferred=0.55mm) ((InNet('+5V_SYS') And (InRegionAbsolute(1720.4725,3141.7323,2098.4252,3491.3386) Or InRegionAbsolute(2673.2284,2736.2205,3169.2914,3606.2992))) And (Not OnLayer('GND L3') Or (InRegionAbsolute(1748.0308,3165.35,1889.7608,3476.38) Or InRegionAbsolute(1763.77,3196.84,1956.70,3206.70)) Or InRegionAbsolute(2917.3208,3444.88,2980.3108,3566.93)))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=0.25mm) (Preferred=0.22mm) (InDifferentialPair('USB_EXT') Or InDifferentialPair('USB_HOST'))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=0.15mm) (Max=0.315mm) (Preferred=0.22mm) (InDifferentialPair('USB_CM5'))
-Rule Violations :0
-
-Processing Rule : Width Constraint (Min=1.5mm) (Max=3mm) (Preferred=2.5mm) (InNet('BUCK_SW'))
 Rule Violations :0
 
 Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
@@ -72,13 +90,13 @@ Rule Violations :0
 Processing Rule : Routing Via (MinHoleWidth=0.3mm) (MaxHoleWidth=0.3mm) (PreferredHoleWidth=0.3mm) (MinWidth=0.6mm) (MaxWidth=0.6mm) (PreferedWidth=0.6mm) (All)
 Rule Violations :0
 
+Processing Rule : Fanout Control Rule ( (IsSOIC) )
+Rule Violations :0
+
 Processing Rule : Fanout Control Rule ( (All) )
 Rule Violations :0
 
 Processing Rule : Fanout Control Rule ( ((CompPinCount < 5)) )
-Rule Violations :0
-
-Processing Rule : Fanout Control Rule ( (IsSOIC) )
 Rule Violations :0
 
 Processing Rule : Fanout Control Rule ( (IsLCC) )
@@ -96,10 +114,10 @@ Rule Violations :0
 Processing Rule : Solder Mask Expansion (Expansion =0.102mm) (All)
 Rule Violations :0
 
-Processing Rule : Solder Mask Expansion (Expansion =-1mm) (IsVia)
+Processing Rule : Solder Mask Expansion (Expansion =0.102mm) (Not IsVia)
 Rule Violations :0
 
-Processing Rule : Solder Mask Expansion (Expansion =0.102mm) (Not IsVia)
+Processing Rule : Solder Mask Expansion (Expansion =-1mm) (IsVia)
 Rule Violations :0
 
 Processing Rule : Paste Mask Expansion (Expansion =0mm) (All)
@@ -111,10 +129,13 @@ Rule Violations :0
 Processing Rule : Power Plane Clearance (Clearance =0.508mm) (All)
 Rule Violations :0
 
-Processing Rule : Polygon Connect Rule(Relief Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) ((IsPad) And Not ((IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))))),(All)
+Processing Rule : Polygon Connect Rule(Direct Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) (IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))),(All)
 Rule Violations :0
 
-Processing Rule : Polygon Connect Rule(Direct Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) (IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))),(All)
+Processing Rule : Polygon Connect Rule(Direct Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) (IsPad And (InComponent('U200') Or Not (InNet('GND')))),(All)
+Rule Violations :0
+
+Processing Rule : Polygon Connect Rule(Relief Connect )(Conductor Width=0.25mm) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=0.254mm) ((IsPad) And Not ((IsVia Or (IsPad And InNet('BUCK_SW')) Or (IsPad And InComponent('J301') And InNet('GND')) Or (IsPad And InComponent('J1200') And InNet('GND')) Or (IsPad And (InComponent('J1203') Or InComponent('J1206') Or (InComponent('U300') And (Name = '13' Or Name = '18'))) And InNet('GND'))))),(All)
 Rule Violations :0
 
 Processing Rule : Fabrication Testpoint Style (Under Component=Yes) (All)
@@ -129,10 +150,10 @@ Rule Violations :0
 Processing Rule : Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)
 Rule Violations :0
 
-Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (Not (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) > 2.54)))
+Processing Rule : Hole Size Constraint (Min=2.699mm) (Max=3.201mm) (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) > 2.54))
 Rule Violations :0
 
-Processing Rule : Hole Size Constraint (Min=2.699mm) (Max=3.201mm) (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) > 2.54))
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (Not (IsPad And (PadIsPlated = 'False') And (AsMM(HoleSize) > 2.54)))
 Rule Violations :0
 
 Processing Rule : Pads and Vias to follow the Drill pairs settings
@@ -142,6 +163,12 @@ Processing Rule : Hole To Hole Clearance (Gap=0.3mm) (All),(All)
 Rule Violations :0
 
 Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('R203')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('U200') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800'))))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C202') Or InComponent('C203')),(InComponent('C204'))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')),(All)
 Rule Violations :0
 
 Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('J800')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('R903') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301'))))
@@ -162,43 +189,37 @@ Rule Violations :0
 Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (InComponent('F201')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('U211') Or InComponent('C203') Or InComponent('C215') Or InComponent('C509'))))
 Rule Violations :0
 
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C509')),(InComponent('SH500'))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('F201')),(InComponent('U211'))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1002'))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C215')),(InComponent('C216'))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C202') Or InComponent('C203')),(InComponent('C204'))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')),(All)
-Rule Violations :0
-
 Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C215')),(InComponent('C222'))
 Rule Violations :0
 
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C201') Or InComponent('C202')) And Not ((InComponent('C201')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C204'))))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or InComponent('C201')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C202'))))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) ((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203'))))
-Rule Violations :0
-
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1118'))
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('R203')),(InComponent('U200'))
 Rule Violations :0
 
 Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J800')),(InComponent('R903'))
 Rule Violations :0
 
-Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('R203')),(InComponent('U200'))
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1118'))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) ((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C201') Or InComponent('C202')) Or (InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or (InComponent('C203') Or InComponent('C215') Or InComponent('C509') Or InComponent('F201') Or InComponent('J301') Or InComponent('J800') Or InComponent('R203'))))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C1200') Or InComponent('C1201') Or InComponent('C1202') Or InComponent('C1203') Or InComponent('C1204') Or InComponent('C1205') Or InComponent('C1206') Or InComponent('C1207') Or InComponent('C1208') Or InComponent('C1209') Or InComponent('C1210') Or InComponent('C1211') Or InComponent('C1212') Or InComponent('C1213') Or InComponent('C1214') Or InComponent('C1215') Or InComponent('C1216') Or InComponent('D1200') Or InComponent('D1202') Or InComponent('D1203') Or InComponent('D1204') Or InComponent('D1205') Or InComponent('D1206') Or InComponent('D1207') Or InComponent('D1208') Or InComponent('D1209') Or InComponent('D1210') Or InComponent('D1211') Or InComponent('D1212') Or InComponent('D1213') Or InComponent('D1214') Or InComponent('D1215') Or InComponent('D1216') Or InComponent('D1236') Or InComponent('D1240') Or InComponent('D1241') Or InComponent('D1242') Or InComponent('J1200') Or InComponent('J1201') Or InComponent('J1202') Or InComponent('J1203') Or InComponent('J1204') Or InComponent('J1205') Or InComponent('J1206') Or InComponent('JP1200') Or InComponent('JP1201') Or InComponent('JP1202') Or InComponent('Q1200') Or InComponent('Q1201') Or InComponent('R1200') Or InComponent('R1201') Or InComponent('R1202') Or InComponent('R1203') Or InComponent('R1204') Or InComponent('R1205') Or InComponent('R1206') Or InComponent('R1207') Or InComponent('R1208') Or InComponent('R1209') Or InComponent('R1210') Or InComponent('R1211') Or InComponent('R1212') Or InComponent('R1213') Or InComponent('R1214') Or InComponent('R1215') Or InComponent('R1216') Or InComponent('R1217') Or InComponent('R1218') Or InComponent('R1219') Or InComponent('R1220') Or InComponent('R1221') Or InComponent('U1200') Or InComponent('U1201') Or InComponent('U1202') Or InComponent('U1203') Or InComponent('U1204') Or InComponent('U1205')) Or InComponent('C201')),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C202'))))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) ((InComponent('C201') Or InComponent('C202')) And Not ((InComponent('C201')))),((All) And Not (((InComponent('J100') OR InComponent('J101') OR InComponent('J102') OR InComponent('U400') OR InComponent('U600')) Or InComponent('U303') Or InComponent('U304') Or InComponent('U305') Or InComponent('U306') Or InComponent('U1002')) Or (InComponent('C204'))))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('J301')),(InComponent('R1002'))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C509')),(InComponent('SH500'))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('C215')),(InComponent('C216'))
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.1mm) (InComponent('F201')),(InComponent('U211'))
 Rule Violations :0
 
 Processing Rule : Silk To Solder Mask (Clearance=0.152mm) (All),(All)
@@ -213,34 +234,37 @@ Rule Violations :0
 Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
 Rule Violations :0
 
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_CLK'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX0'))
-Rule Violations :0
-
 Processing Rule : Matched Lengths(Tolerance=25mm) (InDifferentialPair('HDMI1_TX2') Or InDifferentialPair('HDMI1_TX1') Or InDifferentialPair('HDMI1_TX0') Or InDifferentialPair('HDMI1_CLK'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_HOST'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX1'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_CM5'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D1'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D0'))
 Rule Violations :0
 
 Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_EXT'))
 Rule Violations :0
 
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_CM5'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D2'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D1'))
+Rule Violations :0
+
 Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_C'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D0'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D3'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX0'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_CLK'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('USB_HOST'))
 Rule Violations :0
 
 Processing Rule : Matched Lengths(Tolerance=25mm) (InDifferentialPair('MIPI0_D0') Or InDifferentialPair('MIPI0_D1') Or InDifferentialPair('MIPI0_C') Or InDifferentialPair('MIPI0_D2') Or InDifferentialPair('MIPI0_D3'))
@@ -249,10 +273,7 @@ Rule Violations :0
 Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX2'))
 Rule Violations :0
 
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D2'))
-Rule Violations :0
-
-Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('MIPI0_D3'))
+Processing Rule : Matched Lengths(Tolerance=0.15mm) (InDifferentialPair('HDMI1_TX1'))
 Rule Violations :0
 
 Processing Rule : Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.254mm ) (Not (InComponent('J100') Or InComponent('J101'))),(All) 
@@ -270,4 +291,4 @@ Rule Violations :0
 
 Violations Detected : 0
 Waived Violations : 0
-Time Elapsed        : 00:04:02
+Time Elapsed        : 00:03:34

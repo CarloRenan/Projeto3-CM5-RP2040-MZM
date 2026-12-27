@@ -1,0 +1,75 @@
+﻿Recorte;Camada;Em_volta_de;Folga_pedida_mm;Folga_medida_mm
+Livre_H1_L2;L2;furo H1, Ø 3,20 mm;0,35;0,357
+Livre_H2_L2;L2;furo H2, Ø 3,20 mm;0,35;0,357
+Livre_H3_L2;L2;furo H3, Ø 3,20 mm;0,35;0,357
+Livre_H4_L2;L2;furo H4, Ø 3,20 mm;0,35;0,357
+Livre_H5_L2;L2;furo H5, Ø 2,70 mm;0,35;0,356
+Livre_H6_L2;L2;furo H6, Ø 2,70 mm;0,35;0,356
+Livre_H7_L2;L2;furo H7, Ø 2,70 mm;0,35;0,356
+Livre_H8_L2;L2;furo H8, Ø 2,70 mm;0,35;0,356
+Livre_J102_ESQ_L2;L2;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_L2;L2;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_H1_L3;L3;furo H1, Ø 3,20 mm;0,35;0,357
+Livre_H2_L3;L3;furo H2, Ø 3,20 mm;0,35;0,357
+Livre_H3_L3;L3;furo H3, Ø 3,20 mm;0,35;0,357
+Livre_H4_L3;L3;furo H4, Ø 3,20 mm;0,35;0,357
+Livre_H5_L3;L3;furo H5, Ø 2,70 mm;0,35;0,356
+Livre_H6_L3;L3;furo H6, Ø 2,70 mm;0,35;0,356
+Livre_H7_L3;L3;furo H7, Ø 2,70 mm;0,35;0,356
+Livre_H8_L3;L3;furo H8, Ø 2,70 mm;0,35;0,356
+Livre_J102_ESQ_L3;L3;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_L3;L3;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_H1_TOP;L1 Top;furo H1, Ø 3,20 mm;1,90;1,906
+Livre_H2_TOP;L1 Top;furo H2, Ø 3,20 mm;1,90;1,906
+Livre_H3_TOP;L1 Top;furo H3, Ø 3,20 mm;1,90;1,906
+Livre_H4_TOP;L1 Top;furo H4, Ø 3,20 mm;1,90;1,906
+Livre_J102_ESQ_TOP;L1 Top;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_TOP;L1 Top;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_FDT1;L1 Top;fiducial FDT1;1,00;1,006
+Livre_FDT2;L1 Top;fiducial FDT2;1,00;1,006
+Livre_FDT3;L1 Top;fiducial FDT3;1,00;1,006
+Livre_pares_TOP_1;L1 Top;pares diferenciais;0,50;0,512
+Livre_pares_TOP_2;L1 Top;pares diferenciais;0,50;0,510
+Livre_pares_TOP_3;L1 Top;pares diferenciais;0,50;0,511
+Livre_pares_TOP_4;L1 Top;pares diferenciais;0,50;0,513
+Livre_fotodiodo_TOP_1;L1 Top;redes do fotodiodo;0,50;0,517
+Livre_fotodiodo_TOP_2;L1 Top;redes do fotodiodo;0,50;0,517
+Livre_fotodiodo_TOP_3;L1 Top;redes do fotodiodo;0,50;0,516
+Livre_fotodiodo_TOP_4;L1 Top;redes do fotodiodo;0,50;0,517
+Livre_fotodiodo_TOP_5;L1 Top;redes do fotodiodo;0,50;0,698
+Livre_fotodiodo_TOP_6;L1 Top;redes do fotodiodo;0,50;0,511
+Livre_fotodiodo_TOP_7;L1 Top;redes do fotodiodo;0,50;0,517
+Livre_fotodiodo_TOP_8;L1 Top;redes do fotodiodo;0,50;0,512
+Livre_H1_BOTTOM;L6 Bottom;furo H1, Ø 3,20 mm;1,90;1,906
+Livre_H2_BOTTOM;L6 Bottom;furo H2, Ø 3,20 mm;1,90;1,906
+Livre_H3_BOTTOM;L6 Bottom;furo H3, Ø 3,20 mm;1,90;1,906
+Livre_H4_BOTTOM;L6 Bottom;furo H4, Ø 3,20 mm;1,90;1,906
+Livre_J102_ESQ_BOTTOM;L6 Bottom;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_BOTTOM;L6 Bottom;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_FDB1;L6 Bottom;fiducial FDB1;1,00;1,006
+Livre_FDB2;L6 Bottom;fiducial FDB2;1,00;1,006
+Livre_FDB3;L6 Bottom;fiducial FDB3;1,00;1,006
+Livre_pares_BOTTOM_1;L6 Bottom;pares diferenciais;0,50;0,509
+Livre_pares_BOTTOM_2;L6 Bottom;pares diferenciais;0,50;0,513
+Livre_fotodiodo_BOTTOM_1;L6 Bottom;redes do fotodiodo;0,50;0,507
+Livre_fotodiodo_BOTTOM_2;L6 Bottom;redes do fotodiodo;0,50;0,512
+Livre_H1_L4;L4;furo H1, Ø 3,20 mm;0,35;0,357
+Livre_H2_L4;L4;furo H2, Ø 3,20 mm;0,35;0,357
+Livre_H3_L4;L4;furo H3, Ø 3,20 mm;0,35;0,357
+Livre_H4_L4;L4;furo H4, Ø 3,20 mm;0,35;0,357
+Livre_H5_L4;L4;furo H5, Ø 2,70 mm;0,35;0,356
+Livre_H6_L4;L4;furo H6, Ø 2,70 mm;0,35;0,356
+Livre_H7_L4;L4;furo H7, Ø 2,70 mm;0,35;0,356
+Livre_H8_L4;L4;furo H8, Ø 2,70 mm;0,35;0,356
+Livre_J102_ESQ_L4;L4;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_L4;L4;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_H1_L5;L5;furo H1, Ø 3,20 mm;0,35;0,357
+Livre_H2_L5;L5;furo H2, Ø 3,20 mm;0,35;0,357
+Livre_H3_L5;L5;furo H3, Ø 3,20 mm;0,35;0,357
+Livre_H4_L5;L5;furo H4, Ø 3,20 mm;0,35;0,357
+Livre_H5_L5;L5;furo H5, Ø 2,70 mm;0,35;0,356
+Livre_H6_L5;L5;furo H6, Ø 2,70 mm;0,35;0,356
+Livre_H7_L5;L5;furo H7, Ø 2,70 mm;0,35;0,356
+Livre_H8_L5;L5;furo H8, Ø 2,70 mm;0,35;0,356
+Livre_J102_ESQ_L5;L5;furo J102, Ø 0,65 mm;0,35;0,355
+Livre_J102_DIR_L5;L5;furo J102, Ø 0,65 mm;0,35;0,355

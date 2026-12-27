@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-NCDrill File Report For: CM5_RP2040_MZM_12V.PcbDoc   26/12/2026  11:05:35
+NCDrill File Report For: CM5_RP2040_MZM_12V.PcbDoc   26/12/2026  20:56:36
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Layer Pair : Top Layer to Bottom Layer
@@ -11,20 +11,20 @@ EIA File   : CM5_RP2040_MZM_12V.DRL
 Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel             Hole Length           Drill Type  Via Type
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 T1      0.3mm (12mil)                                             Round             1198      PTH        4042.45mm (159.15inch)  -                       Regular
-T2      0.6mm (24mil)                                             Slot              2         PTH        18.92mm (0.74inch)      1.4mm (55mil)           Regular
-T3      0.6mm (24mil)                                             Slot              2         PTH        19.55mm (0.77inch)      1.7mm (67mil)           Regular
+T2      0.6mm (24mil)                                             Slot              2         PTH        19.55mm (0.77inch)      1.7mm (67mil)           Regular
+T3      0.6mm (24mil)                                             Slot              2         PTH        18.92mm (0.74inch)      1.4mm (55mil)           Regular
 T4      0.75mm (30mil)                                            Round             2         PTH        2.00mm (0.08inch)       -                       Regular
 T5      0.9mm (35mil)                                             Round             4         PTH        7.00mm (0.28inch)       -                       Regular
 T6      0.95mm (37mil)                                            Round             4         PTH        7.50mm (0.30inch)       -                       Regular
-T7      1mm (39mil)                                               Round             87        PTH        587.48mm (23.13inch)    -                       Regular
+T7      1mm (39mil)                                               Round             87        PTH        587.68mm (23.14inch)    -                       Regular
 T8      1.3mm (51mil)                                             Slot              3         PTH        33.91mm (1.33inch)      2.3mm (91mil)           Regular
 T9      1.4mm (55mil)                                             Round             2         PTH        3.81mm (0.15inch)       -                       Regular
 T10     1.5mm (59mil)                                             Round             4         PTH        98.23mm (3.87inch)      -                       Regular
-T11     1.7mm (67mil)                                             Round             16        PTH        148.90mm (5.86inch)     -                       Regular
+T11     1.7mm (67mil)                                             Round             16        PTH        149.04mm (5.87inch)     -                       Regular
 T12     0.65mm (26mil)                                            Round             2         NPTH       5.78mm (0.23inch)       -                       Regular
 T13     2.7mm (106mil)                                            Round             4         NPTH       114.00mm (4.49inch)     -                       Regular
 T14     3.2mm (126mil)                                            Round             4         NPTH       441.86mm (17.40inch)    -                       Regular
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Totals                                                                              1334
 
-Total Processing Time (hh:mm:ss) : 00:00:01
+Total Processing Time (hh:mm:ss) : 00:00:00
